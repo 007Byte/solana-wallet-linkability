@@ -30,11 +30,14 @@ src/wallet_linking/
   config.py        machine-specific paths (.env)
   ingest/          MELT JSONL -> Parquet                          (P1, done)
   parse/pnl.py     per-wallet, per-token PnL and entry order      (P2, done)
+  signals/edges.py funder, bundle, swap and transfer wallet-pair edges, built point-in-time (P2, done)
   parse/           deny-list, co-occurrence graph                 (P2, planned)
   baselines/       null model, graph heuristic, classifier        (P3-P4, planned)
+  eval/splits.py   dev / validation / locked-test windows on event time (done)
+  eval/lookahead_audit.py  injects future data and checks nothing changes (done)
   eval/            held-out-signal evaluation                     (P4, planned)
   llm/             WalletLM, QLoRA, inference                     (P5, planned)
-tests/             pytest suite (10 tests)
+tests/             pytest suite (17 tests)
 scripts/
   validate_data.py           completeness, integrity and alignment checks on the converted data
   reproduce_melt_features.py runs MELT's own feature code on our data and compares to its published features
@@ -45,7 +48,9 @@ scripts/
 notebooks/         exploration
 configs/           experiment configs
 results/           small result files (data_validation, signal_gate, whale_case_studies)
-docs/PHASES.md     phase map, ownership, ground rules
+docs/PLAN_v3.md    approved scope, architecture, schedule and gates (read first)
+docs/EVAL_SPEC.md and docs/PREREGISTRATION.md  evaluation design and decision rules (drafts, need sign-off)
+docs/PHASES.md     phase map, gates, decisions log, ground rules
 docs/DATA_NOTES.md data rules and traps found in MELT (read before writing a parser)
 ```
 

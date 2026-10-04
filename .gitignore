@@ -29,3 +29,6 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# KOL seed raw data and the name table: never in git (docs/KOL_SEEDS.md)
+private/

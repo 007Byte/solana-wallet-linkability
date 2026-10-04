@@ -1,0 +1,65 @@
+# Pre-registration (DRAFT v0.1, needs sign-off by Walker and Ninad: gate G0)
+
+Written before any confirmatory run. Numbers marked "starting point" can be changed before sign-off and not after; any
+later change goes in the deviations log with the reason and the date.
+
+## Already seen before this was written (exploratory, disclosed)
+
+- Data validation, PnL layer and signal gate on the full data: size, agreement (lift 1,520-7,172 versus random pairs, about
+  4x versus co-trader pairs) and known-negative rates were seen. They informed the choice of the co-trader pairs as the
+  primary negative class and are not confirmatory evidence.
+- Whale pilot (9 wallets): no group of identical wallets recurred beyond chance, low power. Exploratory.
+- Split sizes were computed (dev 18,625 tokens, validation 22,630, test 4,354). No model was run on any split.
+
+## Confirmatory hypotheses and decision rules
+
+**H1 (RQ-a floor).** Under configurations A, B and C, B2 recovers held-out signal groups better than the naive baseline.
+Decision rule (starting point): the paired-bootstrap 95% interval for the AUPRC difference B2 minus naive excludes 0 in B2's
+favour on validation and again on the locked test. Reported per tier and configuration. A null result is reported as a
+finding, not hidden. Effect sizes are reported either way.
+
+**H2 (M1 versus B2).** On ambiguous pairs (no tier-1 evidence), WalletLM beats B2 if the paired-bootstrap 95% interval for the
+AUPRC difference excludes 0 in M1's favour on validation and the locked test agrees in sign. Otherwise it is reported as
+not beating B2. Cost per attribution is reported either way.
+
+**H3 (RQ-b, only if G-KOL passes).** Linked candidate wallets enter before the anchor more often than matched controls. Decision
+rule: Benjamini-Hochberg q < 0.05 across anchors, at least 5 usable events per anchor, effect reported as excess early-entry
+rate with a bootstrap interval, placebo anchors shown. If G-KOL fails the study is exploratory and labelled so.
+
+**H4 (RQ-c).** Each simulated practice lowers recovery under configuration C; the effect size per practice is the result.
+It is labelled a simulation.
+
+## Gate rules (restated)
+
+| Gate | Rule |
+|---|---|
+| G0 | this document and `EVAL_SPEC.md` signed by both |
+| G1 | `eval/lookahead_audit.py` passes: injected future data is caught |
+| G-KOL | at least 30 distinct seed wallets, each with 100+ swaps and 50+ tokens in the window; else RQ-b is exploratory on-chain-only |
+| G-FLOOR | per-tier precision/recall with intervals under at least two held-out configurations; locked test run once |
+| G5 | measured seconds per pair times planned passes fits the Mac budget; else file Explorer or rent a GPU |
+| G-FREEZE | code frozen 20 Nov; every reported number regenerates from a clean checkout |
+
+## Cut rules
+
+- At the end of Week 2, if measured weekly hours imply Phase 5 cannot finish, cut M1 to a spike and say so in the report.
+- If G-KOL fails, RQ-b is exploratory. If hours are short, RQ-c is cut before RQ-a is touched.
+- The floor (H1) is protected ahead of every other item.
+
+## Fixed parameters (starting points)
+
+`MIN_ACTIVITY` 5 trades per window; co-trader window 30 s; negatives 10:1 and 100:1; funder cluster size 2-100; swap and
+transfer rows 2-20 wallets; bundles at most 20 wallets; bootstrap 1,000 repetitions, 95% intervals; BH alpha 0.05.
+
+## Deviations log
+
+| Date | What changed | Why | Before or after seeing results |
+|---|---|---|---|
+| | | | |
+
+## Sign-off
+
+| Name | Role | Date | Initials |
+|---|---|---|---|
+| Walker Yturbides | Project Lead | | |
+| Ninad Rao | Project Engineer | | |

@@ -1,19 +1,41 @@
-# Phase map
+# Phase map and decisions log
 
-Mirrors the project overview (v1.0). Phases 1-5 are committed before 1 Dec 2026; 6-8 are roadmap.
+Mirrors detailed plan v2 and the approved v3 update (`docs/PLAN_v3.md`). Phases 1-5 are committed before 1 Dec 2026;
+6-8 are roadmap. Update the status column every week with the gate result, hours spent and any cuts.
 
-| Phase | Window | Owner | Code lives in |
-|---|---|---|---|
-| P1 Foundation | Oct 5-18 | both | `ingest/`, `config.py` |
-| P2 Parser + B0 | Oct 12-25 | Ninad | `parse/` (planned) |
-| P3 Null model + B1 | Oct 19-Nov 1 | Ninad | `baselines/` (planned) |
-| P4 FLOOR: classifier + held-out-signal eval | Oct 26-Nov 8 | Walker | `eval/` (planned) |
-| P5 WalletLM | Nov 2-22 | Ninad | `llm/` (planned) |
+| Phase | Window | Owner | Code lives in | Status (4 Oct) |
+|---|---|---|---|---|
+| P1 Foundation | Oct 5-18 | both | `ingest/`, `config.py`, `eval/` | Data layer, PnL and edge tables done and verified. Splits, lookahead audit, eval spec open. |
+| P2 Parser + B0 | Oct 12-25 | Ninad | `parse/`, `signals/`, `baselines/` | PnL done. Signals library, deny-list, B0 not started. |
+| P3 Null model + B1 | Oct 19-Nov 1 | Ninad | `baselines/` | Not started. |
+| P4 FLOOR: classifier + held-out-signal eval | Oct 26-Nov 8 | Walker | `eval/` | Not started. |
+| P5 WalletLM | Nov 2-22 | Ninad | `llm/` | Not started. Compute gate G5 about 2 Nov. |
+
+## Gates
+
+| Gate | When | Pass criterion |
+|---|---|---|
+| G0 | Week 1 | `EVAL_SPEC.md` and `PREREGISTRATION.md` signed by both |
+| G1 | Week 1 | Lookahead audit passes: injected future data is caught |
+| G-KOL | End of Week 2 | At least 30 distinct seed wallets, each with 100+ swaps and 50+ tokens in the window; otherwise RQ-b is on-chain-only exploratory |
+| G-FLOOR | Week 5 | Per-tier precision/recall with intervals under at least two held-out-signal configurations; locked test run once |
+| G5 | about 2 Nov | Measured seconds per pair times planned passes fits the Mac budget; otherwise file Explorer or rent a GPU |
+| G-FREEZE | 20 Nov | Code frozen; every reported number regenerates from a clean checkout |
+
+## Decisions added since plan v2
+
+| # | Decision | Date |
+|---|---|---|
+| D12 | KOL identity: public third-party or self-disclosed labels only, pseudonymised at ingestion (KOL_001), name table off-repo and offline, never published. No attribution of any other wallet's owner. | 4 Oct |
+| D13 | Effort: 10-20 h/week each through 1 Dec; tempo check at end of Week 2. | 4 Oct |
+| D14 | Compute: Mac mini (MLX) for LLM work for now; Explorer or rented GPU decided at G5. Supersedes plan v2 D5 (rent) as the default. | 4 Oct |
+| D15 | RQ-b: floor first; KOL track gated by G-KOL; fallback on-chain-only exploratory. | 4 Oct |
 
 ## Rules
 
 - No real-world identity attribution; link wallets to wallets only.
-- Pseudonymise influencer handles (KOL_017) at ingestion.
+- Pseudonymise influencer handles (KOL_017) at ingestion. No names in the repo, docs, results, prompts or agents.
 - No private keys anywhere. No signing or transaction-building tools in agents.
 - Data is never committed (see `.gitignore`); each machine points at its own copy via `.env`.
 - MELT is CC BY-NC 4.0: non-commercial research use only.
+- Results are statistical relationships between wallets at a stated evidence tier, never a verdict about a person.

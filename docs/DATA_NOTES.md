@@ -87,6 +87,9 @@ largest, the duplicated token), from the raw JSONL and from our Parquet, and com
 - 36 of the 100 listed exchange accounts appear as trader wallets in pre-migration trades, 0 in post-migration.
   Probably irrelevant (they are used as signers), but not checked.
 - 233 feature rows have no label.
+- Our trade total (30,833,764 pre + 187,697,213 post = 218,530,977) is 261 rows above the 218,530,716 in the MELT paper.
+  Not explained by the duplicated token (4,793 rows), by unique signatures (218.4M), or by any single token. At 0.0001%
+  it is immaterial; treat the published figure as approximate.
 - MELT publishes no checksums, so the downloads cannot be compared against the authors' originals. Zip CRCs,
   per-file sizes against the zip manifests, per-token row counts and 6,000 sampled records all match.
 - The end-to-end feature check covers pre-migration only (MELT's features do not use post-migration data).
