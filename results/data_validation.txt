@@ -1,0 +1,37 @@
+[PASS] pre: per-token row counts vs raw files: 45,609 files, raw 30,833,764 rows, parquet 30,833,764 rows; missing 0, extra 0, count mismatches 0, empty raw files 0 (131s)
+[PASS] pre: nulls and blanks: nulls outside the amount fields 0; amount fields partially null 0; null amounts on swap rows 0; blank mint/signature/type 0; rows with null amounts by type (expected, no swap amounts): {'zero': 6599095, 'transfer': 1524716, 'mint': 543}
+[PASS] pre: NaN/inf in numeric fields: 0 rows
+[PASS] pre: wallet address format and map values: invalid base58 wallets 0, null/NaN map values 0
+[PASS] pre: mint address format: invalid 0; 41,645 of 45,609 mints end in 'pump'
+[INFO] pre: time range (UTC): 2024-12-09 01:06:36 to 2025-02-28 23:59:20
+[PASS] pre: one timestamp per block slot: 0 slots with >1 timestamp
+[PASS] pre: a signature maps to one block slot: 0 violations
+[WARN] pre: duplicate rows: 1,043 duplicates of 30,833,764, all in 1 token(s); see docs/DATA_NOTES.md
+[INFO] pre: token_amount vs sum(trader_map) on rows with amounts (differing, of total): swap: 4,383/22,668,222; mint&swap: 0/41,188
+[PASS] pre: sampled raw records match parquet field by field: 3,000 random records, 0 mismatches []
+[PASS] post: per-token row counts vs raw files: 45,792 files, raw 187,697,213 rows, parquet 187,697,213 rows; missing 0, extra 0, count mismatches 0, empty raw files 0 (205s)
+[PASS] post: nulls and blanks: nulls outside the amount fields 0; amount fields partially null 0; null amounts on swap rows 0; blank mint/signature/type 0; rows with null amounts by type (expected, no swap amounts): {}
+[PASS] post: NaN/inf in numeric fields: 0 rows
+[PASS] post: wallet address format and map values: invalid base58 wallets 0, null/NaN map values 0
+[PASS] post: mint address format: invalid 0; 41,797 of 45,792 mints end in 'pump'
+[INFO] post: time range (UTC): 2024-12-09 22:31:50 to 2025-03-01 00:58:54
+[PASS] post: one timestamp per block slot: 0 slots with >1 timestamp
+[PASS] post: a signature maps to one block slot: 0 violations
+[WARN] post: duplicate rows: 3,750 duplicates of 187,697,213, all in 1 token(s); see docs/DATA_NOTES.md
+[INFO] post: token_amount vs sum(trader_map) on rows with amounts (differing, of total): swap: 3/187,697,213
+[PASS] post: sampled raw records match parquet field by field: 3,000 random records, 0 mismatches []
+[INFO] alignment: pre vs post mint sets: pre 45,609, post 45,792, both 45,494, pre-only 115, post-only 298
+[PASS] alignment: pre-migration trades precede post-migration trades per token: 0 of 45,494 shared tokens have a pre trade after the first post trade
+[INFO] alignment: signatures in both pre and post (one transaction touching two tokens; see docs/DATA_NOTES.md): 12,312
+[PASS] alignment: same (signature, token) in both pre and post: 0
+[INFO] features: 41,703 rows, 41,703 unique mints
+[PASS] labels: duplicates and nulls: 41,470 rows, 0 duplicate mints, null cells 0; label values {'high': 34890, 'medium': 4702, 'low': 1878}
+[INFO] alignment: feature / label / tx mint overlap: feature&label 41,470; feature only 233; label only 0; feature in pre 41,703; feature in post 41,620; label in pre 41,470; pre tokens without feature 3,906
+[INFO] alignment: feature rows vs pre-migration data: 41,703 joined; group3_tx_num equals pre row count for 41,703; mint_ts equals first pre timestamp for 41,703
+[INFO] bundle: first_sig_signer.jsonl: 1,718,209 rows, 1,718,208 distinct, nulls 0
+[INFO] bundle: first_sig / signer / account coverage in trades: first_sig found in pre/post trades 21,964 of 1,439,631; signer found as wallet 272,664 of 656,973; account found as wallet (MELT treats account as a trader wallet and signer as its first signer/funder) 1,718,208 of 1,718,208
+[INFO] bundle: bundle2sig signatures found in pre/post trades: 1,040,767 of 1,088,873 (361,447 bundles)
+[INFO] bundle: exchange accounts seen as wallets: 100 listed; in pre 36, in post 0
+[INFO] wallets: unique pre 1,916,363, post 6,538,577, both 1,431,101
+
+SUMMARY {'PASS': 19, 'WARN': 2, 'FAIL': 0, 'INFO': 14}
