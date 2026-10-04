@@ -25,6 +25,7 @@ import duckdb
 import pandas as pd
 
 from wallet_linking import config
+from wallet_linking.signals import edges
 from validate_data import load_pickle  # noqa: E402  (scripts/ is on sys.path when run as a script)
 
 SHIFT = 4294967296
@@ -60,59 +61,27 @@ def main() -> None:
     q = lambda s: con.execute(s).fetchone()[0]
 
     step("wallet dictionary")
-    con.execute(f"""create or replace temp table wal as select wallet, row_number() over () id from (
-        select distinct wallet from (select unnest(map_keys(trader_map)) wallet from read_parquet('{pre}'))
-        union select distinct wallet from (select unnest(map_keys(trader_map)) wallet from read_parquet('{post}')))""")
+    edges.wallet_dictionary(con, [pre, post])
 
-    # ---- swap and transfer rows (2..20 wallets)
-    step("swap / transfer legs")
-    con.execute(f"""create or replace temp table swap_rows as
-        select row_number() over () rid, trader_map from (
-          select trader_map from read_parquet('{pre}') where type in ('swap','mint&swap') and cardinality(trader_map) between 2 and {MAX_ROW}
-          union all select trader_map from read_parquet('{post}') where cardinality(trader_map) between 2 and {MAX_ROW})""")
-    con.execute(f"""create or replace temp table xfer_rows as
-        select row_number() over () rid, trader_map from read_parquet('{pre}')
-        where type = 'transfer' and cardinality(trader_map) between 2 and {MAX_ROW}""")
-    big_swap = q(f"select count(*) from read_parquet('{pre}') where type in ('swap','mint&swap') and cardinality(trader_map) > {MAX_ROW}") + \
-               q(f"select count(*) from read_parquet('{post}') where cardinality(trader_map) > {MAX_ROW}")
+    step("swap / transfer edges")
+    edges.swap_edges(con, pre, post, max_row=MAX_ROW)
+    edges.transfer_edges(con, pre, max_row=MAX_ROW)
+    big_swap = q(f"select count(*) from read_parquet('{pre}') where type in ('swap','mint&swap') and cardinality(trader_map) > {MAX_ROW}") +                q(f"select count(*) from read_parquet('{post}') where cardinality(trader_map) > {MAX_ROW}")
     big_xfer = q(f"select count(*) from read_parquet('{pre}') where type = 'transfer' and cardinality(trader_map) > {MAX_ROW}")
-    for nm, tbl in (("swap", "swap_rows"), ("transfer", "xfer_rows")):
-        con.execute(f"create or replace temp table legs_{nm} as select t.rid, w.id from (select rid, unnest(map_keys(trader_map)) wallet from {tbl}) t join wal w using (wallet)")
-        con.execute(f"""create or replace temp table e_{nm} as select distinct a.id a, b.id b, a.id * {SHIFT} + b.id k
-            from legs_{nm} a join legs_{nm} b on a.rid = b.rid and a.id < b.id""")
-        step(f"{nm} pairs built")
 
-    # ---- bundle
-    step("bundle")
+    step("bundle edges")
     b2s = load_pickle(raw / "bundle" / "bundle2sig_filtered.pkl")
     df = pd.DataFrame([(str(b), s) for b, sigs in b2s.items() for s in sigs], columns=["bundle", "sig"])
-    con.register("b2s", df)
-    con.execute(f"""create or replace temp table bw as select distinct b.bundle, w.id from (
-            select signature, unnest(map_keys(trader_map)) wallet from read_parquet('{pre}') where signature in (select sig from b2s)
-            union all select signature, unnest(map_keys(trader_map)) from read_parquet('{post}') where signature in (select sig from b2s)) t
-        join b2s b on b.sig = t.signature join wal w on w.wallet = t.wallet""")
+    edges.bundle_edges(con, df, pre, post, max_wallets=MAX_ROW)
     big_bundles = q(f"select count(*) from (select bundle from bw group by 1 having count(*) > {MAX_ROW})")
-    con.execute(f"""create or replace temp table e_bundle as select distinct a.id a, b.id b, a.id * {SHIFT} + b.id k
-        from bw a join bw b on a.bundle = b.bundle and a.id < b.id
-        where a.bundle not in (select bundle from bw group by 1 having count(*) > {MAX_ROW})""")
-    step("bundle pairs built")
 
-    # ---- funder
-    step("funder")
-    fs_path = (raw / "bundle" / "first_sig_signer.jsonl").as_posix()
+    step("funder edges")
     ex = [x.strip() for x in (raw / "bundle" / "exchange_account.txt").read_text().splitlines() if x.strip()]
-    con.register("ex", pd.DataFrame({"signer": ex}))
-    con.execute(f"""create or replace temp table fw as select distinct w.id, f.signer
-        from (select distinct account, signer from read_json('{fs_path}', format='newline_delimited')
-              where account is not null and signer is not null) f join wal w on w.wallet = f.account""")
-    con.execute("create or replace temp table fsize as select signer, count(*) n, signer in (select signer from ex) is_exchange from fw group by signer")
+    edges.funder_edges(con, (raw / "bundle" / "first_sig_signer.jsonl").as_posix(), ex, max_tight=MAX_TIGHT)
     sizes = con.execute("select count(*), quantile_cont(n,[0.5,0.9,0.99]), max(n), count(*) filter (where n between 2 and 100), "
                         f"sum(n) filter (where n between 2 and {MAX_TIGHT} and not is_exchange), sum(n) filter (where n > {MAX_TIGHT} and not is_exchange), "
                         "sum(n) filter (where is_exchange), count(*) filter (where is_exchange) from fsize").fetchone()
-    con.execute(f"""create or replace temp table e_funder as select distinct least(a.id,b.id) a, greatest(a.id,b.id) b, least(a.id,b.id) * {SHIFT} + greatest(a.id,b.id) k
-        from fw a join fw b on a.signer = b.signer and a.id < b.id
-        where a.signer in (select signer from fsize where n between 2 and {MAX_TIGHT} and not is_exchange)""")
-    step("funder pairs built")
+    step("edges built")
 
     names = ["funder", "bundle", "swap", "transfer"]
     for nm in names:

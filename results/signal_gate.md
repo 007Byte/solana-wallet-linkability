@@ -34,14 +34,14 @@ Excluded as too large: 0 swap rows and 629 transfer rows with more than 20 walle
 | pair group | pairs tested | linked by bundle | by swap | by transfer | by any of the three |
 |---|---|---|---|---|---|
 | same-funder tight pairs (both wallets can be linked) | 3,113,477 | 278,946 (8.959%) | 84,776 (2.723%) | 197,501 (6.343%) | 485,476 (15.593%) |
-| same-EXCHANGE pairs (known unrelated) | 17,321,728 | 1,190 (0.007%) | 277 (0.002%) | 386 (0.002%) | 1,722 (0.010%) |
-| random pairs among linkable wallets | 4,999,994 | 12 (0.000%) | 9 (0.000%) | 17 (0.000%) | 33 (0.001%) |
+| same-EXCHANGE pairs (known unrelated) | 17,291,637 | 1,242 (0.007%) | 247 (0.001%) | 380 (0.002%) | 1,755 (0.010%) |
+| random pairs among linkable wallets | 4,999,994 | 9 (0.000%) | 9 (0.000%) | 18 (0.000%) | 35 (0.001%) |
 
-Linkable wallets (at least one bundle/swap/transfer edge): 865,900. Same-funder rate / same-exchange rate = 1,568.5x; same-funder rate / random rate = 23,625.3x.
-**G3 PASS**: need >= 5x and >= 10,000 negative pairs tested (tested 17,321,728).
+Linkable wallets (at least one bundle/swap/transfer edge): 865,900. Same-funder rate / same-exchange rate = 1,536.3x; same-funder rate / random rate = 22,275.3x.
+**G3 PASS**: need >= 5x and >= 10,000 negative pairs tested (tested 17,291,637).
 
 ## Supplementary: a tougher baseline than random pairs
 
-Pairs of linkable wallets that bought the same token within 30 s of each other (4,000 random tokens): 2,577,571 pairs. 96,388 (3.739%) are linked by bundle/swap/transfer and 56,535 (2.193%) by shared funder, against 15.6% (bundle/swap/transfer) for same-funder pairs: 4x the co-trader rate.
+Pairs of linkable wallets that bought the same token within 30 s of each other (4,000 random tokens): 2,550,524 pairs. 95,633 (3.750%) are linked by bundle/swap/transfer and 58,273 (2.285%) by shared funder, against 15.6% (bundle/swap/transfer) for same-funder pairs: 4x the co-trader rate.
 
 ## Verdict: PASS, all three gates

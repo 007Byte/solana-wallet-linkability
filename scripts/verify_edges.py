@@ -24,6 +24,7 @@ MAX_TIGHT = 100
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--sample", type=int, default=1000)
+    ap.add_argument("--skip-bundle-reverse", action="store_true", help="skip the slow (about 24 min) reverse bundle check")
     args = ap.parse_args()
     d = config.REPO_ROOT / "data" / "derived"
     raw = config.raw_dir()
@@ -120,6 +121,10 @@ def main() -> None:
             ok += key(x, y) in edges["bundle"]
     report(f"bundle: every pair inside {len(members):,} sampled bundles is an edge", ok, tot, f"({skipped} bundles skipped as >{MAX_ROW} wallets)")
 
+    if args.skip_bundle_reverse:
+        print("[SKIP] bundle reverse check (--skip-bundle-reverse)")
+        print("\nALL PASS (bundle reverse skipped)" if bad_total == 0 else f"\n{bad_total} FAILURES")
+        return
     sample = rng.sample(sorted(edges["bundle"]), min(args.sample // 2, len(edges["bundle"])))
     wallets = sorted({name[k // 4294967296] for k in sample} | {name[k % 4294967296] for k in sample})
     con.register("sgall", pd.DataFrame({"s": sorted(sig2b)}))
