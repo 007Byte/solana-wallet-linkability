@@ -50,7 +50,10 @@ configs/           experiment configs
 results/           small result files (data_validation, signal_gate, whale_case_studies)
 docs/TEAM_BRIEF.docx / .pdf  two-page brief for the team: scope, milestones, resources, risks, next steps (start here)
 docs/PLAN_v3.md    approved scope, architecture, schedule and gates (full detail)
-docs/EVAL_SPEC.md and docs/PREREGISTRATION.md  evaluation design and decision rules (drafts, need sign-off)
+docs/EVAL_SPEC.md and docs/PREREGISTRATION.md  evaluation design and decision rules (drafts, need agreement by both of us)
+docs/GETTING_STARTED.md  set up a second machine and check it matches
+docs/WORKING_AGREEMENT.md  who owns what, hand-off interfaces, git workflow
+docs/TASKS.md      task board: owners, due dates, done-when
 docs/PHASES.md     phase map, gates, decisions log, ground rules
 docs/DATA_NOTES.md data rules and traps found in MELT (read before writing a parser)
 ```

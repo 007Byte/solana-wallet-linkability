@@ -1,4 +1,4 @@
-# Evaluation spec (DRAFT v0.1, needs sign-off by Walker and Ninad: gate G0)
+# Evaluation spec (DRAFT v0.1, needs agreement by Walker and Ninad: internal gate G0)
 
 Implements section 5 of detailed plan v2 and section 4 of `docs/PLAN_v3.md`. Decision rules and thresholds live in
 `docs/PREREGISTRATION.md`. If this spec and the code disagree, fix one of them before running anything.
@@ -90,7 +90,7 @@ buyer rate against base rate, time-of-day profile.
 - Build loops write code and never decide results (plan v2, 6.3).
 - Exploratory work already seen before this spec (signal gate, whale pilot) is labelled exploratory everywhere it appears.
 
-## Sign-off
+## Agreed by (internal gate G0; no outside approval needed)
 
 | Name | Role | Date | Initials |
 |---|---|---|---|

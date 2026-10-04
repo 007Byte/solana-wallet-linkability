@@ -30,7 +30,8 @@ Decisions made today (add to the decisions log):
 | Corrections to plan | MELT `creator` field is one constant value (not per token): use the dev wallet in the `mint&swap` row. Dust trades carry bad prices: mark with a volume-weighted price. Transfers distort per-wallet PnL: rank on swap PnL. One duplicated token. See `docs/DATA_NOTES.md`. |
 | Signals vs tiers | T1 = swap + transfer + funder (tight, non-exchange); T2 = bundle; T3 = base-rate-adjusted early-entry recurrence. Gate passed, but against a co-trader baseline the lift is only about 4x. |
 | First premise test | Nine top-gain wallets: no identical-wallet group recurs beyond chance (low power). Linked-wallet version is next. |
-| Still open | Splits and lookahead audit; written eval spec; KOL seeds; Prof sign-offs. |
+| Done since | Evaluation windows (`eval/splits.py`), lookahead audit, point-in-time signals library, drafts of the eval spec and pre-registration, team brief, setup guide, working agreement, task board. |
+| Still open | Eval spec and pre-registration agreed by both of us (G0); KOL seeds; deny-list, B0, null model. |
 
 ## 3. Architecture (what is built where)
 **Data layers (all reproducible from raw by one command):**
@@ -81,7 +82,7 @@ Decisions made today (add to the decisions log):
 ## 8. Schedule and gates (7 working weeks, Thanksgiving week for presentation prep)
 | Week | Deliver | Gate |
 |---|---|---|
-| 1 (5-11 Oct) | EVAL_SPEC + PREREGISTRATION signed by both; splits; lookahead audit; signals moved into library; KOL API key; commit | G0 spec signed; G1 audit passes |
+| 1 (5-11 Oct) | EVAL_SPEC + PREREGISTRATION agreed by both; KOL API key; Ninad onboarded and has reviewed the built code. Already built: splits, lookahead audit, signals library | G0 spec agreed; G1 audit passes (in tests) |
 | 2 (12-18 Oct) | B0 pipeline + null model; KOL pull and overlap test; tempo check | G-KOL |
 | 3 (19-25 Oct) | B1 graph; matched controls; validation numbers v1 | |
 | 4 (26 Oct-1 Nov) | B2; held-out-signal protocol; floor numbers on validation; WalletLM spike | |
@@ -107,9 +108,8 @@ Decisions made today (add to the decisions log):
 - Each new table is checked by an independent verify script (pattern: verify_pnl.py, verify_edges.py).
 - Weekly status in `docs/PHASES.md`: gate result, hours spent, cuts made.
 
-## Immediate next actions (this week)
-1. Commit this plan as `docs/PLAN_v3.md`; update `docs/PHASES.md` and the decisions log (D12-D15).
-2. Write `EVAL_SPEC.md` and `PREREGISTRATION.md`; sign off with Ninad.
-3. Implement splits and the lookahead audit; move signal edge builders into `src/wallet_linking/signals/`.
-4. Get the Solana Tracker API key; optionally file the Explorer request.
-5. Reconcile the 261-row difference with MELT's published count.
+## Next actions
+
+Tracked on the task board, `docs/TASKS.md` (owners, due dates, done-when). Ownership rules and the hand-off interfaces are in
+`docs/WORKING_AGREEMENT.md`; setup for a second machine is in `docs/GETTING_STARTED.md`. The 261-row difference to MELT's
+published count was investigated and is recorded as immaterial in `docs/DATA_NOTES.md`.

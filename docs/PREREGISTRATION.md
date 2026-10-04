@@ -1,6 +1,6 @@
-# Pre-registration (DRAFT v0.1, needs sign-off by Walker and Ninad: gate G0)
+# Pre-registration (DRAFT v0.1, needs agreement by Walker and Ninad: internal gate G0)
 
-Written before any confirmatory run. Numbers marked "starting point" can be changed before sign-off and not after; any
+Written before any confirmatory run. Numbers marked "starting point" can be changed before we agree it and not after; any
 later change goes in the deviations log with the reason and the date.
 
 ## Already seen before this was written (exploratory, disclosed)
@@ -33,7 +33,7 @@ It is labelled a simulation.
 
 | Gate | Rule |
 |---|---|
-| G0 | this document and `EVAL_SPEC.md` signed by both |
+| G0 | this document and `EVAL_SPEC.md` agreed by both of us |
 | G1 | `eval/lookahead_audit.py` passes: injected future data is caught |
 | G-KOL | at least 30 distinct seed wallets, each with 100+ swaps and 50+ tokens in the window; else RQ-b is exploratory on-chain-only |
 | G-FLOOR | per-tier precision/recall with intervals under at least two held-out configurations; locked test run once |
@@ -57,7 +57,7 @@ transfer rows 2-20 wallets; bundles at most 20 wallets; bootstrap 1,000 repetiti
 |---|---|---|---|
 | | | | |
 
-## Sign-off
+## Agreed by (internal gate G0; no outside approval needed)
 
 | Name | Role | Date | Initials |
 |---|---|---|---|

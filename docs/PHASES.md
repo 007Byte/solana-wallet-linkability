@@ -5,17 +5,28 @@ Mirrors detailed plan v2 and the approved v3 update (`docs/PLAN_v3.md`). Phases 
 
 | Phase | Window | Owner | Code lives in | Status (4 Oct) |
 |---|---|---|---|---|
-| P1 Foundation | Oct 5-18 | both | `ingest/`, `config.py`, `eval/` | Data layer, PnL and edge tables done and verified. Splits, lookahead audit, eval spec open. |
-| P2 Parser + B0 | Oct 12-25 | Ninad | `parse/`, `signals/`, `baselines/` | PnL done. Signals library, deny-list, B0 not started. |
+| P1 Foundation | Oct 5-18 | both | `ingest/`, `config.py`, `eval/` | Data layer, PnL and edge tables, evaluation windows and lookahead audit done and verified. Eval spec drafted, awaiting agreement (G0). |
+| P2 Parser + B0 | Oct 12-25 | Ninad | `parse/`, `signals/`, `baselines/` | PnL and signals library done. Deny-list and B0 not started. |
 | P3 Null model + B1 | Oct 19-Nov 1 | Ninad | `baselines/` | Not started. |
 | P4 FLOOR: classifier + held-out-signal eval | Oct 26-Nov 8 | Walker | `eval/` | Not started. |
 | P5 WalletLM | Nov 2-22 | Ninad | `llm/` | Not started. Compute gate G5 about 2 Nov. |
+
+## Weeks and phases
+
+The brief and `TASKS.md` count in weeks; plan v2 counts in phases. They overlap: Week 1 is P1; Week 2 ends P1 and starts P2;
+Week 3 is P2 and P3; Week 4 is P3 and P4; Week 5 is P4 and starts P5; Weeks 6-7 are P5; Week 8 is presentation prep.
+
+## Weekly log (add one row per sync)
+
+| Week | Gate status | Hours Walker | Hours Ninad | Cuts or changes | Blockers |
+|---|---|---|---|---|---|
+| 1 | | | | | |
 
 ## Gates
 
 | Gate | When | Pass criterion |
 |---|---|---|
-| G0 | Week 1 | `EVAL_SPEC.md` and `PREREGISTRATION.md` signed by both |
+| G0 | Week 1 | `EVAL_SPEC.md` and `PREREGISTRATION.md` agreed by both of us (internal; no outside approval needed) |
 | G1 | Week 1 | Lookahead audit passes: injected future data is caught |
 | G-KOL | End of Week 2 | At least 30 distinct seed wallets, each with 100+ swaps and 50+ tokens in the window; otherwise RQ-b is on-chain-only exploratory |
 | G-FLOOR | Week 5 | Per-tier precision/recall with intervals under at least two held-out-signal configurations; locked test run once |
@@ -30,6 +41,7 @@ Mirrors detailed plan v2 and the approved v3 update (`docs/PLAN_v3.md`). Phases 
 | D13 | Effort: 10-20 h/week each through 1 Dec; tempo check at end of Week 2. | 4 Oct |
 | D14 | Compute: Mac mini (MLX) for LLM work for now; Explorer or rented GPU decided at G5. Supersedes plan v2 D5 (rent) as the default. | 4 Oct |
 | D15 | RQ-b: floor first; KOL track gated by G-KOL; fallback on-chain-only exploratory. | 4 Oct |
+| D16 | (next decision goes here) | |
 
 ## Rules
 
