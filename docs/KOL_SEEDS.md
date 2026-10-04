@@ -21,8 +21,8 @@ use them as anchors. We do not identify the owner of any wallet ourselves. A see
 
 ## Process
 
-1. Terms and permission: written answer from Solana Tracker on academic use; note to Prof. Singhal that we use third-party KOL
-   labels as seeds. Nothing is pulled before both.
+1. Terms: a written answer from Solana Tracker on academic use, plan and price, and Dec 2024 to Feb 2025 coverage. Nothing is
+   pulled before we have it. KOL API seeds are already in the approved proposal, so no further approval step is needed.
 2. Pull into the private folder; pseudonymise at ingestion into `seeds/kol_seed.parquet` (kol_id, wallet, source, label_date, rank).
 3. Overlap test against MELT: how many seed wallets appear, tokens and swaps each. MELT covers the bonding curve plus the first
    hour after migration, so partial visibility is expected.
