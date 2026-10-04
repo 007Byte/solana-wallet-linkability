@@ -1,13 +1,19 @@
 # Plan documents (Word)
 
 The team's original plan documents, shared here so both of us can open and update them. **From now on the copies in this
-folder are the master.** The files in Walker's OneDrive (`...CS6983/Research Proposal/Initial/`) are the starting point and should
-not be edited any more, so there is only one live version.
+folder are the master.** The originals in Walker's OneDrive have been moved to
+`...CS6983/Research Proposal/Initial/Archived/` and are not live, so there is only one live version.
 
 | File | What it is | Maintainer | Notes |
 |---|---|---|---|
 | `Transparency_Shadow_Detailed_Plan_v2.docx` | The working document: research design, evidence tiers, methods, architecture, phases, budget, risks, ethics, decisions log | Walker (either of us may update) | Dated 2 Oct 2026 |
 | `Wallet_Identity_Project_Overview_v1.docx` | The 6-page project overview, companion to the detailed plan | Walker (either of us may update) | Dated 2 Oct 2026 |
+
+## Archive (history only, do not edit)
+
+| File | What it is |
+|---|---|
+| `archive/Transparency_Shadow_Project_Plan_v1.docx` | The earlier team plan from the morning of 2 Oct 2026 ("Wallet linking and early-entry co-movement around Solana influencers"). Superseded by detailed plan v2, which also lists the corrections made to the original proposal. Kept so the history is not lost. |
 
 How these relate to the rest of `docs/`: `PLAN_v3.md` records what changed after 2 Oct (compute default, KOL decisions D12-D15,
 what we learned from the data). Where plan v2 and `PLAN_v3.md` differ, the decisions log in `docs/PHASES.md` and `PLAN_v3.md`
@@ -36,3 +42,4 @@ No names or handles of influencers, no wallet-to-person mappings, no API keys or
 | Date | File | Who | What changed |
 |---|---|---|---|
 | 4 Oct 2026 | both | Walker | Copied into the repo unchanged from OneDrive (identical bytes) |
+| 4 Oct 2026 | archive/Project_Plan_v1 | Walker | Earlier plan added as a read-only archive copy; OneDrive originals moved to `Initial/Archived/` |
