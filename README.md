@@ -28,18 +28,44 @@ Minimum publishable result: measured precision and recall for behavioural wallet
 ```
 src/wallet_linking/
   config.py        machine-specific paths (.env)
-  ingest/          MELT JSONL -> Parquet                    (P1)
-  parse/           trade parser, deny-list, co-occurrence   (P2)
-  baselines/       null model, graph heuristic, classifier  (P3-P4)
-  eval/            held-out-signal evaluation               (P4)
-  llm/             WalletLM, QLoRA, inference               (P5)
-tests/             pytest suite
+  ingest/          MELT JSONL -> Parquet                          (P1, done)
+  parse/pnl.py     per-wallet, per-token PnL and entry order      (P2, done)
+  parse/           deny-list, co-occurrence graph                 (P2, planned)
+  baselines/       null model, graph heuristic, classifier        (P3-P4, planned)
+  eval/            held-out-signal evaluation                     (P4, planned)
+  llm/             WalletLM, QLoRA, inference                     (P5, planned)
+tests/             pytest suite (10 tests)
+scripts/
+  validate_data.py           completeness, integrity and alignment checks on the converted data
+  reproduce_melt_features.py runs MELT's own feature code on our data and compares to its published features
+  verify_pnl.py              independent recompute of the PnL table from raw files
+  whale_case_studies.py      who entered before the biggest winners, with a permutation null
+  signal_gate.py             size, agreement and known-negative checks for the four linking signals
+  verify_edges.py            independent check of the saved wallet-pair edge tables
 notebooks/         exploration
-scripts/           one-off and batch (e.g. Slurm) scripts
 configs/           experiment configs
-results/           small result tables and figures (no raw data)
+results/           small result files (data_validation, signal_gate, whale_case_studies)
 docs/PHASES.md     phase map, ownership, ground rules
+docs/DATA_NOTES.md data rules and traps found in MELT (read before writing a parser)
 ```
+
+## Status (as of 4 Oct 2026)
+
+Verified: the MELT data is converted to Parquet (30.8M pre-migration and 187.7M post-migration trades, 7.0M wallets) and
+passes 19 integrity and alignment checks with 0 failures (2 warnings, both explained in `docs/DATA_NOTES.md`). MELT's own feature code reproduces its published features
+for 282 of 311 sampled tokens from both the raw and the converted data (the remaining 29 differ only in top-N PnL
+features, apparently a sort tie-breaking difference). Per-wallet PnL conserves SOL exactly and matches an independent
+recompute.
+
+Signal gate (`results/signal_gate.md`): four wallet-linking signals (shared funder, same bundle, multi-wallet swap, token
+transfer) have 0.7M to 5.7M pairs each and agree far beyond chance; same-funder pairs are linked by the other signals
+about 1,500x more often than same-exchange pairs (known unrelated) and about 4x more often than wallets that merely
+bought the same token within 30 seconds. Only about 12% of wallets have any bundle/swap/transfer link, and that population looks
+bot-heavy (not yet characterized), so results describe it and not wallets in general.
+
+Not established: there is no ground truth for "same owner", so we measure how consistently public signals recover each
+other. A first test of the influencer premise (nine top-gain wallets, who entered before them) found no group of
+identical wallets recurring beyond chance, with low power; the linked-wallet version of that test is next.
 
 ## Setup
 
