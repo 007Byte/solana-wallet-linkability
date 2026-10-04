@@ -1,0 +1,31 @@
+# Environments and secrets
+.venv/
+venv/
+.env
+*.key
+*.pem
+
+# Data never goes in git (public chain data, but 96 GB raw)
+data/
+*.parquet
+*.jsonl
+*.zip
+*.pkl
+
+# Model artifacts
+*.safetensors
+*.gguf
+checkpoints/
+adapters/
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

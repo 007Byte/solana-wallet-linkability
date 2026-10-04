@@ -1,0 +1,12 @@
+# Runtime
+duckdb>=1.1,<2
+pandas>=2.2
+numpy>=1.26
+
+# Dev
+pytest>=8
+
+# Added as phases land:
+#   scikit-learn, lightgbm / xgboost   (P3-P4 baselines and classifier)
+#   networkx                           (P2 co-occurrence graph)
+#   mlx-lm (macOS only) / transformers, peft, bitsandbytes (CUDA, Explorer)   (P5)
