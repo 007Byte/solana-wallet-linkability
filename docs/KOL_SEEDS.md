@@ -16,13 +16,13 @@ use them as anchors. We do not identify the owner of any wallet ourselves. A see
 | Source | What it offers | Terms and gaps |
 |---|---|---|
 | Wallets KOLs publish themselves | Highest provenance | No terms issue; manual collection; coverage unknown |
-| Solana Tracker KOL API (`/v2/pnl/leaderboard/kols`, `/period`, `/calendar`, `/date`) | Wallet address, `identity.name`, `identity.twitter`, PnL, win rate; period endpoint takes `start` and `end` dates | Needs an API key (`x-api-key`). ToS does not explicitly allow academic use; prohibits scraping outside the API and redistribution of raw data without written authorization. Plan pricing, number of KOLs and Dec 2024 to Feb 2025 coverage are not documented. Ask support in writing before use. |
+| Solana Tracker KOL API (`/v2/pnl/leaderboard/kols`, `/period`, `/calendar`, `/date`) | Wallet address, `identity.name`, `identity.twitter`, PnL, win rate; period endpoint takes `start` and `end` dates | Needs an API key (`x-api-key`). ToS does not explicitly allow academic use; prohibits scraping outside the API and redistribution of raw data without written authorization. Plan pricing, number of KOLs and Dec 2024 to Feb 2025 coverage are not documented; we find out when we pull. |
 | GMGN KOL tags, Kolscan | Labels and leaderboards | Terms not yet read; only use if they allow it (plan bake-off test 7) |
 
 ## Process
 
-1. Terms: a written answer from Solana Tracker on academic use, plan and price, and Dec 2024 to Feb 2025 coverage. Nothing is
-   pulled before we have it. KOL API seeds are already in the approved proposal, so no further approval step is needed.
+1. Setup: get a Solana Tracker API key and start the pull. KOL API seeds are in the approved proposal, so there is no
+   approval or confirmation step. Handling rule that stays regardless: do not redistribute raw API data (see hard rule 3).
 2. Pull into the private folder; pseudonymise at ingestion into `seeds/kol_seed.parquet` (kol_id, wallet, source, label_date, rank).
 3. Overlap test against MELT: how many seed wallets appear, tokens and swaps each. MELT covers the bonding curve plus the first
    hour after migration, so partial visibility is expected.

@@ -58,7 +58,7 @@ Decisions made today (add to the decisions log):
 - **RQ-c:** simulated practices (exchange-funded fresh wallets, per-token wallet rotation, delayed entry, split bundles), measured as drop in recovery.
 
 ## 5. KOL seed track (gated, pseudonymised)
-1. **Terms (Week 1):** read terms for Solana Tracker KOL API, GMGN, Kolscan (bake-off test 7) and get Solana Tracker's written answer on academic use. KOL API seeds are already in the approved proposal, so no further approval step is needed.
+1. **Setup (Week 1):** get a Solana Tracker API key and read the GMGN and Kolscan terms before using them (bake-off test 7). KOL API seeds are in the approved proposal, so there is no approval or confirmation step.
 2. **Pull:** priority order: (a) wallets KOLs self-disclose publicly, (b) Solana Tracker KOL endpoints (needs API key; free tier, historical coverage and redistribution terms undocumented, so verify), (c) GMGN / Kolscan only if terms allow. Raw responses go to a git-ignored private folder.
 3. **Pseudonymise at ingestion:** `seeds/kol_seed.parquet` has kol_id, wallet, source, label date, rank; the name table lives off-repo, offline, on one machine.
 4. **Overlap test:** how many seed wallets appear in MELT, how many tokens each traded. MELT only covers the bonding curve plus the first hour after migration, so partial visibility is expected and must be measured.
@@ -81,7 +81,7 @@ Decisions made today (add to the decisions log):
 ## 8. Schedule and gates (7 working weeks, Thanksgiving week for presentation prep)
 | Week | Deliver | Gate |
 |---|---|---|
-| 1 (5-11 Oct) | EVAL_SPEC + PREREGISTRATION signed by both; splits; lookahead audit; signals moved into library; KOL source terms; commit | G0 spec signed; G1 audit passes |
+| 1 (5-11 Oct) | EVAL_SPEC + PREREGISTRATION signed by both; splits; lookahead audit; signals moved into library; KOL API key; commit | G0 spec signed; G1 audit passes |
 | 2 (12-18 Oct) | B0 pipeline + null model; KOL pull and overlap test; tempo check | G-KOL |
 | 3 (19-25 Oct) | B1 graph; matched controls; validation numbers v1 | |
 | 4 (26 Oct-1 Nov) | B2; held-out-signal protocol; floor numbers on validation; WalletLM spike | |
@@ -97,7 +97,7 @@ Decisions made today (add to the decisions log):
 4. Two people, 7 weeks (floor first; WalletLM and RQ-b cuttable).
 5. Mac scoring throughput (cap pairs; G5).
 6. Label transfer from bundlers to influencer wallets (pseudo-pairs; report failure as a finding).
-7. Third-party terms of use for seed sources.
+7. Seed source coverage and plan limits (found out at the first pull).
 8. Ethics drift (hard rules in section 5; Prof informed).
 
 ## Verification (how we know the plan is working)
@@ -111,5 +111,5 @@ Decisions made today (add to the decisions log):
 1. Commit this plan as `docs/PLAN_v3.md`; update `docs/PHASES.md` and the decisions log (D12-D15).
 2. Write `EVAL_SPEC.md` and `PREREGISTRATION.md`; sign off with Ninad.
 3. Implement splits and the lookahead audit; move signal edge builders into `src/wallet_linking/signals/`.
-4. Read KOL source terms and email Solana Tracker support; optionally file the Explorer request.
+4. Get the Solana Tracker API key; optionally file the Explorer request.
 5. Reconcile the 261-row difference with MELT's published count.
