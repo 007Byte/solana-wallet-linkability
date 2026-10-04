@@ -22,6 +22,7 @@ in the other person's area, say so first (a PR comment or a task on the board); 
 | `seeds/` (KOL pull, pseudonymisation), `scripts/signal_gate.py`, `scripts/whale_case_studies.py` | Walker | Ninad | seeds to do |
 | `docs/PLAN_v3.md`, `EVAL_SPEC.md`, `PREREGISTRATION.md`, `KOL_SEEDS.md`, paper, presentation | Walker | Ninad | drafted |
 | `docs/PHASES.md`, `docs/TASKS.md` | shared | each other | see section 4 |
+| `docs/plan-documents/*.docx` (detailed plan v2, overview v1) | shared, one editor per file at a time | each other | see that folder's README |
 
 Ethics and the agent security boundary are Walker's; compute operations (Mac, Explorer or rented GPU) are Ninad's.
 
@@ -42,6 +43,8 @@ Ethics and the agent security boundary are Walker's; compute operations (Mac, Ex
 - The other person reads the diff and approves before merge (plan v2 rule: a human reads the diff before anything reaches `main`).
   Squash-merge. Commit under your own name. Never force-push `main`.
 - Tiny docs fixes in your own files may go straight to `main`; tell the other person.
+- Word files (`docs/plan-documents/`) cannot be merged by git: one editor per file at a time, Track Changes on, and follow the
+  steps in `docs/plan-documents/README.md`.
 - `git pull --rebase` before you start and before you push.
 - Never commit data, the `private/` folder, API keys, or names (see the ethics rules below).
 - A new table or data finding needs an independent verify script (pattern: `verify_pnl.py`, `verify_edges.py`) and, if it is a

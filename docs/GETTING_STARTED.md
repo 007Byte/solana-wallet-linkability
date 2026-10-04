@@ -3,7 +3,8 @@
 Goal: from a fresh clone to the same verified state Walker has, using the expected numbers below as the check.
 Read first, in this order: `docs/TEAM_BRIEF.pdf` (2 pages), `docs/PLAN_v3.md`, `docs/EVAL_SPEC.md`,
 `docs/PREREGISTRATION.md`, `docs/DATA_NOTES.md`, `docs/WORKING_AGREEMENT.md`, then the task board `docs/TASKS.md`.
-The original plan documents (overview v1 and detailed plan v2, Word files) live in the team's OneDrive folder, not in git.
+The original plan documents (overview v1 and detailed plan v2, Word files) are in `docs/plan-documents/`. The repo copies are
+now the master; read that folder's README before editing a Word file.
 
 ## 1. Code (about 5 minutes, no data needed)
 

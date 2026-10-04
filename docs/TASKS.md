@@ -16,7 +16,8 @@ Today's date when written: Sun 4 Oct 2026. Week 1 starts Mon 5 Oct.
 | W1-04 | Get a Solana Tracker API key; store it only in `private/` | Walker | Ninad | Fri 9 Oct | One test call works; nothing committed | Todo |
 | W1-05 | Fix the weekly sync slot and start the hours log | Both | | Mon 5 Oct | Slot written in `WORKING_AGREEMENT.md`; first hours entered in `PHASES.md` | Todo |
 | W1-06 | Decide whether to file the optional Explorer request (free GPUs via the course) | Both | | Fri 9 Oct | Decision logged as D16 | Todo |
-| W1-07 | Confirm the three interfaces in `WORKING_AGREEMENT.md` section 2 | Both | | Mon 5 Oct | Confirmed or amended in that file | Todo |
+| W1-07 | Confirm the hand-off interfaces in `WORKING_AGREEMENT.md` section 2 | Both | | Mon 5 Oct | Confirmed or amended in that file | Todo |
+| W1-08 | Move plan edits to the repo copies in `docs/plan-documents/`: Ninad confirms he can open and edit them; Walker stops editing the OneDrive originals | Both | | Wed 7 Oct | Ninad has opened both files from a fresh pull; first edit (if any) logged in that folder's change log | Todo |
 
 ## Week 2 (12-18 Oct)
 
