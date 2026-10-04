@@ -1,8 +1,9 @@
 # Plan documents (Word)
 
 The team's original plan documents, shared here so both of us can open and update them. **From now on the copies in this
-folder are the master.** The originals in Walker's OneDrive have been moved to
-`...CS6983/Research Proposal/Initial/Archived/` and are not live, so there is only one live version.
+folder are the master.** The originals in Walker's OneDrive
+(`...CS6983/Research Proposal/Initial/`) are not live and must not be edited, so there is only one live version. Moving them
+into an `Archived` subfolder there is pending (Windows currently blocks moves in that folder).
 
 | File | What it is | Maintainer | Notes |
 |---|---|---|---|
@@ -42,4 +43,4 @@ No names or handles of influencers, no wallet-to-person mappings, no API keys or
 | Date | File | Who | What changed |
 |---|---|---|---|
 | 4 Oct 2026 | both | Walker | Copied into the repo unchanged from OneDrive (identical bytes) |
-| 4 Oct 2026 | archive/Project_Plan_v1 | Walker | Earlier plan added as a read-only archive copy; OneDrive originals moved to `Initial/Archived/` |
+| 4 Oct 2026 | archive/Project_Plan_v1 | Walker | Earlier plan added as a read-only archive copy. OneDrive originals are frozen; moving them to `Initial/Archived/` is pending |
