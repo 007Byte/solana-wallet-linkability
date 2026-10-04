@@ -39,3 +39,10 @@ Today's date when written: Sun 4 Oct 2026. Week 1 starts Mon 5 Oct.
 | 6 (9-15 Nov) | WalletLM train and score; RQ-c simulation; RQ-b if G-KOL passed | Ninad (M1), Walker (RQ-b, RQ-c) | |
 | 7 (16-22 Nov) | Comparisons, cost per attribution, writing; code freeze Fri 20 Nov | Both | G-FREEZE |
 | 8 (23-30 Nov) | Presentation prep (no work Thu 26 Nov); present Tue 1 Dec; report due Tue 15 Dec | Both | |
+
+## Parked ideas and notes (not tasks; nothing here is started)
+
+| Date | Idea or note | When to revisit |
+|---|---|---|
+| 4 Oct | **Project database.** A single DuckDB file (`data/melt.duckdb`) with named tables (tokens, wallets, pnl, the four edge tables, and a wallet-sorted `legs` table for instant wallet lookups), a one-page cheat sheet of queries, and a point-and-click front end (DBeaver, the DuckDB browser UI, or Tad). Estimated 1-2 hours. Not needed now: the Parquet files already answer lookups and filters through DuckDB in under a second for most questions (8 s for a wallet lookup across the 187.7M post-migration rows). A GUI can be pointed at the existing Parquet files today with no build. KOL seeds would stay out of it. | If we find ourselves running the same lookups often, or wallet lookups on the post-migration data become a bottleneck |
+| 4 Oct | **Offensive vanity addresses.** A few wallet addresses contain offensive text. Results files show only 8-character prefixes of selected wallets, but check slides, screenshots and tables before showing any wallet address. | Before the 1 Dec presentation and any figure that lists wallets |
