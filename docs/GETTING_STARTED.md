@@ -9,8 +9,8 @@ now the master; read that folder's README before editing a Word file.
 ## 1. Code (about 5 minutes, no data needed)
 
 ```bash
-git clone https://github.com/007Byte/Solana-Blockchain.git
-cd Solana-Blockchain
+git clone https://github.com/007Byte/solana-wallet-linkability.git
+cd solana-wallet-linkability
 python3 -m venv .venv                      # Python 3.11 or newer
 source .venv/bin/activate                  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
