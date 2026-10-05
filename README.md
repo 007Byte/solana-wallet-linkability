@@ -51,6 +51,7 @@ results/           small result files (data_validation, signal_gate, whale_case_
 docs/TEAM_BRIEF.docx / .pdf  two-page brief for the team: scope, milestones, resources, risks, next steps (start here)
 docs/PLAN_v3.md    approved scope, architecture, schedule and gates (full detail)
 docs/EVAL_SPEC.md and docs/PREREGISTRATION.md  evaluation design and decision rules (drafts, need agreement by both of us)
+docs/ONLINE_RESOURCES.md  the websites the project uses, each with a one-line purpose
 docs/plan-documents/  the original plan documents (Word): detailed plan v2 and project overview v1; shared master copies
 docs/GETTING_STARTED.md  set up a second machine and check it matches
 docs/WORKING_AGREEMENT.md  who owns what, hand-off interfaces, git workflow
