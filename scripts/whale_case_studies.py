@@ -27,14 +27,9 @@ DAY = 86400
 
 
 def _seed_labels() -> dict[str, str]:
-    """Known KOL wallets (from the git-ignored private/ seed file) are shown only as KOL_001-style ids, never as addresses."""
-    labels: dict[str, str] = {}
-    for f in sorted((config.REPO_ROOT / "private").glob("kolscan_leaderboard_wallets_*.txt")):
-        wallets = [x.strip() for x in f.read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")]
-        for i, w in enumerate(wallets, 1):
-            labels.setdefault(w, f"KOL_{i:03d}")
-        break  # one seed file for now; a proper seed table with stable ids replaces this
-    return labels
+    """Known KOL wallets (private/kol_registry.csv, git-ignored) are shown only as KOL_001-style ids, never as addresses."""
+    from wallet_linking.seeds import registry
+    return registry.load(config.REPO_ROOT / "private")
 
 
 LABELS = _seed_labels()

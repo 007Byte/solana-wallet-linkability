@@ -41,6 +41,21 @@ the page by a summarising tool (a match is self-verifying, a miss may be a mis-c
 `private/` folder; results show only pseudonymous ids (KOL_001 = page rank 1). The whale case-study script now labels any known
 KOL wallet with its pseudonymous id.
 
+## Adding archived leaderboard snapshots (shows who was on a board during our window)
+
+Save each archived page from your own browser (the web tool used by the assistant cannot reach archive.org): open the snapshot,
+check that the table rows are visible, then Save as ("Webpage, HTML only") into `private/`, named like `wayback_2025-02-20.html`.
+Then, from the repo root:
+
+```
+python -m wallet_linking.seeds.kol_import private/wayback_2025-02-20.html     # writes private/kolscan_wayback_2025-02-20_wallets.txt
+python scripts/kol_overlap.py                                                  # cross-references every list; writes results/kol_overlap.md
+```
+
+Addresses are read exactly from the saved page's links with a regular expression (no summarising tool). Each wallet keeps one
+pseudonymous id across lists via `private/kol_registry.csv` (git-ignored). Names on the page are ignored and never stored. If a
+snapshot shows an empty table in the browser, the archive did not capture the data and there is nothing to import.
+
 ## Open questions
 
 - Does the Solana Tracker API return Dec 2024 to Feb 2025 period data, and on which plan?
