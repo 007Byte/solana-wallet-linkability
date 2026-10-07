@@ -83,6 +83,9 @@ Not established: there is no ground truth for "same owner", so we measure how co
 other. A first test of the influencer premise (nine top-gain wallets, who entered before them) found no group of
 identical wallets recurring beyond chance, with low power; the linked-wallet version of that test is next.
 
+Exploratory KOL-anchored test (`results/kol_anchored_test.md`, development and validation windows; the locked test was not run): wallets linked to KOL
+anchors do not enter before them more often than matched controls, and KOL anchors look no different from placebo anchors.
+
 KOL seeds (`results/kol_overlap.md`): 175 distinct wallets from four public leaderboard lists (today's page and three archived pages
 from Feb-Mar 2025); 142 are in our data and 80 meet the per-wallet activity rule (gate G-KOL needs 30). 114 of the 115 wallets on the
 20 Feb 2025 board are in our data. The addresses are kept out of git (see `docs/KOL_SEEDS.md`); results show only pseudonymous ids.

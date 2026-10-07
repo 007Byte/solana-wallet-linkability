@@ -48,6 +48,7 @@ and the scripts for validation, verification, the signal gate, the whale pilot a
 **Findings so far:** the signal gate passes its fixed criteria but, against a fair baseline (wallets that bought the same token within 30 s),
 same-funder pairs are linked by other signals only about 4x as often; only about 12% of wallets have any bundle, swap or transfer link.
 A pilot on nine top-gain wallets (three of them KOL wallets) found no group of identical wallets recurring before them (low power).
+An exploratory KOL-anchored test (development and validation windows only; locked test not run) found no support for H3: wallets linked to KOL anchors do not enter before them more often than matched controls, and KOL anchors look no different from placebo anchors (`results/kol_anchored_test.md`).
 KOL seeds: 175 distinct wallets from four public leaderboard lists (one current page, three archived pages from Feb-Mar 2025); 142 are in
 MELT; 80 meet the per-wallet activity rule (gate G-KOL needs 30). KOL anchor counts at the 20+ tokens-per-window rule: 71 development,
 84 validation, 50 locked test. Detail: `results/kol_overlap.md`, `docs/KOL_SEEDS.md`.

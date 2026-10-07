@@ -27,7 +27,7 @@ Today's date when written: Sun 4 Oct 2026. Week 1 starts Mon 5 Oct.
 | W2-01 | `parse/denylist.py`: exchange accounts, Jito tip accounts, program and pool accounts, with tests | Ninad | Walker | Fri 16 Oct | Merged; tests pass; sources of each list documented | Todo |
 | W2-02 | B0 candidate generation: per anchor, the wallets that entered earlier, per token, as of a window; output the `candidates` table | Ninad | Walker | Fri 16 Oct | Reproduces plausible early-buyer sets on a known token from a clean checkout; verify script added | Todo |
 | W2-03 | `baselines/null_model.py`: permutation null, matched controls, Benjamini-Hochberg, with synthetic-data tests | Walker | Ninad | Fri 16 Oct | Merged; tests pass; planted-recurrence test is detected | Todo |
-| W2-04 | KOL track: pull seeds, pseudonymise into `seeds/kol_seed.parquet`, overlap test against MELT, apply the G-KOL rule | Walker | Ninad | Sun 18 Oct | G-KOL go or no-go recorded in `PHASES.md` with the counts | In progress: lists imported and cross-referenced 7 Oct, criterion met; the go decision and the pre-registered anchor selection remain |
+| W2-04 | KOL track: pull seeds, pseudonymise into `seeds/kol_seed.parquet`, overlap test against MELT, apply the G-KOL rule | Walker | Ninad | Sun 18 Oct | G-KOL go or no-go recorded in `PHASES.md` with the counts | In progress: lists imported and cross-referenced 7 Oct, criterion met; exploratory anchored test run on dev and validation 7 Oct (no support for H3); the go decision and the proper null-model version remain |
 | W2-05 | Tempo check: compare logged hours with 10-20 h/week and decide cuts | Both | | Sun 18 Oct | Decision logged as D17 | Todo |
 
 ## Weeks 3-8 (detail added each Friday for the next week)

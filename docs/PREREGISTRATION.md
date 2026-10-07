@@ -9,6 +9,7 @@ later change goes in the deviations log with the reason and the date.
   4x versus co-trader pairs) and known-negative rates were seen. They informed the choice of the co-trader pairs as the
   primary negative class and are not confirmatory evidence.
 - Whale pilot (9 wallets): no group of identical wallets recurred beyond chance, low power. Exploratory.
+- **Exploratory KOL-anchored test (7 Oct), development and validation windows only** (`scripts/kol_anchored_test.py`, `results/kol_anchored_test.md`): no support for H3. Linked wallets do not enter before KOL anchors more often than matched controls, and KOL anchors look no different from placebo anchors. The locked test window was not run. Because these two windows have now been looked at, any confirmatory H3 claim rests on the locked test only, and the matching, deny-list and statistic must be frozen before it is run.
 - Split sizes were computed (dev 18,625 tokens, validation 22,630, test 4,354). No model was run on any split.
 - KOL seed overlap (175 distinct wallets from four public leaderboard lists; 142 in our data) and per-window activity counts were
   seen before the anchor rule below was fixed. The 20+ tokens threshold was chosen because 50+ leaves only 20 anchors in the locked
