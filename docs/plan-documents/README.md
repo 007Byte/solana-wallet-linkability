@@ -44,3 +44,4 @@ No names or handles of influencers, no wallet-to-person mappings, no API keys or
 |---|---|---|---|
 | 4 Oct 2026 | both | Walker | Copied into the repo unchanged from OneDrive (identical bytes) |
 | 4 Oct 2026 | archive/Project_Plan_v1 | Walker | Earlier plan added as a read-only archive copy. OneDrive originals are frozen; moving them to `Initial/Archived/` is pending |
+| 7 Oct 2026 | both | Claude Code (for Walker), tracked changes | Amendments since 2 Oct: an update block (plan v2 front matter; overview top), and inline corrections of outdated statements (compute default, MELT schema risk R1, schema open item). **Pending review**: accept or reject each change in Word (Review, Track Changes). Rejecting all restores the 2 Oct text exactly (verified). Current plan: `docs/PLAN_v3.md` |

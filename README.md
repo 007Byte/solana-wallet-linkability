@@ -31,13 +31,15 @@ src/wallet_linking/
   ingest/          MELT JSONL -> Parquet                          (P1, done)
   parse/pnl.py     per-wallet, per-token PnL and entry order      (P2, done)
   signals/edges.py funder, bundle, swap and transfer wallet-pair edges, built point-in-time (P2, done)
+  seeds/           KOL seed import from saved leaderboard pages and stable KOL_nnn ids (addresses are NOT in git)
+  ledger.py        team ledger helper: recent entries, who is working on what, new entry
   parse/           deny-list, co-occurrence graph                 (P2, planned)
   baselines/       null model, graph heuristic, classifier        (P3-P4, planned)
   eval/splits.py   dev / validation / locked-test windows on event time (done)
   eval/lookahead_audit.py  injects future data and checks nothing changes (done)
   eval/            held-out-signal evaluation                     (P4, planned)
   llm/             WalletLM, QLoRA, inference                     (P5, planned)
-tests/             pytest suite (17 tests)
+tests/             pytest suite (26 tests)
 scripts/
   validate_data.py           completeness, integrity and alignment checks on the converted data
   reproduce_melt_features.py runs MELT's own feature code on our data and compares to its published features
@@ -45,9 +47,11 @@ scripts/
   whale_case_studies.py      who entered before the biggest winners, with a permutation null
   signal_gate.py             size, agreement and known-negative checks for the four linking signals
   verify_edges.py            independent check of the saved wallet-pair edge tables
+  kol_overlap.py             cross-references public KOL leaderboard lists with our data (counts and pseudonymous ids only)
 notebooks/         exploration
 configs/           experiment configs
-results/           small result files (data_validation, signal_gate, whale_case_studies)
+results/           small result files (data_validation, signal_gate, whale_case_studies, kol_overlap)
+CLAUDE.md, AGENTS.md  read first, people and coding agents: start and end of session routine, hard rules, reuse map
 docs/TEAM_BRIEF.docx / .pdf  two-page brief for the team: scope, milestones, resources, risks, next steps (start here)
 docs/PLAN_v3.md    approved scope, architecture, schedule and gates (full detail)
 docs/EVAL_SPEC.md and docs/PREREGISTRATION.md  evaluation design and decision rules (drafts, need agreement by both of us)
@@ -56,11 +60,12 @@ docs/plan-documents/  the original plan documents (Word): detailed plan v2 and p
 docs/GETTING_STARTED.md  set up a second machine and check it matches
 docs/WORKING_AGREEMENT.md  who owns what, hand-off interfaces, git workflow
 docs/TASKS.md      task board: owners, due dates, done-when
+docs/LEDGER.md and docs/ledger/entries/  who is working on what now, the state snapshot, and a handoff entry for each piece of work
 docs/PHASES.md     phase map, gates, decisions log, ground rules
 docs/DATA_NOTES.md data rules and traps found in MELT (read before writing a parser)
 ```
 
-## Status (as of 4 Oct 2026)
+## Status (as of 7 Oct 2026)
 
 Verified: the MELT data is converted to Parquet (30.8M pre-migration and 187.7M post-migration trades, 7.0M wallets) and
 passes 19 integrity and alignment checks with 0 failures (2 warnings, both explained in `docs/DATA_NOTES.md`). MELT's own feature code reproduces its published features
@@ -77,6 +82,10 @@ bot-heavy (not yet characterized), so results describe it and not wallets in gen
 Not established: there is no ground truth for "same owner", so we measure how consistently public signals recover each
 other. A first test of the influencer premise (nine top-gain wallets, who entered before them) found no group of
 identical wallets recurring beyond chance, with low power; the linked-wallet version of that test is next.
+
+KOL seeds (`results/kol_overlap.md`): 175 distinct wallets from four public leaderboard lists (today's page and three archived pages
+from Feb-Mar 2025); 142 are in our data and 80 meet the per-wallet activity rule (gate G-KOL needs 30). 114 of the 115 wallets on the
+20 Feb 2025 board are in our data. The addresses are kept out of git (see `docs/KOL_SEEDS.md`); results show only pseudonymous ids.
 
 ## Setup
 

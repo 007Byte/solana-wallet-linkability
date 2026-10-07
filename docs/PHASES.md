@@ -41,7 +41,8 @@ Week 3 is P2 and P3; Week 4 is P3 and P4; Week 5 is P4 and starts P5; Weeks 6-7 
 | D13 | Effort: 10-20 h/week each through 1 Dec; tempo check at end of Week 2. | 4 Oct |
 | D14 | Compute: Mac mini (MLX) for LLM work for now; Explorer or rented GPU decided at G5. Supersedes plan v2 D5 (rent) as the default. | 4 Oct |
 | D15 | RQ-b: floor first; KOL track gated by G-KOL; fallback on-chain-only exploratory. | 4 Oct |
-| D16 | (next decision goes here) | |
+| D16 | KOL seed wallet addresses stay out of git (git-ignored `private/`); Walker shares the lists and registry with Ninad directly. | 7 Oct |
+| D17 | (next decision goes here) | |
 
 ## Rules
 

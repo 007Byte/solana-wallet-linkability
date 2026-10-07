@@ -1,7 +1,7 @@
 # Getting started (for a second machine, e.g. Ninad's Mac)
 
 Goal: from a fresh clone to the same verified state Walker has, using the expected numbers below as the check.
-Read first, in this order: `docs/TEAM_BRIEF.pdf` (2 pages), `docs/PLAN_v3.md`, `docs/EVAL_SPEC.md`,
+Read first, in this order: `CLAUDE.md` (rules and routine), `docs/TEAM_BRIEF.pdf` (2 pages), `docs/LEDGER.md` (current state), `docs/PLAN_v3.md`, `docs/EVAL_SPEC.md`,
 `docs/PREREGISTRATION.md`, `docs/DATA_NOTES.md`, `docs/WORKING_AGREEMENT.md`, then the task board `docs/TASKS.md`.
 The original plan documents (overview v1 and detailed plan v2, Word files) are in `docs/plan-documents/`. The repo copies are
 now the master; read that folder's README before editing a Word file.
@@ -88,7 +88,8 @@ If a number differs, stop and tell Walker before building on it; do not adjust t
 
 - `src/wallet_linking/`: library (see README layout). `scripts/`: runnable checks and analyses. `tests/`: pytest.
 - `data/` (git-ignored): `parquet/` converted trades, `derived/` PnL and edge tables, `tmp/` scratch.
-- `private/` (git-ignored): KOL seed raw data and name table. Never copy it anywhere.
+- `private/` (git-ignored): KOL seed lists (addresses only) and the id registry `kol_registry.csv`. Not in git on purpose; Walker shares them
+  directly (see `docs/KOL_SEEDS.md`). Never commit them.
 - `results/`: small result files written only by scripts. Do not edit by hand.
 
 ## 6. Mac notes

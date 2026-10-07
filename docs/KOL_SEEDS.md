@@ -9,7 +9,8 @@ use them as anchors. We do not identify the owner of any wallet ourselves. A see
 2. The name table and raw API responses live in a git-ignored private folder on one machine, never in git, never on rented hosts.
 3. Raw third-party API data is never redistributed (Solana Tracker terms forbid it without written authorization). We publish
    aggregates only, phrased as statistical relationships between wallets.
-4. Seed rows record source, label date and rank. Results are reported by source (leaderboard winners are a biased sample).
+4. Seed rows record source, label date and rank.
+5. Seed wallet addresses are not stored in git, only in `private/` (see below). Results are reported by source (leaderboard winners are a biased sample).
 
 ## Sources reviewed (4 Oct 2026; re-check before use)
 
@@ -68,6 +69,17 @@ python scripts/kol_overlap.py                                                  #
 Addresses are read exactly from the saved page's links with a regular expression (no summarising tool). Each wallet keeps one
 pseudonymous id across lists via `private/kol_registry.csv` (git-ignored). Names on the page are ignored and never stored. If a
 snapshot shows an empty table in the browser, the archive did not capture the data and there is nothing to import.
+
+## Where the seed addresses live, and how a teammate gets them (decision pending)
+
+The seed wallet addresses are **not in git** (7 Oct 2026: the automated safety check blocked committing them, and we keep to that).
+They live in the git-ignored `private/` folder on Walker's machine: one list file per public page (`kolscan_*wallets*.txt`) and the
+id registry `kol_registry.csv`, which maps each address to its `KOL_nnn` id. Without the registry, ids would differ between
+machines. `tests/test_no_seed_leak.py` fails if any seed address, full or 8-character prefix, appears in a tracked file.
+
+To work on KOL tasks, Ninad needs those files. Proposed: Walker sends the files in `private/` to Ninad directly, outside GitHub, and
+Ninad puts them in his own git-ignored `private/` folder. Walker decides (task W1-09). Saved leaderboard pages contain names and
+must not be shared at all; the lists and registry are enough.
 
 ## Open questions
 

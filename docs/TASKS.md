@@ -11,13 +11,14 @@ Today's date when written: Sun 4 Oct 2026. Week 1 starts Mon 5 Oct.
 | ID | Task | Owner | Reviewer | Due | Done when | Status |
 |---|---|---|---|---|---|---|
 | W1-01 | Agree `EVAL_SPEC.md` and `PREREGISTRATION.md`: walk through together, settle the "starting point" parameters, fill in the agreement tables (gate G0) | Walker | Ninad | Fri 9 Oct | Both initialled and dated; any change logged in the deviations table | Todo |
-| W1-02 | Onboard: clone, install, `pytest` shows 17 passed, get the data (`docs/GETTING_STARTED.md` Route A or B), reproduce the expected numbers | Ninad | Walker | Wed 7 Oct | Ninad confirms the expected numbers match, or lists the differences | Todo |
+| W1-02 | Onboard: clone, install, `pytest` shows 17 passed, get the data (`docs/GETTING_STARTED.md` Route A or B), reproduce the expected numbers | Ninad | Walker | Wed 7 Oct | Ninad confirms the expected numbers match, or lists the differences; he has read `CLAUDE.md` and `docs/LEDGER.md` and tried `python -m wallet_linking.ledger recent 5` | Todo |
 | W1-03 | Pair-review `signals/`, `parse/pnl.py`, the verify scripts and `DATA_NOTES.md` | Ninad | Walker | Fri 9 Oct | Every concern is a PR comment or GitHub issue; Walker answers; "reviewed" noted here | Todo |
 | W1-04 | Get a Solana Tracker API key; store it only in `private/` (no longer blocking: the archived leaderboard snapshots already cover Feb-Mar 2025; the key is only needed for other dates) | Walker | Ninad | Fri 9 Oct | One test call works; nothing committed | Todo |
 | W1-05 | Fix the weekly sync slot and start the hours log | Both | | Mon 5 Oct | Slot written in `WORKING_AGREEMENT.md`; first hours entered in `PHASES.md` | Todo |
 | W1-06 | Decide whether to file the optional Explorer request (free GPUs via the course) | Both | | Fri 9 Oct | Decision logged as D16 | Todo |
 | W1-07 | Confirm the hand-off interfaces in `WORKING_AGREEMENT.md` section 2 | Both | | Mon 5 Oct | Confirmed or amended in that file | Todo |
 | W1-08 | Move plan edits to the repo copies in `docs/plan-documents/`: Ninad confirms he can open and edit them; Walker stops editing the OneDrive originals | Both | | Wed 7 Oct | Ninad has opened both files from a fresh pull; first edit (if any) logged in that folder's change log | Todo |
+| W1-09 | Decide how Ninad gets the KOL seed files (the `private/` lists and `kol_registry.csv`, outside git) and share them | Walker | Ninad | Fri 9 Oct | Ninad has the files in his own `private/`; `pytest` runs the seed-leak guard on his machine | Todo |
 
 ## Week 2 (12-18 Oct)
 

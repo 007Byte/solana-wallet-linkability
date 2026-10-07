@@ -62,7 +62,16 @@ Ethics and the agent security boundary are Walker's; compute operations (Mac, Ex
   and decide cuts (WalletLM first, then RQ-b, then RQ-c; the floor is never cut).
 - No result enters the paper without a second reader.
 
-## 5. Ethics rules (non-negotiable)
+## 5. Ledger and coding agents (so nothing is duplicated and anyone can pick up where the other left off)
+
+- Anyone working here, human or Claude/Code agent, starts by reading `CLAUDE.md`, then `python -m wallet_linking.ledger recent 5` and
+  `python -m wallet_linking.ledger claims`. Agents read `CLAUDE.md` automatically.
+- Before starting a task: check the task board and the claims, then add a claim row in `docs/LEDGER.md` and commit it. When you finish:
+  remove the claim and write a ledger entry (what changed, how it was verified, what was not, handoff, do not redo, open questions).
+- Ledger entries are one file each in `docs/ledger/entries/` and append-only, so two people never edit the same file.
+- An agent commits as its human, adds no Claude or co-author lines, and pushes only when that human says so.
+
+## 6. Ethics rules (non-negotiable)
 
 Wallet-to-wallet only, never real-world identity. No names or handles anywhere in the repo, docs, results, prompts or agents;
 KOLs appear only as `KOL_001`-style ids and the name table stays in the git-ignored `private/` folder on one machine.
