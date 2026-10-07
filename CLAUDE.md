@@ -1,0 +1,62 @@
+# CLAUDE.md: read this first (people and agents)
+
+Project: **Do Separate Wallets Mean Separate Identities? Evidence from Solana** (CS 6983, Fall 2026; Walker Yturbides lead, Ninad Rao
+engineer). We measure how well public on-chain behaviour recovers Solana wallets under common control, using the public MELT dataset.
+It is a **measurement**, never a tool for identifying people. Presentation 1 Dec 2026, report 15 Dec. The protected result ("floor"):
+per-tier precision and recall of recovering held-out linked-wallet signals. Full plan: `docs/PLAN_v3.md`; two-page summary:
+`docs/TEAM_BRIEF.pdf`.
+
+## Start of every session (do this before writing anything)
+1. `git pull --rebase`, then `pytest` (must pass before you change anything).
+2. `python -m wallet_linking.ledger recent 5` (what others did and what to do next) and `python -m wallet_linking.ledger claims`
+   (who is working on what right now). Read `docs/TASKS.md` for your task.
+3. **Check for existing work before building.** Use the reuse map below and `docs/LEDGER.md` "State snapshot". Do not rebuild
+   something that exists; extend it.
+4. Claim your task (row in `docs/LEDGER.md` "Active claims"; commit it). If a claim overlaps yours or is older than 3 working days with
+   no commits, ask the human before taking over.
+
+## End of every session
+1. Remove your claim; write a ledger entry (`python -m wallet_linking.ledger new --who "<person> + <agent>" --task <ID> --title "..."`)
+   and fill every section honestly: what changed, how it was verified (commands and numbers), what was NOT verified, next steps.
+2. Update the task status in `docs/TASKS.md`; log decisions in `docs/PHASES.md` (next is D16).
+3. Commit under the human's own git identity. **Do not add Claude or Co-Authored-By lines to commits** (owner's instruction).
+   **Push only when the human says so.** Never force-push, never change the remote, repo settings or collaborators unasked.
+
+## Hard rules (ethics and safety; non-negotiable)
+- Wallet-to-wallet links only, **never real-world identities**. Never search for who owns a wallet or for a person's associates.
+- **No names or handles** of influencers anywhere: repo, docs, results, prompts, commit messages, slides. KOLs appear only as `KOL_nnn`.
+- **KOL seed wallet addresses are NOT stored in git** (decision 7 Oct 2026; the automated safety check blocked committing them).
+  They live in the git-ignored `private/` folder on Walker's machine. Never commit seed addresses, saved leaderboard pages (they
+  contain names), API keys or the `private/` folder. Results show seed wallets only as `KOL_nnn` (and 8-char prefixes of ordinary
+  wallets are fine). `tests/test_no_seed_leak.py` fails if a seed address appears in tracked files (it needs `private/`).
+- Data (`data/`) is never committed. No private keys anywhere. No real-time output. We release the method, not a lookup tool.
+- Never unpickle a MELT `.pkl` with plain `pickle.load`; use `load_pickle` in `scripts/validate_data.py` (allow-list).
+- Some wallet addresses are vanity strings with offensive text; do not print or paste them into docs or slides.
+- Results are statistical relationships between wallets at a stated evidence tier, never a verdict about a person.
+- Numbers in `results/` and docs come only from scripts. Report failures and unverified items plainly; never invent a number.
+
+## Method rules (so results stay valid)
+- Windows come only from `wallet_linking.eval.splits` (dev, validation, locked test; locked test is run once).
+- Everything is point-in-time: use `after_ts`/`until_ts` in `signals.edges`; the lookahead audit must keep passing.
+- Row key is `(signature, mint, block_index)`; order by `block_slot, block_index`; "before" means strictly earlier (use `rank()`,
+  break ties explicitly). Details and more traps: `docs/DATA_NOTES.md` (read it before writing a parser).
+- New tables need an independent verify script (pattern: `scripts/verify_pnl.py`, `scripts/verify_edges.py`).
+- Build code, never decide results by tuning until a metric looks good. Interfaces between Walker's and Ninad's areas:
+  `docs/WORKING_AGREEMENT.md`.
+
+## Repo map and reuse map (import these, do not duplicate)
+- `config.py`: `REPO_ROOT`, `raw_dir()`, `parquet_dir()` (paths from `.env`). `ingest/to_parquet.py`: JSONL to Parquet.
+- `parse/pnl.py`: per-wallet, per-token PnL and entry order (`build`, CLI). `signals/edges.py`: funder, bundle, swap, transfer edges,
+  point-in-time (`wallet_dictionary`, `first_seen`, `swap_edges`, `transfer_edges`, `bundle_edges`, `funder_edges`).
+- `eval/splits.py`: `WINDOWS`, `bounds`, `split_of`, `as_builder_args`. `eval/lookahead_audit.py`: `audit`.
+- `seeds/`: `kol_import.extract_wallets` (addresses from a saved page), `registry` (stable `KOL_nnn` ids, in `private/`).
+- `ledger.py`: the ledger helper. Scripts: `validate_data`, `verify_pnl`, `verify_edges`, `reproduce_melt_features`, `signal_gate`,
+  `whale_case_studies`, `kol_overlap` (all documented in their docstrings and in `docs/GETTING_STARTED.md`).
+- Planned, not built yet: `parse/denylist.py`, `baselines/` (B0, B1, B2, null model), `eval/heldout.py`, `eval/metrics.py`, `llm/`.
+- Docs: `docs/TASKS.md` (plan), `docs/LEDGER.md` + `docs/ledger/entries/` (what happened and handoffs), `docs/PHASES.md` (gates,
+  decisions, weekly log), `docs/EVAL_SPEC.md` and `docs/PREREGISTRATION.md` (evaluation design), `docs/KOL_SEEDS.md`,
+  `docs/plan-documents/` (Word plan, one editor at a time; read its README).
+
+## Setup and commands
+`python -m venv .venv`, `pip install -r requirements.txt`, `pip install -e .`, `cp .env.example .env` and edit paths; full steps and the
+expected numbers to check against are in `docs/GETTING_STARTED.md`. Python 3.11+. DuckDB over Parquet is the database (no server).

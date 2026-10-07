@@ -1,0 +1,62 @@
+# Team ledger
+
+So that any person or Claude/Code agent can catch up in five minutes, build on the work, and never duplicate or overwrite it.
+Four records, one job each:
+
+| Record | Its job |
+|---|---|
+| `docs/TASKS.md` | The plan: tasks, owners, due dates, done-when |
+| **this file** | Who is working on what **right now** (claims) and the current-state snapshot |
+| `docs/ledger/entries/` | What actually happened and what to do next: one file per piece of work, append-only |
+| `docs/PHASES.md` | Gates, decisions (D-numbers), weekly log and hours |
+
+Read recent entries with `python -m wallet_linking.ledger recent 5`; see the claims with `python -m wallet_linking.ledger claims`.
+
+## Start of a session
+1. `git pull --rebase`, then `pytest` (it must pass before you change anything).
+2. Read the recent entries and the claims; read your task in `docs/TASKS.md`. Check that nothing already exists or is claimed.
+3. Add a row to **Active claims** below (task, who = person + agent, branch, date) and commit it.
+
+## End of a session
+1. Remove your claim row.
+2. `python -m wallet_linking.ledger new --who "Ninad + Claude" --task W2-01 --title "Deny-list v1"` and fill every section: what changed,
+   how it was verified (commands and numbers), the state left behind, the handoff, what not to redo, open questions. Say plainly what
+   you did **not** verify.
+3. Update the task status in `TASKS.md`; log any decision in `PHASES.md`. Commit. Push only when the human says so.
+
+## Rules
+- Entries are append-only. Never edit someone else's entry; write a new one that refers to it. Fix your own mistakes in a new entry too.
+- A claim older than 3 working days with no commits: ask before taking the task over.
+- If your work changes a number in the snapshot below, update the snapshot in the same commit.
+
+## Active claims
+<!-- CLAIMS START -->
+| Task | Who (person + agent) | Branch | Since | Notes |
+|---|---|---|---|---|
+| (none) | | | | |
+<!-- CLAIMS END -->
+
+## State snapshot (7 Oct 2026; keep current)
+
+**Data (not in git; rebuild per `docs/GETTING_STARTED.md`):** MELT converted to Parquet: 30,833,764 launch-phase trades and 187,697,213
+first-hour-after-migration trades; 7,023,839 distinct wallets. Validation: 19 checks pass, 2 explained warnings, 0 failures.
+Derived tables: wallet x token PnL 11,116,218 rows; edge tables (pairs) funder 5,663,461, bundle 805,332, swap 741,479, transfer 1,498,846.
+
+**Built and tested (pytest):** ingest, `parse/pnl.py`, `signals/edges.py`, `eval/splits.py`, `eval/lookahead_audit.py`, `seeds/`, `ledger.py`,
+and the scripts for validation, verification, the signal gate, the whale pilot and the KOL overlap.
+
+**Findings so far:** the signal gate passes its fixed criteria but, against a fair baseline (wallets that bought the same token within 30 s),
+same-funder pairs are linked by other signals only about 4x as often; only about 12% of wallets have any bundle, swap or transfer link.
+A pilot on nine top-gain wallets (three of them KOL wallets) found no group of identical wallets recurring before them (low power).
+KOL seeds: 175 distinct wallets from four public leaderboard lists (one current page, three archived pages from Feb-Mar 2025); 142 are in
+MELT; 80 meet the per-wallet activity rule (gate G-KOL needs 30). KOL anchor counts at the 20+ tokens-per-window rule: 71 development,
+84 validation, 50 locked test. Detail: `results/kol_overlap.md`, `docs/KOL_SEEDS.md`.
+
+**Not built yet:** deny-list, B0, null model and matched controls, B1, B2, held-out-signal protocol code, metrics, WalletLM,
+RQ-c simulation, a one-command pipeline, a lookahead audit on real data.
+
+**Pending decisions:** evaluation spec and pre-registration agreed by both of us (G0); confirm the G-KOL "go"; weekly sync slot;
+how Ninad gets the KOL seed files (they are not in git); optional Explorer request (gate G5 about 2 Nov).
+
+**Known limits to keep in mind:** no ground truth for "same owner"; MELT sees only the launch phase plus the first hour after migration;
+the KOL label is a third-party claim; results describe the linkable, bot-heavy minority of wallets.
