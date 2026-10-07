@@ -28,7 +28,7 @@ Week 3 is P2 and P3; Week 4 is P3 and P4; Week 5 is P4 and starts P5; Weeks 6-7 
 |---|---|---|
 | G0 | Week 1 | `EVAL_SPEC.md` and `PREREGISTRATION.md` agreed by both of us (internal; no outside approval needed) |
 | G1 | Week 1 | Lookahead audit passes: injected future data is caught |
-| G-KOL | End of Week 2 | At least 30 distinct seed wallets, each with 100+ swaps and 50+ tokens in the window; otherwise RQ-b is on-chain-only exploratory |
+| G-KOL | End of Week 2 | At least 30 distinct seed wallets, each with 100+ swaps and 50+ tokens in the window; otherwise RQ-b is on-chain-only exploratory. **Status 7 Oct: criterion met on the data** (80 wallets qualify, 60 from the 20 Feb 2025 board alone; see `results/kol_overlap.md`); go decision to be confirmed in the weekly sync |
 | G-FLOOR | Week 5 | Per-tier precision/recall with intervals under at least two held-out-signal configurations; locked test run once |
 | G5 | about 2 Nov | Measured seconds per pair times planned passes fits the Mac budget; otherwise file Explorer or rent a GPU |
 | G-FREEZE | 20 Nov | Code frozen; every reported number regenerates from a clean checkout |

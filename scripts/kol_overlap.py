@@ -84,7 +84,7 @@ def main() -> None:
             continue
         s = stats[w]
         where = ", ".join(f"{lab.split()[-1]} r{ws.index(w) + 1}" for (lab, _), ws in sources if w in ws)
-        lines.append(f"| {ids[w]} | {where} | {s[0]:,} | {s[1]:,} | {s[2]:,.0f} | {s[3]:,.0f} | {s[4]:.0f} | {s[5]} | {s[6]} |")
+        lines.append(f"| {ids[w]} | {where} | {s[0]:,} | {s[1]:,} | {s[2]:,.0f} | {s[3]:,.0f} | {('-' if s[4] is None else format(s[4], '.0f'))} | {s[5]} | {s[6]} |")
     lines += ["", "## What this does and does not show", "",
               "- Shows: KOL-labelled wallets exist in our data, and many traded heavily across the Dec 2024 to Feb 2025 window.",
               "- Archived pages dated inside or just after the data window show who was on a public leaderboard then; the last column counts "

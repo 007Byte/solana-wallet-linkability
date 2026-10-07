@@ -19,7 +19,7 @@ Observed: wallets recurring before the whale in >=2 events: **0**, >=3: **0**, m
 - null (global): R2 mean 0.3 (95th pct 1), R3 mean 0.02 (95th pct 0); p(R2) = 1.000, p(R3) = 1.000
 - null (time-matched): R2 mean 0.7 (95th pct 2), R3 mean 0.07 (95th pct 1); p(R2) = 1.000, p(R3) = 1.000
 
-### A: `73LnJ7G9`  tokens 1,085, spent 11,248, gain 19,164 SOL (ROI 1.70), early-10 share 23%, dev share 0%, transfers in 6% of tokens
+### A: `KOL_051`  tokens 1,085, spent 11,248, gain 19,164 SOL (ROI 1.70), early-10 share 23%, dev share 0%, transfers in 6% of tokens
 - 0 of its 5 biggest gains were as the first buyer (no predecessors); using its 5 largest gains with order >= 2.
 
 | event (token, order, gain SOL, #predecessors) | |
@@ -73,7 +73,7 @@ Observed: wallets recurring before the whale in >=2 events: **2**, >=3: **0**, m
 | `2XcMH8az` | 2 | 4 | 75% | True |
 | `DxsDJ22z` | 2 | 97 | 38% | False |
 
-### A: `DfMxre4c`  tokens 678, spent 2,867, gain 7,173 SOL (ROI 2.50), early-10 share 36%, dev share 0%, transfers in 19% of tokens
+### A: `KOL_055`  tokens 678, spent 2,867, gain 7,173 SOL (ROI 2.50), early-10 share 36%, dev share 0%, transfers in 19% of tokens
 - 0 of its 5 biggest gains were as the first buyer (no predecessors); using its 5 largest gains with order >= 2.
 
 | event (token, order, gain SOL, #predecessors) | |
@@ -175,10 +175,10 @@ Observed: wallets recurring before the whale in >=2 events: **1**, >=3: **0**, m
 | set | whale | events | R2 | R3 | null R2 (global) | p R2 (global) | p R2 (time-matched) | p R3 (time-matched) |
 |---|---|---|---|---|---|---|---|---|
 | A | `suqh5sHt` | 5 | 0 | 0 | 0.3 | 1.0 | 1.0 | 1.0 |
-| A | `73LnJ7G9` | 5 | 1 | 0 | 0.6 | 0.445 | 0.43 | 1.0 |
+| A | `KOL_051` | 5 | 1 | 0 | 0.6 | 0.445 | 0.43 | 1.0 |
 | A | `o7RY6P2v` | 5 | 0 | 0 | 0.0 | 1.0 | 1.0 | 1.0 |
 | A | `AtTjQKXo` | 5 | 2 | 0 | 0.2 | 0.023 | 0.047 | 1.0 |
-| A | `DfMxre4c` | 5 | 0 | 0 | 0.4 | 1.0 | 1.0 | 1.0 |
+| A | `KOL_055` | 5 | 0 | 0 | 0.4 | 1.0 | 1.0 | 1.0 |
 | B | `KOL_020` | 5 | 1 | 0 | 0.2 | 0.223 | 0.163 | 1.0 |
 | B | `AcBKXmjo` | 5 | 0 | 0 | 0.3 | 1.0 | 1.0 | 1.0 |
 | B | `2nKbwrpX` | 5 | 5 | 0 | 1.4 | 0.044 | 0.083 | 1.0 |

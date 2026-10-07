@@ -31,15 +31,28 @@ use them as anchors. We do not identify the owner of any wallet ourselves. A see
 5. Gate G-KOL: at least 30 distinct seed wallets, each with 100+ swaps and 50+ tokens in the window. Otherwise RQ-b is
    exploratory and on-chain-only.
 
-## First overlap check (7 Oct 2026), `scripts/kol_overlap.py`, results in `results/kol_overlap.md`
+## Results so far (7 Oct 2026), `scripts/kol_overlap.py`, details in `results/kol_overlap.md`
 
-A public KOL leaderboard page lists 50 wallets (full addresses are in the profile links). **23 of the 50 appear in our MELT data**
-(out of 7.0M wallets), all with launch-phase trading, and **19 meet the G-KOL per-wallet rule** (100+ swaps and 50+ tokens);
-the gate needs 30, so more seeds are needed from other timeframes or sources. Caveats: it is a current page, not a Dec 2024 to
-Feb 2025 ranking (a historical period query is still needed to show who was on a leaderboard then); the addresses were read from
-the page by a summarising tool (a match is self-verifying, a miss may be a mis-copy). Seed addresses are in the git-ignored
-`private/` folder; results show only pseudonymous ids (KOL_001 = page rank 1). The whale case-study script now labels any known
-KOL wallet with its pseudonymous id.
+Four public leaderboard lists: today's page (50 wallets) and three archived pages from 20 Feb, 8 Mar and 19 Mar 2025 (115, 115 and
+123 wallets, read exactly from the saved pages' links). 175 distinct wallets in total.
+
+- **The 20 Feb 2025 board, inside our data window:** 114 of its 115 wallets are in our MELT data. 112 had traded in the launch-phase
+  data before that day; 74 had traded 20+ tokens, 62 had 50+ and 47 had 100+ (median 68 tokens).
+- **All lists together:** 142 of 175 wallets are in MELT and **80 meet the G-KOL per-wallet rule** (100+ swaps and 50+ tokens);
+  60 of those are on the 20 Feb 2025 board alone. The gate needs 30, so the criterion is met on the data (confirm the go decision
+  in the weekly sync).
+- **The lists are consistent:** 109 of 115 wallets are shared between the 20 Feb and 8 Mar snapshots and 104 are on all three, which
+  also confirms the extraction is exact. Only 8 of today's 50 were on the Feb 2025 board, so today's page is a poor stand-in for
+  the window and the archived pages are the right seed source.
+- **Today's page alone:** 23 of 50 in MELT, 19 meeting the rule.
+- **The earlier whale case study** (`results/whale_case_studies.md`, chosen purely by profit) already included KOL wallets: three of
+  its nine analysed wallets (KOL_020, KOL_051, KOL_055) are on these boards. None showed a recurring group of identical wallets
+  before it (low power, 5 events each), so that earlier null result partly concerns KOL wallets too.
+
+Limits: the board label is an unverified third-party claim; the timeframe selected on each archived page (daily, weekly or monthly)
+is not recorded; MELT sees only the launch phase and the first hour after migration; the 8 and 19 Mar boards are after our data
+ends. The saved pages contain KOL names, so they stay out of git; only addresses (git-ignored `private/`) and pseudonymous
+ids are used.
 
 ## Adding archived leaderboard snapshots (shows who was on a board during our window)
 
