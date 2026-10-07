@@ -26,6 +26,24 @@ MIN_SPENT = 1.0
 DAY = 86400
 
 
+def _seed_labels() -> dict[str, str]:
+    """Known KOL wallets (from the git-ignored private/ seed file) are shown only as KOL_001-style ids, never as addresses."""
+    labels: dict[str, str] = {}
+    for f in sorted((config.REPO_ROOT / "private").glob("kolscan_leaderboard_wallets_*.txt")):
+        wallets = [x.strip() for x in f.read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")]
+        for i, w in enumerate(wallets, 1):
+            labels.setdefault(w, f"KOL_{i:03d}")
+        break  # one seed file for now; a proper seed table with stable ids replaces this
+    return labels
+
+
+LABELS = _seed_labels()
+
+
+def tag(wallet: str) -> str:
+    return LABELS.get(wallet, wallet[:8])
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--draws", type=int, default=1000)
@@ -42,7 +60,7 @@ def main() -> None:
     T = args.table.replace("\\", "/")
     con.execute(f"""create or replace table buyers as
         select dense_rank() over (order by mint) mint_id, dense_rank() over (order by wallet) wallet_id, mint, wallet,
-               first_buy_ts ts, row_number() over (partition by mint order by first_buy_key) ord,
+               first_buy_ts ts, rank() over (partition by mint order by first_buy_key) ord,
                sol_spent, swap_pnl_sol, is_dev, xfer_in, xfer_out
         from read_parquet('{T}') where first_buy_key is not null""")
 
@@ -58,7 +76,7 @@ def main() -> None:
     }
 
     # ---- arrays for the null: buyers of each token in entry order
-    a = con.execute("select mint_id, wallet_id, ts, ord from buyers order by mint_id, ord").fetchnumpy()
+    a = con.execute("select mint_id, wallet_id, ts, ord from buyers order by mint_id, ord, wallet_id").fetchnumpy()
     mint_id, wid, ts = a["mint_id"], a["wallet_id"], a["ts"]
     n_tok = int(mint_id.max())                       # mint_id is a dense_rank starting at 1
     count = np.bincount(mint_id, minlength=n_tok + 1)  # buyers per token, indexed by mint_id
@@ -84,7 +102,7 @@ def main() -> None:
             first_cells = [e for e in ev if e[2] == 1]
             use = [e for e in ev if e[2] >= 2][: args.events]
             top5_first = sum(1 for e in ev[: args.events] if e[2] == 1)
-            lines.append(f"### {label}: `{w[:8]}`  tokens {tokens:,}, spent {spent:,.0f}, gain {pnl:,.0f} SOL "
+            lines.append(f"### {label}: `{tag(w)}`  tokens {tokens:,}, spent {spent:,.0f}, gain {pnl:,.0f} SOL "
                          f"(ROI {pnl / spent:.2f}), early-10 share {early10:.0%}, dev share {dev_share:.0%}, transfers in {xfer_share:.0%} of tokens")
             lines.append(f"- {top5_first} of its 5 biggest gains were as the first buyer (no predecessors); using its 5 largest gains with order >= 2.")
             if len(use) < 2:
@@ -125,7 +143,7 @@ def main() -> None:
                 lines.append(f"| `{m}` | order {o}, gain {g:,.0f}, {n:,} predecessors |")
             lines.append("")
             lines.append(f"Observed: wallets recurring before the whale in >=2 events: **{r2}**, >=3: **{r3}**, max events together: {rmax}")
-            row = {"set": label, "wallet": w[:8], "events": len(use), "R2": r2, "R3": r3}
+            row = {"set": label, "wallet": tag(w), "events": len(use), "R2": r2, "R3": r3}
             for kind, arr in nulls.items():
                 p2 = (1 + (arr[:, 0] >= r2).sum()) / (1 + len(arr))
                 p3 = (1 + (arr[:, 1] >= r3).sum()) / (1 + len(arr))
@@ -140,13 +158,13 @@ def main() -> None:
             if len(rec):
                 top = rec[np.argsort(-k[k >= 2])][:6]
                 ks = dict(zip(ids.tolist(), k.tolist()))
-                rows = con.execute(f"""select left(wallet, 8), any_value(wallet_id), count(*) tokens, round(avg((ord <= 10)::int), 2) early10,
+                rows = con.execute(f"""select wallet, any_value(wallet_id), count(*) tokens, round(avg((ord <= 10)::int), 2) early10,
                          bool_or(is_dev) dev from buyers where wallet_id in ({','.join(map(str, top.tolist()))}) group by wallet""").fetchall()
                 lines.append("")
                 lines.append("| recurring predecessor | events together | tokens traded overall | early-10 share overall | ever dev |")
                 lines.append("|---|---|---|---|---|")
-                for wl, wi, nt, e10, dv in sorted(rows, key=lambda r: -ks[r[1]]):
-                    lines.append(f"| `{wl}` | {ks[wi]} | {nt:,} | {e10:.0%} | {dv} |")
+                for wl, wi, nt, e10, dv in sorted(rows, key=lambda r: (-ks[r[1]], r[1])):
+                    lines.append(f"| `{tag(wl)}` | {ks[wi]} | {nt:,} | {e10:.0%} | {dv} |")
             lines.append("")
             summary.append(row)
     lines += ["## Summary", "", "| set | whale | events | R2 | R3 | null R2 (global) | p R2 (global) | p R2 (time-matched) | p R3 (time-matched) |",

@@ -36,6 +36,11 @@ source data, not conversion errors. Parsers should respect them.
    guarantee physical row order, so always `ORDER BY block_slot, block_index`; never rely on file order.
    Ties in that key occur only in the duplicated token (identical rows).
 
+7. **Entry-order ties.** Wallets in the same multi-wallet swap share one `(block_slot, block_index)`, so they entered at the
+   same moment. "Entered before X" means a strictly earlier position. Use `rank()`, not `row_number()`, and break any remaining
+   tie explicitly (for example by wallet id), otherwise results change slightly from run to run. `parse/pnl.py` already uses
+   `rank()`; `scripts/whale_case_studies.py` was fixed on 7 Oct and is now reproducible.
+
 ## What `bundle/` contains (from reading MELT's `feat_gen.py`)
 
 - `first_sig_signer.jsonl`: `account` is a trader wallet and `signer` is the wallet that first signed for it

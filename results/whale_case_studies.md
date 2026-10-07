@@ -31,8 +31,8 @@ Observed: wallets recurring before the whale in >=2 events: **0**, >=3: **0**, m
 | `5BDiAcAd` | order 14, gain 196, 13 predecessors |
 
 Observed: wallets recurring before the whale in >=2 events: **1**, >=3: **0**, max events together: 2
-- null (global): R2 mean 0.6 (95th pct 2), R3 mean 0.02 (95th pct 0); p(R2) = 0.446, p(R3) = 1.000
-- null (time-matched): R2 mean 0.6 (95th pct 2), R3 mean 0.04 (95th pct 0); p(R2) = 0.431, p(R3) = 1.000
+- null (global): R2 mean 0.6 (95th pct 2), R3 mean 0.02 (95th pct 0); p(R2) = 0.445, p(R3) = 1.000
+- null (time-matched): R2 mean 0.6 (95th pct 2), R3 mean 0.04 (95th pct 0); p(R2) = 0.430, p(R3) = 1.000
 
 | recurring predecessor | events together | tokens traded overall | early-10 share overall | ever dev |
 |---|---|---|---|---|
@@ -70,8 +70,8 @@ Observed: wallets recurring before the whale in >=2 events: **2**, >=3: **0**, m
 
 | recurring predecessor | events together | tokens traded overall | early-10 share overall | ever dev |
 |---|---|---|---|---|
-| `DxsDJ22z` | 2 | 97 | 38% | False |
 | `2XcMH8az` | 2 | 4 | 75% | True |
+| `DxsDJ22z` | 2 | 97 | 38% | False |
 
 ### A: `DfMxre4c`  tokens 678, spent 2,867, gain 7,173 SOL (ROI 2.50), early-10 share 36%, dev share 0%, transfers in 19% of tokens
 - 0 of its 5 biggest gains were as the first buyer (no predecessors); using its 5 largest gains with order >= 2.
@@ -90,7 +90,7 @@ Observed: wallets recurring before the whale in >=2 events: **0**, >=3: **0**, m
 
 ## Set B
 
-### B: `4DdrfiDH`  tokens 68, spent 2,136, gain 5,386 SOL (ROI 2.52), early-10 share 51%, dev share 0%, transfers in 4% of tokens
+### B: `KOL_020`  tokens 68, spent 2,136, gain 5,386 SOL (ROI 2.52), early-10 share 51%, dev share 0%, transfers in 4% of tokens
 - 0 of its 5 biggest gains were as the first buyer (no predecessors); using its 5 largest gains with order >= 2.
 
 | event (token, order, gain SOL, #predecessors) | |
@@ -140,16 +140,16 @@ Observed: wallets recurring before the whale in >=2 events: **0**, >=3: **0**, m
 | `82fadXTq` | order 67, gain 124, 66 predecessors |
 
 Observed: wallets recurring before the whale in >=2 events: **5**, >=3: **0**, max events together: 2
-- null (global): R2 mean 1.4 (95th pct 4), R3 mean 0.07 (95th pct 1); p(R2) = 0.045, p(R3) = 1.000
-- null (time-matched): R2 mean 1.9 (95th pct 5), R3 mean 0.10 (95th pct 1); p(R2) = 0.082, p(R3) = 1.000
+- null (global): R2 mean 1.4 (95th pct 4), R3 mean 0.06 (95th pct 1); p(R2) = 0.044, p(R3) = 1.000
+- null (time-matched): R2 mean 1.9 (95th pct 5), R3 mean 0.10 (95th pct 1); p(R2) = 0.083, p(R3) = 1.000
 
 | recurring predecessor | events together | tokens traded overall | early-10 share overall | ever dev |
 |---|---|---|---|---|
+| `7gacnWgP` | 2 | 283 | 19% | False |
 | `AXQorCjK` | 2 | 4,467 | 0% | False |
 | `CkgRjE5Z` | 2 | 11,247 | 12% | False |
 | `GZ1XFmbt` | 2 | 2,169 | 14% | False |
 | `ZG98FUCj` | 2 | 22,378 | 6% | False |
-| `7gacnWgP` | 2 | 283 | 19% | False |
 
 ### B: `1119pD4Z`  tokens 243, spent 549, gain 2,319 SOL (ROI 4.23), early-10 share 100%, dev share 0%, transfers in 0% of tokens
 - 0 of its 5 biggest gains were as the first buyer (no predecessors); using its 5 largest gains with order >= 2.
@@ -175,11 +175,11 @@ Observed: wallets recurring before the whale in >=2 events: **1**, >=3: **0**, m
 | set | whale | events | R2 | R3 | null R2 (global) | p R2 (global) | p R2 (time-matched) | p R3 (time-matched) |
 |---|---|---|---|---|---|---|---|---|
 | A | `suqh5sHt` | 5 | 0 | 0 | 0.3 | 1.0 | 1.0 | 1.0 |
-| A | `73LnJ7G9` | 5 | 1 | 0 | 0.6 | 0.446 | 0.431 | 1.0 |
+| A | `73LnJ7G9` | 5 | 1 | 0 | 0.6 | 0.445 | 0.43 | 1.0 |
 | A | `o7RY6P2v` | 5 | 0 | 0 | 0.0 | 1.0 | 1.0 | 1.0 |
 | A | `AtTjQKXo` | 5 | 2 | 0 | 0.2 | 0.023 | 0.047 | 1.0 |
 | A | `DfMxre4c` | 5 | 0 | 0 | 0.4 | 1.0 | 1.0 | 1.0 |
-| B | `4DdrfiDH` | 5 | 1 | 0 | 0.2 | 0.223 | 0.163 | 1.0 |
+| B | `KOL_020` | 5 | 1 | 0 | 0.2 | 0.223 | 0.163 | 1.0 |
 | B | `AcBKXmjo` | 5 | 0 | 0 | 0.3 | 1.0 | 1.0 | 1.0 |
-| B | `2nKbwrpX` | 5 | 5 | 0 | 1.4 | 0.045 | 0.082 | 1.0 |
+| B | `2nKbwrpX` | 5 | 5 | 0 | 1.4 | 0.044 | 0.083 | 1.0 |
 | B | `1119pD4Z` | 5 | 1 | 0 | 0.1 | 0.065 | 0.088 | 1.0 |

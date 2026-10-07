@@ -31,6 +31,16 @@ use them as anchors. We do not identify the owner of any wallet ourselves. A see
 5. Gate G-KOL: at least 30 distinct seed wallets, each with 100+ swaps and 50+ tokens in the window. Otherwise RQ-b is
    exploratory and on-chain-only.
 
+## First overlap check (7 Oct 2026), `scripts/kol_overlap.py`, results in `results/kol_overlap.md`
+
+A public KOL leaderboard page lists 50 wallets (full addresses are in the profile links). **23 of the 50 appear in our MELT data**
+(out of 7.0M wallets), all with launch-phase trading, and **19 meet the G-KOL per-wallet rule** (100+ swaps and 50+ tokens);
+the gate needs 30, so more seeds are needed from other timeframes or sources. Caveats: it is a current page, not a Dec 2024 to
+Feb 2025 ranking (a historical period query is still needed to show who was on a leaderboard then); the addresses were read from
+the page by a summarising tool (a match is self-verifying, a miss may be a mis-copy). Seed addresses are in the git-ignored
+`private/` folder; results show only pseudonymous ids (KOL_001 = page rank 1). The whale case-study script now labels any known
+KOL wallet with its pseudonymous id.
+
 ## Open questions
 
 - Does the Solana Tracker API return Dec 2024 to Feb 2025 period data, and on which plan?
