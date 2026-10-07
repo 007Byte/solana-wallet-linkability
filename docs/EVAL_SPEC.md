@@ -77,7 +77,7 @@ buyer rate against base rate, time-of-day profile.
 
 ## 8. RQ-b and RQ-c (confirmatory only if their gates pass)
 
-- **RQ-b:** for an anchor wallet, predecessors of each of its entries; linked candidates versus matched controls (matched on
+- **RQ-b:** anchors are seed wallets with 20+ tokens first bought in the window (see `PREREGISTRATION.md`); for an anchor wallet, predecessors of each of its entries; linked candidates versus matched controls (matched on
   activity decile and launch window); excess early-entry rate and lead-time distribution; Benjamini-Hochberg across anchors;
   placebo anchors. Wording: statistical relationship between wallets, never a verdict.
 - **RQ-c:** replay simulated practices (fresh wallets funded through an exchange, per-token wallet rotation, delayed entry,

@@ -10,6 +10,9 @@ later change goes in the deviations log with the reason and the date.
   primary negative class and are not confirmatory evidence.
 - Whale pilot (9 wallets): no group of identical wallets recurred beyond chance, low power. Exploratory.
 - Split sizes were computed (dev 18,625 tokens, validation 22,630, test 4,354). No model was run on any split.
+- KOL seed overlap (175 distinct wallets from four public leaderboard lists; 142 in our data) and per-window activity counts were
+  seen before the anchor rule below was fixed. The 20+ tokens threshold was chosen because 50+ leaves only 20 anchors in the locked
+  test window; it was not chosen by looking at any outcome.
 
 ## Confirmatory hypotheses and decision rules
 
@@ -22,7 +25,10 @@ finding, not hidden. Effect sizes are reported either way.
 AUPRC difference excludes 0 in M1's favour on validation and the locked test agrees in sign. Otherwise it is reported as
 not beating B2. Cost per attribution is reported either way.
 
-**H3 (RQ-b, only if G-KOL passes).** Linked candidate wallets enter before the anchor more often than matched controls. Decision
+**H3 (RQ-b, only if G-KOL passes).** Linked candidate wallets enter before the anchor more often than matched controls.
+**Anchor rule (starting point):** a seed wallet is an anchor in a window if it first bought **at least 20 tokens in that window**
+(sensitivity: 10 and 50), and an event counts only if the anchor was not the first buyer and spent at least 1 SOL. Measured
+on 7 Oct (counts only): 71 anchors in development, 84 in validation, 50 in the locked test at the 20+ rule. Decision
 rule: Benjamini-Hochberg q < 0.05 across anchors, at least 5 usable events per anchor, effect reported as excess early-entry
 rate with a bootstrap interval, placebo anchors shown. If G-KOL fails the study is exploratory and labelled so.
 
@@ -48,7 +54,7 @@ It is labelled a simulation.
 
 ## Fixed parameters (starting points)
 
-`MIN_ACTIVITY` 5 trades per window; co-trader window 30 s; negatives 10:1 and 100:1; funder cluster size 2-100; swap and
+KOL anchor: 20+ tokens first bought per window; `MIN_ACTIVITY` 5 trades per window; co-trader window 30 s; negatives 10:1 and 100:1; funder cluster size 2-100; swap and
 transfer rows 2-20 wallets; bundles at most 20 wallets; bootstrap 1,000 repetitions, 95% intervals; BH alpha 0.05.
 
 ## Deviations log
