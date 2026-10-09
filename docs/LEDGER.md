@@ -62,6 +62,8 @@ RQ-b stage 1 on the declared grid (dev window, D28; `results/threshold_sweep.md`
 
 H1 stage 1 CONFIRMATORY on the validation window (single run, protocol tag `validation-protocol`, `results/validation_run.md`): primary cell deficit -0.193 (-0.265, -0.125) at 83 seed anchors, tier none, robust over 18 cells; excess above 25% ruled out (MDE 1.154); the dev result is replicated; the deficit is unexplained; stages 2, 3, 2b not run. Verified by `scripts/verify_sweep.py --window val`.
 
+Locked-test preparation (placebo-only and size-only, D35, `results/test_prep.md`): 49 seed anchors at the primary cell (underpowered), minimum detectable effect 1.325 (above the declared margin 1.25, so no equivalence statement is allowed for the test), pool fit moved more than 0.15 versus dev in every grid cell (instability reported as a finding); verified; the test run protocol is not yet written.
+
 **Not built yet:** B0, null model and matched controls, B1, B2 (a pair-feature gradient-boosting model exists only inside the pseudo-pair script), held-out-signal protocol code, metrics, WalletLM,
 RQ-c simulation, a one-command pipeline. (The lookahead audit on real data passes for the edge builders on dev and val, `results/lookahead_audit_real.md`; the PnL table and the downstream RQ-b scripts are not covered by it.)
 

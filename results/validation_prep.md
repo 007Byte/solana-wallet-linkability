@@ -88,17 +88,17 @@ SE = sd over draws of the mean log-ratio of S*; MDE = 2.80 x SE (80% power, two-
 
 ## 4. Stability of the pool fit: validation against dev (Amendment A rule: report both if a coefficient moves by more than 0.15 at the primary m)
 
-| e | m | b_events dev | b_events val | change | b_crowd dev | b_crowd val | change | pool anchors (val) | flag (> 0.15) |
-|---|---|---|---|---|---|---|---|---|---|
-| 10 | 4 | 1.401 | 1.462 | +0.061 | 0.775 | 0.740 | -0.035 | 11,772 | ok |
-| 10 | 5 | 1.457 | 1.525 | +0.068 | 0.749 | 0.697 | -0.052 | 11,772 | ok |
-| 10 | 6 | 1.514 | 1.587 | +0.073 | 0.725 | 0.668 | -0.057 | 11,772 | ok |
-| 15 | 4 | 1.343 | 1.389 | +0.045 | 0.787 | 0.742 | -0.045 | 9,851 | ok |
-| 15 | 5 | 1.383 | 1.428 | +0.044 | 0.759 | 0.690 | -0.069 | 9,851 | ok |
-| 15 | 6 | 1.415 | 1.463 | +0.048 | 0.732 | 0.658 | -0.074 | 9,851 | ok |
-| 20 | 4 | 1.312 | 1.362 | +0.050 | 0.799 | 0.755 | -0.044 | 8,195 | ok |
-| 20 | 5 | 1.342 | 1.397 | +0.056 | 0.768 | 0.701 | -0.068 | 8,195 | ok |
-| 20 | 6 | 1.367 | 1.427 | +0.060 | 0.743 | 0.664 | -0.080 | 8,195 | ok |
+| e | m | b_events dev | b_events this window | change | b_crowd dev | b_crowd this window | change | pool anchors | flag (> 0.15) | validation fit (b_events, b_crowd; information) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 10 | 4 | 1.401 | 1.462 | +0.061 | 0.775 | 0.740 | -0.035 | 11,772 | ok |  |
+| 10 | 5 | 1.457 | 1.525 | +0.068 | 0.749 | 0.697 | -0.052 | 11,772 | ok |  |
+| 10 | 6 | 1.514 | 1.587 | +0.073 | 0.725 | 0.668 | -0.057 | 11,772 | ok |  |
+| 15 | 4 | 1.343 | 1.389 | +0.045 | 0.787 | 0.742 | -0.045 | 9,851 | ok |  |
+| 15 | 5 | 1.383 | 1.428 | +0.044 | 0.759 | 0.690 | -0.069 | 9,851 | ok |  |
+| 15 | 6 | 1.415 | 1.463 | +0.048 | 0.732 | 0.658 | -0.074 | 9,851 | ok |  |
+| 20 | 4 | 1.312 | 1.362 | +0.050 | 0.799 | 0.755 | -0.044 | 8,195 | ok |  |
+| 20 | 5 | 1.342 | 1.397 | +0.056 | 0.768 | 0.701 | -0.068 | 8,195 | ok |  |
+| 20 | 6 | 1.367 | 1.427 | +0.060 | 0.743 | 0.664 | -0.080 | 8,195 | ok |  |
 
 (Primary cell is e = 15, m = 5. The validation claim uses the validation fit either way; a flag means both fits are reported and the instability is a finding.)
 

@@ -1,4 +1,4 @@
-"""Independent check of scripts/placebo_diagnostics.py (decision D28/D32; pattern of scripts/verify_pnl.py). Run per window: --window dev (default) or val.
+"""Independent check of scripts/placebo_diagnostics.py (decision D28/D32; pattern of scripts/verify_pnl.py). Run per window: --window dev (default), val or test.
 
 Recomputes, in plain pandas/numpy from the definitions in the script header and in docs/PREREGISTRATION.md (not from the script's SQL, and without importing
 eval/matching.py), and compares with the saved intermediates and the logged rows (exploration log for dev, validation-preparation log for val):
@@ -64,11 +64,11 @@ def lowest_bin(values, bins, q, v):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--window", choices=["dev", "val"], default="dev")
+    ap.add_argument("--window", choices=["dev", "val", "test"], default="dev")
     ap.add_argument("--sample", type=int, default=12)
     args = ap.parse_args()
     W = args.window
-    LOGP = explog.LOG_PATH if W == "dev" else explog.VAL_LOG_PATH
+    LOGP = {"dev": explog.LOG_PATH, "val": explog.VAL_LOG_PATH, "test": explog.TEST_PREP_LOG_PATH}[W]
     D = config.REPO_ROOT / "data" / "derived"
     ids = registry.load(config.REPO_ROOT / "private")
     seeds = set(ids)
@@ -163,7 +163,7 @@ def main() -> None:
             r_all = np.full(len(pool), np.nan)
             r_all[selp] = yy - Xp @ bb
             resid[(e, m)] = r_all
-            if W == "val" and e in (10, 15, 20) and m in (4, 5, 6):
+            if W in ("val", "test") and e in (10, 15, 20) and m in (4, 5, 6):
                 lg = last.get(("adj_fit_validation", e, m))
                 cmp(lg is not None and lg["n_pool"] == int(selp.sum()) and abs(lg["a"] - bb[0]) < 6e-6 and abs(lg["b_events"] - bb[1]) < 6e-6 and abs(lg["b_crowd"] - bb[2]) < 6e-6, f"fit e={e} m={m}")
     # size balance with the same seeded placebo draw (floor-5 pool bins, cells by (tokens, events, entry rank) bins)
