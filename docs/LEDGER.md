@@ -33,7 +33,7 @@ Read recent entries with `python -m wallet_linking.ledger recent 5`; see the cla
 <!-- CLAIMS START -->
 | Task | Who (person + agent) | Branch | Since | Notes |
 |---|---|---|---|---|
-| W2-19, W2-20 | Walker + agent | main | 2026-10-09 | threshold sweep (dev window only) and exploration log |
+| (none) | | | | |
 <!-- CLAIMS END -->
 
 ## State snapshot (9 Oct 2026; keep current)
@@ -57,6 +57,8 @@ An exploratory KOL-anchored test (development and validation windows only; locke
 KOL seeds: 175 distinct wallets from four public leaderboard lists (one current page, three archived pages from Feb-Mar 2025); 142 are in
 MELT; 80 meet the per-wallet activity rule (gate G-KOL needs 30). KOL anchor counts at the 20+ tokens-per-window rule: 71 development,
 84 validation, 50 locked test. Detail: `results/kol_overlap.md`, `docs/KOL_SEEDS.md`.
+
+Threshold sweep (dev window, W2-19): KOL anchors show about 1.5x the recurrers of tokens-matched placebos (mean log-ratio +0.3 to +0.6, most of 64 cells), but KOL anchors also have more events (median 77 vs 43); per earlier-buyer slot the excess shrinks to about +0.1 and disappears from m = 5 up. The raw curve is a size effect, not support for H1 (`results/threshold_sweep.md`). Exploration log (W2-20): `results/exploration_log.csv`, 286 tests so far = the dev-window correction family.
 
 **Not built yet:** B0, null model and matched controls, B1, B2 (a pair-feature gradient-boosting model exists only inside the pseudo-pair script), held-out-signal protocol code, metrics, WalletLM,
 RQ-c simulation, a one-command pipeline, a lookahead audit on real data.

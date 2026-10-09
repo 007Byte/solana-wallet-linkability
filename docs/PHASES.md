@@ -51,7 +51,8 @@ Week 3 is P2 and P3; Week 4 is P3 and P4; Week 5 is P4 and starts P5; Weeks 6-7 
 | D23 | Snapshot policy: collect leaderboard snapshots dated before each window where they exist; otherwise use the available snapshots, report results by snapshot date and state the limitation (all current snapshots post-date the development and validation windows). | 9 Oct |
 | D24 | **Decided by Walker (Ninad not yet asked):** the swap tier is kept as a **labelled case**, not a pooled tier (task W2-12). G0 is treated as agreed informally on the basis that Walker and Ninad are aligned; the initials tables stay blank and the open items in `PREREGISTRATION.md` stay open. | 9 Oct |
 | D25 | **Proposed, not yet decided (waiting for Walker's go):** (a) a **threshold sweep** instead of single cutoffs: minimum events 3 to 20, anchor activity 5 to 40+, control strictness; report the whole curve, so a gap like "4 events against a cutoff of 5" shows as a slope; (b) an **exploration log**: every test run on the development window is recorded and the count is the correction family; (c) an optional **fenced exploration agent** on the Mac mini (stretch): development window only, read-only, no network, no keys, no names, outputs to `exploration/` labelled hypothesis-generating, anything promising pre-registered and confirmed on validation. Reason: free-running exploration without (b) is a forking-paths risk that undercuts H1. | 9 Oct |
-| D24 | (next decision goes here) | |
+| D26 | **Decided by Walker:** approve (a) the threshold sweep (W2-19) and (b) the exploration log (W2-20) from D25; **hold** (c) the fenced exploration agent (W2-21) until the sweep and log exist and Walker re-opens it. W2-22 still waits for Walker's go. | 9 Oct |
+| D27 | (next decision goes here) | |
 
 ## Rules
 

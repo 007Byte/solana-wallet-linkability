@@ -1,0 +1,39 @@
+"""Exploration log (task W2-20, decision D25): every test run on the DEVELOPMENT window is recorded, one row per test.
+
+The number of rows is the correction family: any exploratory finding must be reported with `count()` (how many things were tried).
+Only the development window may be logged here; validation and the locked test are confirmatory and never explored.
+Rows hold parameters and aggregate results only (no wallet addresses, no names); the file is tracked in git.
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import json
+from pathlib import Path
+
+from wallet_linking import config
+
+LOG_PATH = config.REPO_ROOT / "results" / "exploration_log.csv"
+FIELDS = ["when_utc", "script", "window", "test", "params", "result"]
+
+
+def log_test(script: str, window: str, test: str, params: dict, result: dict, path: Path = LOG_PATH) -> None:
+    """Append one test. Refuses any window except 'dev'."""
+    if window != "dev":
+        raise ValueError(f"exploration is development-window only, got {window!r}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    new = not path.exists()
+    with path.open("a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        if new:
+            w.writeheader()
+        w.writerow({"when_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), "script": script, "window": window,
+                    "test": test, "params": json.dumps(params, sort_keys=True), "result": json.dumps(result, sort_keys=True)})
+
+
+def count(path: Path = LOG_PATH, script: str | None = None) -> int:
+    """Number of logged tests (optionally for one script): the size of the correction family."""
+    if not path.exists():
+        return 0
+    with path.open(newline="", encoding="utf-8") as f:
+        return sum(1 for r in csv.DictReader(f) if script is None or r["script"] == script)
