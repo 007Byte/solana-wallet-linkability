@@ -68,7 +68,9 @@ Locked-test preparation (placebo-only and size-only, D35, `results/test_prep.md`
 
 H1 stage 1 on the LOCKED TEST window (single run, protocol tag `locked-test-protocol`, `results/locked_test_run.md`): primary cell deficit -0.230 (-0.421, -0.056) at 49 seed anchors, tier none, grid-dependent (14 of 18 cells deficit; equivalence not allowed, MDE 1.325; pool fit flagged in every cell); corroborates the validation outcome, which remains the project's H1 outcome (protocol section 5). Verified by `scripts/verify_sweep.py --window test`.
 
-**Not built yet:** B0, null model and matched controls, B1, B2 (a pair-feature gradient-boosting model exists only inside the pseudo-pair script), held-out-signal protocol code, metrics, WalletLM,
+RQ-a: B0 first development read (D39, D40, `results/b0_dev_read.md`, exploratory): AUC 0.56 to 0.62 against hard co-trader negatives, activity level alone 0.77 to 0.96, coverage 26% to 72%; verified by `scripts/verify_b0_dev_read.py`. Gate G-KOL: GO recorded (D38).
+
+**Not built yet:** the per-candidate null model (W2-03; matched controls exist in the H1 design), B1, B2 (a pair-feature gradient-boosting model exists only inside the pseudo-pair script), held-out-signal protocol code, metrics, WalletLM,
 RQ-c simulation, a one-command pipeline. (The lookahead audit on real data passes for the edge builders on dev and val, `results/lookahead_audit_real.md`; the PnL table and the downstream RQ-b scripts are not covered by it.)
 
 **Waiting on Ninad (review, not yet done):** (the H1 design decisions are approved by Ninad per Walker, D31; W2-23 request kept in `docs/NINAD_REVIEW_REQUEST.md`) the submitted 3-page proposal and the detailed v7 in `docs/proposal/` (W2-16, sent 9 Oct); `parse/denylist.py` (W2-01), `parse/templates.py` (W2-08), `scripts/feature_ablation.py` (W2-09); the KOL seed files (W1-09); initialling `docs/EVAL_SPEC.md` and `docs/PREREGISTRATION.md` (G0).
