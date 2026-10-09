@@ -67,7 +67,8 @@ Week 3 is P2 and P3; Week 4 is P3 and P4; Week 5 is P4 and starts P5; Weeks 6-7 
 | D38 | **Decided by Walker:** (a) **gate G-KOL: GO.** The criterion is met (80 seed wallets with 100+ swaps and 50+ tokens, 30 needed; `results/kol_overlap.md`), so RQ-b is a confirmatory track, as it was already run (D34, D37). (b) **RQ-a starts with B0** (the early-buyer co-occurrence baseline), dev window only, exploratory first read. | 9 Oct |
 | D39 | **B0 defined before it was run** (`docs/EVAL_SPEC.md` 6.1; `docs/PREREGISTRATION.md` "B0 first development read"): K = 10 first buyers, minimum 3 shared tokens, Poisson-binomial permutation null, no fitted parameters; first read on the development window against hard co-trader negatives, exploratory, with the naive shared-token count as the bar. | 9 Oct |
 | D40 | **B0 first development read done** (RQ-a, exploratory, dev only; `results/b0_dev_read.md`): B0 AUC 0.56 to 0.62 against hard co-trader negatives (funder 0.610, transfer 0.622, bundle 0.562, swap case 0.586), above the naive shared-token count for funder and bundle only; activity level alone is much stronger (0.77 to 0.96); coverage 26% to 72% of positives; follow-up diagnostic: the AUC comes from coverage, among covered pairs B0 is at or below chance (0.25 to 0.47); no parameter changed. Verified (`verify_b0_dev_read.py`). Next for RQ-a: B1, B2, the size-only and activity-only baselines as the bar, the held-out protocol and its own confirmatory protocol. | 9 Oct |
-| D41 | (next decision goes here) | |
+| D41 | **Decided by Walker ("write the baselines first"):** the activity-only, size-only and combined baselines A0, S0, AS0 are written before B1 and B2 (`docs/EVAL_SPEC.md` 6.2) and are the bar every model must beat (open decision 4 treated as answered yes, to be confirmed); first development read exploratory, same pair sets as B0. | 9 Oct |
+| D42 | (next decision goes here) | |
 
 ## Rules
 

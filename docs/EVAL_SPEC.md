@@ -94,6 +94,14 @@ B0 is the tier-3 co-entry baseline of section 3: **early-buyer co-occurrence aga
 - **How to read it.** The negatives are co-traders, so early co-entry is partly shared by construction; B0 must beat the naive count to count as evidence beyond co-activity. B0 uses no edge signal, so it is a configuration-C (behaviour-only) result for every held-out configuration. A pair with a high B0 score is a statistical relationship at tier 3, never a statement about an owner.
 - Every test of the read is logged in `results/exploration_log.csv`; the read is verified by `scripts/verify_b0_dev_read.py`.
 
+### 6.2 Activity-only and size-only baselines (decision D41, 9 Oct; written before they were run)
+B0 showed that the bar is not the naive shared-token count: wallets linked by a public signal have much more similar activity than co-traders have. Three label-free baselines make that bar explicit; they have no fitted parameters and are defined for every pair.
+- **Wallet profile in the window** (eligible wallets, as in section 4): activity a_w = number of swap trades in the window (the quantity the `MIN_WALLET_ACTIVITY` floor uses); size m_w = median, over the tokens the wallet bought in the window, of ln(SOL spent on the token) (tokens with SOL spent above zero; token creators excluded).
+- **A0 (activity only)** = -|ln a_a - ln a_b|. **S0 (size only)** = -|m_a - m_b|. **AS0 (both)** = minus the Euclidean distance of (ln a, m) after dividing each by its standard deviation over the eligible wallets of the variant (the standard deviations only standardise; nothing is fitted).
+- **Evaluation:** exactly as B0 (section 6.1): the same pair sets, the same hard co-trader negatives stratified by the activity decile of the less active wallet, 10:1 and 100:1, the same metrics, the same declared sensitivities (activity floors 1 / 3 / 5 / 10, template filter on or off), exploratory on the development window first. A0 is not neutralised by the stratification: the negatives are matched on the activity of the LESS active wallet only, so similarity of the two wallets' activity remains free to carry signal; that is the point of the baseline.
+- **Use as the bar.** Any model (B1, B2, M1) is reported next to the best of A0, S0 and AS0 on each tier and configuration and counts as using more than activity and size only if its AUC exceeds that best baseline with a paired-bootstrap interval for the difference above zero (open decision 4 of `PREREGISTRATION.md` is treated as answered yes by Walker's instruction to write the baselines first, D41; to be confirmed).
+- Every test is logged (`results/exploration_log.csv`); verified by `scripts/verify_baselines_dev_read.py`.
+
 ## 7. Metrics and uncertainty
 
 - Per tier and configuration: precision and recall at fixed false-positive rates, AUPRC, recall at 1% FPR.
