@@ -104,9 +104,11 @@ test window. Run from the repo root with the venv active. Times are from Walker'
 | 3 | `python scripts/pseudopair_linkability.py` | about 5 min | `results/pseudopair_linkability.md` | `python scripts/verify_pseudopair_inputs.py` prints PASS |
 | 4 | `python scripts/pseudopair_transfer.py` (add `--denylist`, then `--denylist --templates`) | about 8 min each | `results/pseudopair_transfer*.md` | `python scripts/verify_pseudopair_transfer.py` prints PASS (748 swap, 2,596 transfer pairs, plain run) |
 | 5 | `python scripts/feature_ablation.py` | about 10 min | `results/feature_ablation.md` | full-model row equals the `--denylist --templates` transfer numbers |
+| 6 | `python scripts/dataset_summary.py` | a few min | `results/dataset_summary.md` | token, wallet, window and KOL counts (KOL section needs `private/`) |
+| 7 | `python scripts/early_entry_profile.py` | about 10 min | `results/early_entry_profile.md` | needs `private/` seeds; descriptive counts only, before any null model |
 
 Steps 1 and 2 must run before the flags in step 4 and 5. Outputs are deterministic (fixed seeds, hash-ordered samples): a second run must give
-identical tables. `private/` (KOL seeds) is NOT needed for any step in this section; only the KOL scripts need it.
+identical tables. `private/` (KOL seeds) is NOT needed for steps 1 to 5; step 7 and the KOL section of step 6 need it.
 
 ## 6. Mac notes
 

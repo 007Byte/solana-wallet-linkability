@@ -25,6 +25,8 @@ This is a measurement, not an exposé. We link wallets to wallets, never to real
 
 Minimum publishable result: measured precision and recall for behavioural wallet linking under the held-out-signal protocol, on a public dataset, before any language model is involved (Phase 4).
 
+**More:** where our data comes from now and later: `docs/DATA_SOURCES.md`; lessons from prior work: `docs/PRIOR_WORK.md`; dataset counts: `results/dataset_summary.md`.
+
 ## Repository layout
 
 ```

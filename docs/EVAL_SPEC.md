@@ -94,9 +94,46 @@ sizes may simply reflect similar funding amounts (untested), so B2 must be compa
 
 ## 8. RQ-b and RQ-c (confirmatory only if their gates pass)
 
-- **RQ-b:** anchors are seed wallets with 20+ tokens first bought in the window (see `PREREGISTRATION.md`); for an anchor wallet, predecessors of each of its entries; linked candidates versus matched controls (matched on
-  activity decile and launch window); excess early-entry rate and lead-time distribution; Benjamini-Hochberg across anchors;
-  placebo anchors. Wording: statistical relationship between wallets, never a verdict.
+### 8.1 RQ-b in three stages (v0.3 draft, 9 Oct; decided with Walker, to be agreed with Ninad)
+
+The question is not "which wallets are linked to a KOL" but **do the same wallets, or the same group of wallets, consistently enter before a known KOL across
+many tokens, and how far ahead?** Three stages, each run only if the previous one shows something beyond the null:
+
+1. **Recurrence.** Which wallets enter before an anchor more often than the base-rate null predicts?
+2. **Group consistency.** Do the wallets that recur form a group that appears together across the anchor's tokens, and does the same group persist in a later window?
+3. **Lead time.** Only for a consistent group: how far ahead of the KOL does it enter, and is that distance itself consistent (seconds or minutes)?
+
+No time threshold (such as 30 seconds) defines a group. Lead time is an outcome we measure at stage 3, not a rule we apply at stage 1.
+
+### 8.2 Definitions
+- **Anchor:** a seed wallet that first bought 20+ tokens in the window. **Event:** (anchor, token) where the anchor first bought in the window, was not the first buyer, and spent at least 1 SOL; anchors need 5+ events.
+- **Before:** a candidate's first buy comes strictly earlier than the anchor's in (block_slot, block_index) order. Same-transaction ties are dropped, not counted either way.
+- **Early-entry rate of candidate c against anchor a:** r = k / n, where n is the number of events in which c also bought (ties dropped) and k the number in which c was before.
+- **Lead time:** anchor first-buy time minus candidate first-buy time, in seconds (timestamps have one-second resolution).
+- **Candidates exclude:** deny-listed accounts, token creators, and (for the strata below) are stratified on snipers and creation-block buyers.
+
+### 8.3 Base-rate null model (to be finalised with Ninad, task W2-03)
+Principle: a wallet that is simply active, or early, in many tokens will appear before any given KOL by chance. For candidate c and anchor a, the null asks how often c would be
+before a *typical wallet like a* on the same tokens.
+- **Control anchors:** wallets matched to a on activity (tokens-traded decile) and usual entry position (median entry-rank decile), and, as a separate stratum, wallets flagged as snipers (first K = 5 blocks) or creation-block buyers.
+- **Expected rate** r0 = c's early-entry rate against the control anchors on the same tokens. **Excess** e = r - r0.
+- **Test:** under the null, k is binomial (or hypergeometric) with n trials and rate r0; the p-value is P(K >= k). Link-label permutation within strata (as in `baselines/kol_stats.py`) is the exact alternative.
+  Correct across all candidates of an anchor and across anchors with Benjamini-Hochberg (q < 0.05); require at least 5 events.
+- **Placebo anchors** (matched non-KOL wallets) run through the identical pipeline show what the method finds when there is no KOL.
+
+### 8.4 Stage 2 and 3 metrics
+- **Group size** = recurrers per anchor passing stage 1. **Pair co-occurrence lift:** for two recurrers, the share of anchor tokens where both are before, divided by the product of their individual shares (independence null).
+- **Group presence:** share of the anchor's events in which at least g recurrers are before, against the same statistic with event labels permuted (the raw version is uninformative: see `results/early_entry_profile.md`).
+- **Persistence:** overlap (Jaccard) of the recurrer set between the development and validation windows.
+- **Evidence overlay:** share of recurrer pairs also linked by funding, bundle or transfer evidence (this connects RQ-b to RQ-a).
+- **Lead time (stage 3):** median and interquartile range of lead time per group; dispersion across the anchor's tokens; comparison with matched controls. A group "enters about 30 seconds ahead" or "about 30 minutes ahead" only if that holds across several tokens.
+
+### 8.5 Rough scale (descriptive, raw, before any null; `results/early_entry_profile.md`)
+Development window: 71 anchors, 8,405 events; 217,657 candidate wallets were before an anchor at least once, 4,716 on 5+ events and 1,161 on 10+. Lead time over all before-events:
+median 148 s (quartiles 30 s and 850 s); over recurrers median 81 s. Only 3% of recurrers are first-ten buyers in half their own tokens, so recurrence is not mostly sniping. But "97% of an anchor's events have a recurrer before it"
+is expected by chance with about 156 recurrers per anchor, which is why the null model comes first.
+
+### 8.6 RQ-c
 - **RQ-c:** replay simulated practices (fresh wallets funded through an exchange, per-token wallet rotation, delayed entry,
   split bundles) and measure the drop in recovery under configuration C. It is a simulation, stated as such.
 

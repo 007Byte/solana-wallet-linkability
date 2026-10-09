@@ -28,6 +28,12 @@ project (decision D18). The course proposal says the same.
 | 8 | Language-model comparison | WalletLM against B2 on ambiguous pairs | Not started (gated by G5) | An optional scorer |
 | 9 | Cost per attribution | Tokens, dollars and minutes per attribution | Not started | Sizing a live system |
 
+**The live product (roadmap) and where each block goes.** The live system is a lagged monitor over recent public chain data (never real-time output; 30+ days lag), built on the
+hypothesis this research tests, with the proven blocks as its foundation. Layers (plan v2 section 6.1): **L1 intake** (stream recent transactions), **L2 reconcile** (backfill what intake missed),
+**L3 triage** (parse into trades, apply the deny-list and filters, build signals, score with the null model and baselines; deterministic code carries all the volume), **L4 judgment** (WalletLM
+scores only ambiguous pairs; an investigator and an auditor agent are roadmap, read-only), **L5 evidence store** (DuckDB over Parquet with provenance). Mapping: blocks 1 to 4 become L3 and L5; block 5 is the
+yardstick every release is judged against; block 6 is the L3 scoring core; block 7 feeds seed wallets (a live leaderboard replaces saved pages); block 8 is L4; block 9 sizes it. See `docs/DATA_SOURCES.md` for the sources each layer needs.
+
 **Not proven by this project (the first work of the live phase):**
 - **Raw-transaction parsing.** Our trades come from MELT's already-parsed rows. A live system must parse raw Solana transactions into the same rows
   (bake-off tests 1 and 2 would check that nothing is missed).
@@ -97,6 +103,11 @@ project (decision D18). The course proposal says the same.
 ## 6. LLMs and agents
 - Principle: deterministic code carries the volume; an LLM sees only what needs judgment.
 - **M1 WalletLM:** Qwen2.5-7B (provisional, confirm licence), QLoRA via MLX on the Mac. Serialise pair-level summaries (fallback R7) at 512-1,024 tokens. Train on tiered labels plus pseudo-pairs (one wallet across periods). **Week-4 spike:** zero-shot 8B on 200 pairs on the Mac; measure tokens and seconds per pair and accuracy against B2. Cap Mac scoring at 5-10k pairs per pass. **Gate G5 (about 2 Nov):** if the planned passes exceed the Mac budget, file Explorer or rent a GPU.
+- **WalletLM structure (M1).** *Role:* scores whether two wallets look like they are under common control, only for ambiguous pairs with no tier-1 evidence; never decides alone. *Base model:* an open 7 to 8B model
+  (Qwen2.5-7B first, Llama-3.1-8B fallback; confirm licence and that its training cutoff is before 1 Dec 2024). *Fine-tuning:* QLoRA (4-bit base model with small trainable adapter layers), on the Mac mini with MLX first. *Input:* a numeric pair summary of 512 to
+  1,024 tokens: each wallet's profile (activity, spend, entry position, delay, holding, hour profile), the shared-token timeline (relative order and lead times), and which evidence tiers are present; **no names, token names or free text**, so attacker-controlled text cannot steer it.
+  *Output:* a score from the token probabilities plus a one-line reason, calibrated on validation. *Training data:* tiered labels plus pseudo-pairs (a wallet's two time halves), under the held-out-signal protocol. *Evaluation:* paired bootstrap against B2 on ambiguous pairs, against a zero-shot
+  and a structured-prompt version of the same model (lesson from Luo et al., `docs/PRIOR_WORK.md`), with cost per attribution. *Safety:* read-only, no keys, no signing tools.
 - **Agents A1/A2:** roadmap only. If built: Hermes in a container, read-only tools, no keys, no marketplace skills, 30-day-plus lag.
 - **Build loops (Claude CLI):** code only (parser, null model, harness), never results; unit tests as backpressure; capped iterations and cost; a human reads each diff.
 
