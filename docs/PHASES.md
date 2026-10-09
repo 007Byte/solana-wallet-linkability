@@ -46,7 +46,8 @@ Week 3 is P2 and P3; Week 4 is P3 and P4; Week 5 is P4 and starts P5; Weeks 6-7 
 | D18 | Project framing: within one semester we prove the phenomenon and the fundamental building blocks on historical data, so that live data can be connected later. The blocks are derived from the live architecture (`docs/LIVE_ARCHITECTURE.md`), not listed from what already exists. Continuous live collection is roadmap. See `PLAN_v3.md` section 0. | 9 Oct |
 | D19 | Live design principles: a collector, one storage structure and CPU analysis come first (no powerful GPUs long-term; a language model is optional); coverage follows the KOL leaderboards all day rather than individual coins; analysis is lagged (30+ days), aggregate, with no lookup or real-time output. See `docs/LIVE_ARCHITECTURE.md`. | 9 Oct |
 | D20 | Four feasibility checks are in scope this semester, with pass criteria written first: S1 parser fidelity, S2 leaderboard capture (after the terms-of-use review), S3 intake completeness, E1 collector-view sufficiency on MELT. Cut order if hours are short: WalletLM, RQ-c, S3, S1, S2; E1 last. | 9 Oct |
-| D21 | (next decision goes here) | |
+| D21 | Decision criteria are written in the proposal as approaches, not fixed numbers: the proposal says what is tracked and the form of the rule; thresholds are chosen on the development window and recorded before the validation and locked-test runs, and may be refined during development but never after those results are seen. Outcomes are tiered (strong, partial, none), and the rest of the project stands whatever H1's outcome. The test-reduction approach is hierarchical: one aggregate test per anchor against placebo anchors first, then wallet-level tests inside passing anchors. | 9 Oct |
+| D22 | (next decision goes here) | |
 
 ## Rules
 

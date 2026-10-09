@@ -68,8 +68,8 @@ transfer rows 2-20 wallets; bundles at most 20 wallets; bootstrap 1,000 repetiti
 4. Whether B2 must beat a trade-size-only baseline to count as using more than size.
 5. The terms-of-use review of the leaderboard source (W2-10), because RQ-b depends on it.
 6. **Snapshot dating (D3):** all snapshots post-date the development and validation windows, so anchors chosen from them are selected on later performance. Use only snapshots dated before each window, or report by snapshot date with the limitation stated.
-7. **The number of tests (D1):** how to avoid an underpowered null model (`EVAL_SPEC.md` section 8.3a).
-8. **What counts as support for the RQ-b hypothesis (D2):** a rule in the form "the KOL anchors' pass rate exceeds the placebo anchors' by an amount whose 95% interval excludes zero on validation, with the locked test agreeing in sign" is preferred to a fixed count N.
+7. **The number of tests (D1): decided as an approach (9 Oct, D21):** hierarchical, one aggregate test per anchor against placebo anchors first, then wallet-level tests inside passing anchors with a minimum number of events chosen on the development window (`EVAL_SPEC.md` section 8.3a). The exact settings are still to be fixed on the development window.
+8. **What counts as support for the RQ-b hypothesis (D2): decided as a form, not a number (9 Oct, D21):** the KOL anchors pass the null more often than placebo anchors by a margin chosen on the development window, and the groups reappear in a later window; reported as strong, partial or none. The numeric margin is written down before the validation and locked-test runs and is not changed after they are seen.
 9. **Naming and priority:** the draft proposal (v5) calls the RQ-b hypothesis "H1" and makes RQ-b the primary result, while this document calls the RQ-a floor "H1" and protects the floor above everything else. Pick one hypothesis numbering and one protected result.
 
 ## Deviations log
