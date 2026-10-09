@@ -36,7 +36,7 @@ Read recent entries with `python -m wallet_linking.ledger recent 5`; see the cla
 | (none) | | | | |
 <!-- CLAIMS END -->
 
-## State snapshot (7 Oct 2026; keep current)
+## State snapshot (9 Oct 2026; keep current)
 
 **Data (not in git; rebuild per `docs/GETTING_STARTED.md`):** MELT converted to Parquet: 30,833,764 launch-phase trades and 187,697,213
 first-hour-after-migration trades; 7,023,839 distinct wallets. Validation: 19 checks pass, 2 explained warnings, 0 failures.
@@ -60,6 +60,16 @@ MELT; 80 meet the per-wallet activity rule (gate G-KOL needs 30). KOL anchor cou
 
 **Not built yet:** B0, null model and matched controls, B1, B2 (a pair-feature gradient-boosting model exists only inside the pseudo-pair script), held-out-signal protocol code, metrics, WalletLM,
 RQ-c simulation, a one-command pipeline, a lookahead audit on real data.
+
+**Waiting on Ninad (review, not yet done):** `parse/denylist.py` (W2-01), `parse/templates.py` (W2-08), `scripts/feature_ablation.py` (W2-09); the
+KOL seed files (W1-09); initialling `docs/EVAL_SPEC.md` and `docs/PREREGISTRATION.md` (G0).
+
+**Next actions, in order:** (1) decide the swap tier's role in the evaluation spec (draft D17: 748 validation pairs fall to 10 after the deny-list);
+(2) test whether the spend similarity that carries the transfer is just similar funding amounts (needs funded or transferred amounts; check what the data records);
+(3) null model and matched controls (W2-03), then the proper KOL-anchored test; (4) one run of the whole chain on the locked test, under the protocol.
+
+**Official course proposal:** the Word proposal (`Project_Proposal_draft.docx`, working copy with tracked changes) lives in Walker's OneDrive, not in this repo; it is
+being finalised for submission. Once final, a copy goes in `docs/plan-documents/`.
 
 **Pending decisions:** evaluation spec and pre-registration agreed by both of us (G0); confirm the G-KOL "go"; weekly sync slot;
 how Ninad gets the KOL seed files (they are not in git); optional Explorer request (gate G5 about 2 Nov).

@@ -92,6 +92,22 @@ If a number differs, stop and tell Walker before building on it; do not adjust t
   directly (see `docs/KOL_SEEDS.md`). Never commit them.
 - `results/`: small result files written only by scripts. Do not edit by hand.
 
+## 5b. Rebuild the behaviour-only results (needs the Section 3 tables; run in this order)
+
+These produce the files in `results/` for the behaviour-only linkability work. Each script writes its own result file and refuses the locked
+test window. Run from the repo root with the venv active. Times are from Walker's Windows laptop (8 GB DuckDB limit, 4 threads).
+
+| Step | Command | Time | Writes | Check |
+|---|---|---|---|---|
+| 1 | `python scripts/build_denylist.py` | about 6 min | `data/derived/denylist_dev.parquet`, `denylist_val.parquet`, `results/denylist_summary.md` | `python scripts/verify_denylist.py` prints PASS (7 swap and 477 transfer hubs in validation) |
+| 2 | `python scripts/build_template_filter.py` | about 10 min | `data/derived/templates_dev.parquet`, `templates_val.parquet`, `results/template_filter_v2_summary.md` | flags exactly 10% of wallets (1,481 of 14,806 in validation). `--rule v1` reproduces the failed v1 (95% flagged) |
+| 3 | `python scripts/pseudopair_linkability.py` | about 5 min | `results/pseudopair_linkability.md` | `python scripts/verify_pseudopair_inputs.py` prints PASS |
+| 4 | `python scripts/pseudopair_transfer.py` (add `--denylist`, then `--denylist --templates`) | about 8 min each | `results/pseudopair_transfer*.md` | `python scripts/verify_pseudopair_transfer.py` prints PASS (748 swap, 2,596 transfer pairs, plain run) |
+| 5 | `python scripts/feature_ablation.py` | about 10 min | `results/feature_ablation.md` | full-model row equals the `--denylist --templates` transfer numbers |
+
+Steps 1 and 2 must run before the flags in step 4 and 5. Outputs are deterministic (fixed seeds, hash-ordered samples): a second run must give
+identical tables. `private/` (KOL seeds) is NOT needed for any step in this section; only the KOL scripts need it.
+
 ## 6. Mac notes
 
 LLM work later uses MLX (Apple silicon only). Keep the Mac copy small (Route B, about 5 GB). Heavy DuckDB jobs run fine on
