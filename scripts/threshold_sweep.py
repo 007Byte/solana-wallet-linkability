@@ -56,8 +56,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--placebos", type=int, default=4, help="placebo anchors per KOL anchor and per strictness level")
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--no-log", action="store_true", help="deterministic replay for scripts/verify_*: do not append to the exploration log (use --out to avoid overwriting the results file)")
     ap.add_argument("--out", type=Path, default=config.REPO_ROOT / "results" / "threshold_sweep.md")
     args = ap.parse_args()
+    record = (lambda *a, **k: None) if args.no_log else explog.log_test
     D = config.REPO_ROOT / "data" / "derived"
     ids = registry.load(config.REPO_ROOT / "private")
     rng = np.random.default_rng(11)
@@ -117,6 +119,10 @@ def main() -> None:
     hist = con.execute("""select aw wallet, k, count(*) c from (
                             select e.aw, p.wallet, count(*) k from ev e join pc p on p.mint = e.mint and p.wallet <> e.aw and p.bk < e.ak group by 1, 2)
                           group by 1, 2""").df()
+    for name, df_ in (("verify_sweep_hist", hist), ("verify_sweep_plc", plc)):   # intermediates for scripts/verify_sweep.py (git-ignored)
+        con.register("tmp_df", df_)
+        con.execute(f"copy tmp_df to '{(D / f'{name}.parquet').as_posix()}' (format parquet)")
+        con.unregister("tmp_df")
     log(f"recurrence histogram built: {len(hist):,} rows over {con.execute('select count(*) from ev').fetchone()[0]:,} events")
 
     def recurrers(wallets: list[str], m: int) -> pd.Series:
@@ -160,7 +166,7 @@ def main() -> None:
                 share = float(np.mean(np.array(ratios) > 0))
                 res = {"anchors": len(ratios), "median_R_kol": float(np.median(rk_used)), "median_R_placebo": float(np.median(rp_med)),
                        "mean_logratio": round(float(mean), 4), "ci_lo": round(float(lo), 4), "ci_hi": round(float(hi), 4), "share_gt1": round(share, 3)}
-                explog.log_test("threshold_sweep.py", WINDOW, "stage1_recurrence_vs_placebo", {"strictness": level, "T": T, "m": m, "events_min": EVENTS_MIN}, res)
+                record("threshold_sweep.py", WINDOW, "stage1_recurrence_vs_placebo", {"strictness": level, "T": T, "m": m, "events_min": EVENTS_MIN}, res)
                 results.append({"strictness": level, "T": T, "m": m, **res})
                 lines.append(f"| {level} | {T} | {m} | {len(ratios)} | {res['median_R_kol']:.0f} | {res['median_R_placebo']:.1f} | "
                              f"{mean:+.3f} ({lo:+.3f}, {hi:+.3f}) | {share:.0%} |")
@@ -181,7 +187,7 @@ def main() -> None:
         lr = np.log((k_ + 1e-9) / (p_ + 1e-9)); mean, lo, hi = boot_ci(lr, args.boot, rng)
         res = {"anchors": len(pairs), "median_kol": float(np.median(k_)), "median_placebo": float(np.median(p_)), "mean_logratio": round(float(mean), 4),
                "ci_lo": round(float(lo), 4), "ci_hi": round(float(hi), 4)}
-        explog.log_test("threshold_sweep.py", WINDOW, f"diagnostic_{name.split()[0]}", {"T": 20, "strictness": "events"}, res)
+        record("threshold_sweep.py", WINDOW, f"diagnostic_{name.split()[0]}", {"T": 20, "strictness": "events"}, res)
         lines.append(f"| {name} | {res['median_kol']:.1f} | {res['median_placebo']:.1f} | {mean:+.3f} ({lo:+.3f}, {hi:+.3f}) |")
     lines += ["", "Recurrers per earlier-buyer slot, R(m) / (events x crowd):", "", "| min events m | KOL median | placebo median | mean log-ratio (95% CI) |", "|---|---|---|---|"]
     for m in M_GRID:
@@ -194,7 +200,7 @@ def main() -> None:
         lr = np.log((k_ + 1e-3) / (p_ + 1e-3)); mean, lo, hi = boot_ci(lr, args.boot, rng)
         res = {"anchors": len(pairs), "median_kol": float(np.median(k_)), "median_placebo": float(np.median(p_)), "mean_logratio": round(float(mean), 4),
                "ci_lo": round(float(lo), 4), "ci_hi": round(float(hi), 4)}
-        explog.log_test("threshold_sweep.py", WINDOW, "diagnostic_recurrers_per_slot", {"T": 20, "strictness": "events", "m": m}, res)
+        record("threshold_sweep.py", WINDOW, "diagnostic_recurrers_per_slot", {"T": 20, "strictness": "events", "m": m}, res)
         lines.append(f"| {m} | {res['median_kol']:.4f} | {res['median_placebo']:.4f} | {mean:+.3f} ({lo:+.3f}, {hi:+.3f}) |")
     n_log = explog.count()
     df = pd.DataFrame(results)

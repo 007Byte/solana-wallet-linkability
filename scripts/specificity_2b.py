@@ -49,8 +49,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--placebos", type=int, default=4)
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--no-log", action="store_true", help="deterministic replay for scripts/verify_*: do not append to the exploration log (use --out to avoid overwriting the results file)")
     ap.add_argument("--out", type=Path, default=config.REPO_ROOT / "results" / "specificity_2b.md")
     args = ap.parse_args()
+    record = (lambda *a, **k: None) if args.no_log else explog.log_test
     D = config.REPO_ROOT / "data" / "derived"
     ids = registry.load(config.REPO_ROOT / "private")
     rng = np.random.default_rng(13)
@@ -103,6 +105,11 @@ def main() -> None:
     rel = con.execute("""select e.aw, p.wallet, sum((p.bk < e.ak)::int) b, sum((p.bk > e.ak)::int) a from ev e
                          join pc p on p.mint = e.mint and p.wallet <> e.aw where e.half = 2 and p.wallet in (select wallet from mem_df) group by 1, 2""").df()
     log(f"second-half rows for group members: {len(rel):,}")
+    plc_df = pd.DataFrame([(k_, p_) for k_, ps_ in plc_of.items() for p_ in ps_], columns=["kol", "placebo"])
+    for name, df_ in (("verify_2b_g1", g1), ("verify_2b_rel", rel), ("verify_2b_plc", plc_df)):   # intermediates for scripts/verify_specificity_2b.py (git-ignored)
+        con.register("tmp_df", df_)
+        con.execute(f"copy tmp_df to '{(D / f'{name}.parquet').as_posix()}' (format parquet)")
+        con.unregister("tmp_df")
     rel_by = {aw: sub.set_index("wallet")[["b", "a"]] for aw, sub in rel.groupby("aw")}
 
     def share(anchor_list: list[str], grp: set) -> float:
@@ -151,7 +158,7 @@ def main() -> None:
         res = {"anchors": len(own), "median_group": float(np.median(sizes)), "own": round(float(own.mean()), 4), "other_kol": round(float(oth.mean()), 4),
                "placebo": round(float(pla.mean()), 4), "own_minus_other": [round(d1, 4), round(l1, 4), round(h1, 4)], "own_minus_placebo": [round(d2, 4), round(l2, 4), round(h2, 4)],
                "jaccard_kol_kol": round(float(np.mean(jk)), 5), "jaccard_kol_placebo": round(float(np.mean(jp)), 5)}
-        explog.log_test("specificity_2b.py", WINDOW, "stage2b_specificity", {"m": m, "T_min": T_MIN, "events_min": EVENTS_MIN}, res)
+        record("specificity_2b.py", WINDOW, "stage2b_specificity", {"m": m, "T_min": T_MIN, "events_min": EVENTS_MIN}, res)
         lines.append(f"| {m} | {len(own)} | {np.median(sizes):.0f} | {own.mean():.3f} | {oth.mean():.3f} | {pla.mean():.3f} | {d1:+.3f} ({l1:+.3f}, {h1:+.3f}) | "
                      f"{d2:+.3f} ({l2:+.3f}, {h2:+.3f}) | {np.mean(jk):.4f} | {np.mean(jp):.4f} |")
         log(f"m = {m} done")
