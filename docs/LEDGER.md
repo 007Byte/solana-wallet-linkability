@@ -53,7 +53,7 @@ Transfer test (validation window): the same-wallet model ranks cross-wallet link
 Deny-list v1 (exchange accounts and hubs with more than 100 partners; 518 accounts in validation) built and verified; it removes 30% of validation swap pairs, 20% of transfer and 5% of bundle. With it, the transfer result holds (AUC funder 0.94, transfer 0.81, bundle 0.77), but the swap tier almost vanishes (748 pairs to 10), so its role in the evaluation needs deciding (`results/denylist_summary.md`, `results/pseudopair_transfer_denylist.md`).
 Template-bot filter: v1 (10+ unlinked near-duplicates within the own-half radius) failed, flagging 95% of wallets; v2 (densest 10% by distance to the 10th unlinked neighbour) works. With deny-list and v2 both applied the transfer result holds: AUC funder 0.92, transfer 0.80, bundle 0.78 against co-trader pairs (`results/template_filter_v2_summary.md`, `results/pseudopair_transfer_templates.md`).
 Feature ablation (deny-list and template filter applied): trade size (SOL spent per token) carries most of the behaviour-only transfer: without it transfer AUC falls 0.105 and same-wallet top-1 from 38% to 23%; spend alone gives funder 0.88, transfer 0.83, bundle 0.76. Whether similar spend is just similar funding is untested (`results/feature_ablation.md`).
-An exploratory KOL-anchored test (development and validation windows only; locked test not run) found no support for H3: wallets linked to KOL anchors do not enter before them more often than matched controls, and KOL anchors look no different from placebo anchors (`results/kol_anchored_test.md`).
+An exploratory KOL-anchored test (development and validation windows only; locked test not run) found no support for the old H3 (now H1): wallets linked to KOL anchors do not enter before them more often than matched controls, and KOL anchors look no different from placebo anchors (`results/kol_anchored_test.md`).
 KOL seeds: 175 distinct wallets from four public leaderboard lists (one current page, three archived pages from Feb-Mar 2025); 142 are in
 MELT; 80 meet the per-wallet activity rule (gate G-KOL needs 30). KOL anchor counts at the 20+ tokens-per-window rule: 71 development,
 84 validation, 50 locked test. Detail: `results/kol_overlap.md`, `docs/KOL_SEEDS.md`.
@@ -61,20 +61,15 @@ MELT; 80 meet the per-wallet activity rule (gate G-KOL needs 30). KOL anchor cou
 **Not built yet:** B0, null model and matched controls, B1, B2 (a pair-feature gradient-boosting model exists only inside the pseudo-pair script), held-out-signal protocol code, metrics, WalletLM,
 RQ-c simulation, a one-command pipeline, a lookahead audit on real data.
 
-**Waiting on Ninad (review, not yet done):** `parse/denylist.py` (W2-01), `parse/templates.py` (W2-08), `scripts/feature_ablation.py` (W2-09); the
-KOL seed files (W1-09); initialling `docs/EVAL_SPEC.md` and `docs/PREREGISTRATION.md` (G0).
+**Waiting on Ninad (review, not yet done):** the submitted 3-page proposal and the detailed v7 in `docs/proposal/` (W2-16, sent 9 Oct); `parse/denylist.py` (W2-01), `parse/templates.py` (W2-08), `scripts/feature_ablation.py` (W2-09); the KOL seed files (W1-09); initialling `docs/EVAL_SPEC.md` and `docs/PREREGISTRATION.md` (G0).
 
-**Next actions, in order:** (1) decide the swap tier's role in the evaluation spec (draft D17: 748 validation pairs fall to 10 after the deny-list);
-(2) test whether the spend similarity that carries the transfer is just similar funding amounts (needs funded or transferred amounts; check what the data records);
-(3) null model and matched controls (W2-03), then the proper KOL-anchored test; (4) one run of the whole chain on the locked test, under the protocol. Also open: terms-of-use review of the leaderboard source (W2-10), real-data lookahead audit (W2-11), the swap tier (W2-12), the hours log.
+**Next actions, in order:** (1) Ninad reviews the proposal (W2-16); Walker submits it. (2) Agree the spec and pre-registration (G0) and decide the swap tier (W2-12). (3) Null model, matched controls and placebo anchors (W2-03, W2-14); choose the H1 margin and the minimum events on the development window and write them in `PREREGISTRATION.md`; then RQ-b stage 1 on validation. (4) Earlier leaderboard snapshots (W2-13), the terms-of-use review (W2-10), the human-subjects confirmation with Prof. Singhal (W2-17), the real-data lookahead audit (W2-11), the hours log. (5) The locked test, once. Stretch work (WalletLM, collector checks) only if weeks 1 to 6 are on time.
 
-**Framing (D18):** this project proves the building blocks (`docs/PLAN_v3.md` section 0); live blockchain and live leaderboard connection are roadmap.
+**Framing (D18, D22):** this project proves the phenomenon (H1, RQ-b) and the building blocks of a later live system (`docs/PLAN_v3.md` section 0); the H1 outcome is primary and never cut; RQ-a validates the method; the language-model comparison, the collector checks and live collection are stretch work or roadmap.
 
-**Official course proposal:** the Word proposal (`Project_Proposal_draft.docx`, working copy with tracked changes) lives in Walker's OneDrive, not in this repo; it is
-being finalised for submission. Once final, a copy goes in `docs/plan-documents/`.
+**Official course proposal:** the 3-page version for Prof. Singhal and the detailed 9-page v7 are in `docs/proposal/` (see its README). The 3-page version was sent to Ninad for review on 9 Oct and is not yet submitted; v7 is the reference for the repo documents. **Length caveat:** at 12 pt the 3-page version measures 4 pages (W2-18).
 
-**Pending decisions:** evaluation spec and pre-registration agreed by both of us (G0); confirm the G-KOL "go"; weekly sync slot;
-how Ninad gets the KOL seed files (they are not in git); optional Explorer request (gate G5 about 2 Nov).
+**Pending decisions:** Ninad's review of the proposal; evaluation spec and pre-registration agreed by both of us (G0); the swap tier (W2-12); the H1 margin and minimum events (on the development window); confirm the G-KOL "go"; weekly sync slot; how Ninad gets the KOL seed files (they are not in git); the terms-of-use review and the human-subjects confirmation before further collection.
 
 **Known limits to keep in mind:** no ground truth for "same owner"; MELT sees only the launch phase plus the first hour after migration;
 the KOL label is a third-party claim; results describe the linkable, bot-heavy minority of wallets.

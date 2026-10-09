@@ -1,6 +1,6 @@
 # Live architecture and the building blocks it implies
 
-DRAFT v0.1, 9 Oct 2026. Designed top-down with Walker; to be agreed with Ninad (task W2-15). The building blocks in `docs/PLAN_v3.md` section 0 are **derived from this
+DRAFT v0.1, 9 Oct 2026. Designed top-down with Walker; to be agreed with Ninad (task W2-15, low priority). **Status after the submitted proposal (D22): this is the next-phase design; the collector checks S1, S2, S3, E1 in section 6 are stretch work.** The building blocks in `docs/PLAN_v3.md` section 0 are **derived from this
 document**, not the other way round. An earlier version of that section listed what we had already built and called it "the building blocks"; that was backwards.
 
 ## 1. Constraints that shape the design
@@ -72,7 +72,7 @@ Three blocks decide whether the product can exist and are unproven today: **B4 p
 ## 6. What this project proves, in order
 - **P1. The phenomenon.** Do consistent groups enter before documented KOLs beyond a base-rate null (RQ-b stages 1 to 3 on MELT)? This is the motivation for building the collector. If it fails, that is the finding and the live phase is not justified.
 - **P2. The analysis blocks** (B5 to B13) work on historical data under the held-out protocol.
-- **P3. The collector can feed the pipeline,** by four small checks, each with a pass criterion written before it is run:
+- **P3 (stretch work, only if weeks 1 to 6 are on time). The collector can feed the pipeline,** by four small checks, each with a pass criterion written before it is run:
   - **S1 Parser fidelity (Ninad).** From raw transactions, rebuild MELT's trade rows for 2 or 3 tokens. Pass: same wallets, same order, amounts within 1%.
   - **S2 Leaderboard capture (Walker).** After the terms-of-use review, capture one leaderboard source repeatedly for a day. Pass: snapshots parse, rankings match the saved-page importer's output on a known day.
   - **S3 Intake completeness (Ninad).** Collect 3 known tokens through the live route. Pass: no missing trades against an explorer; cost per token measured.
@@ -82,8 +82,8 @@ Three blocks decide whether the product can exist and are unproven today: **B4 p
 Not in this project: running the collector continuously, WalletLM in production, investigator and auditor agents, social data.
 
 ## 7. Cut rules and cost
-Estimated effort: S1 and S3 two days each, S2 one day plus the terms review, E1 two days. If the tempo check (W2-05) says hours are short, cut in this order: WalletLM, RQ-c, S3, S1, S2, E1 last, because E1 is research and
-tests the live design cheaply. The floor and P1 are never cut.
+Estimated effort: S1 and S3 two days each, S2 one day plus the terms review, E1 two days. Per decision D22 all of this is stretch work: it is cut first (WalletLM, then S3, S1, S2, with E1 last among them because E1 is research and
+tests the live design cheaply), then RQ-c. The H1 outcome (P1) is never cut.
 
 ## 8. Risks
 - **Scraping terms.** A leaderboard that forbids scraping blocks B1; fall back to an official API (Solana Tracker KOL API, key required, no redistribution) or manual snapshots.

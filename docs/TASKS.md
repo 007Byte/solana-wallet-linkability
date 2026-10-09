@@ -38,20 +38,21 @@ Today's date when written: Sun 4 Oct 2026. Week 1 starts Mon 5 Oct. **Status rev
 | W2-12 | Decide the swap tier's role (D17: 748 validation pairs fall to 10 after the deny-list): drop, redefine or keep as a labelled case in `EVAL_SPEC.md` | Both | | Fri 16 Oct | Decision written in the spec and `PHASES.md` | Todo |
 | W2-13 | Gather more leaderboard snapshots, dated BEFORE each window starts (Wayback: early Dec 2024, mid Jan 2025, mid Feb 2025; other KOL lists if terms allow), to fix the dating caveat (D3) and run each against the database with `kol_import` and `kol_overlap`; count new in-MELT wallets before adding them | Walker | Ninad | Sun 18 Oct | New wallets counted and added to the private registry; `docs/DATA_SOURCES.md` updated | Todo |
 | W2-14 | Finalise the base-rate null model and the three-stage RQ-b definition (`EVAL_SPEC.md` section 8) together with Ninad; folds into W2-03 | Both | | Fri 16 Oct | Definitions agreed; synthetic-data tests planned | Todo |
-| W2-15 | Agree `docs/LIVE_ARCHITECTURE.md` (blocks B1 to B15, coverage strategy, the four feasibility checks and their pass criteria) with Ninad | Walker | Ninad | Fri 16 Oct | Both initialled; changes logged | Todo |
+| W2-15 | (Stretch, low priority) Agree `docs/LIVE_ARCHITECTURE.md` (blocks B1 to B15, coverage strategy, the four feasibility checks and their pass criteria) with Ninad | Walker | Ninad | Fri 16 Oct | Both initialled; changes logged | Todo |
+| W2-16 | Ninad reviews the submitted 3-page proposal and the detailed v7 in `docs/proposal/`; comments go to Walker before submission | Ninad | Walker | Mon 12 Oct | Comments written; changes agreed | In progress (sent 9 Oct) |
+| W2-17 | Confirm with Prof. Singhal that the study is not human-subjects research, before any further collection (stated in the proposal) | Walker | | Fri 16 Oct | Confirmation noted in `docs/PHASES.md` | Todo |
+| W2-18 | Fix the length of the short proposal: it must be 2 to 3 pages. At 12 pt (current setting) it is 4 pages; either confirm that 10.5 to 11 pt is allowed or cut about a quarter of the words (candidates: design commitments, preliminary observations, detail in the statistical-analysis step, the URLs in reference [5]) | Walker | Ninad | Mon 12 Oct | Measures 3 pages or fewer in Word at the required font size | Todo |
 
 ## Weeks 3-8 (detail added each Friday for the next week)
 
-| Week | Planned deliverable (see `PLAN_v3.md` section 8) | Lead | Gate |
+| Weeks | Planned deliverable (as in the submitted proposal; see `PLAN_v3.md` section 8) | Lead | Gate |
 |---|---|---|---|
-| 3 (19-25 Oct) | B1 graph heuristic; matched controls; validation numbers v1 | Ninad (B1), Walker (controls) | |
-| 4 (26 Oct-1 Nov) | B2 classifier; held-out-signal protocol (`eval/heldout.py`); floor numbers on validation; WalletLM spike on the Mac | Ninad (B2, spike), Walker (protocol) | |
-| 5 (2-8 Nov) | Floor on the locked test, once; WalletLM serialisation design | Walker, Ninad | G-FLOOR, G5 |
-| 6 (9-15 Nov) | WalletLM train and score; RQ-c simulation; RQ-b if G-KOL passed | Ninad (M1), Walker (RQ-b, RQ-c) | |
-| 7 (16-22 Nov) | Comparisons, cost per attribution, writing; code freeze Fri 20 Nov | Both | G-FREEZE |
-| 8 (23-30 Nov) | Presentation prep (no work Thu 26 Nov); present Tue 1 Dec; report due Tue 15 Dec | Both | |
+| 3-4 (19 Oct-1 Nov) | Null model, matched controls and placebo anchors (Walker); baselines B0 to B2 and `eval/heldout.py` (Ninad with Walker); RQ-b stage 1 on validation | Walker (null model, stage 1), Ninad (baselines) | |
+| 5-6 (2-15 Nov) | RQ-b stages 2 and 3; RQ-a; RQ-c; then the locked test, run once with thresholds fixed | Walker (RQ-b, RQ-c), Ninad (RQ-a) | G-H1 |
+| 7-8 (16-30 Nov) | Cost measurement; writing; code freeze Fri 20 Nov; presentation prep (no work Thu 26 Nov); present Tue 1 Dec; report due Tue 15 Dec | Both | G-FREEZE |
+| Stretch | WalletLM comparison; collector checks S1, S2, S3, E1; only if weeks 1 to 6 are on time | Ninad (M1, S1, S3), Walker (S2, E1) | G5 (only if WalletLM runs) |
 
-## Feasibility checks (decision D20; in scope, small, pass criteria written before each run)
+## Feasibility checks (stretch work, decision D22 which supersedes D20; small, pass criteria written before each run; only if weeks 1 to 6 are on time)
 
 | ID | Check | Owner | Reviewer | When | Pass criterion | Status |
 |---|---|---|---|---|---|---|
@@ -60,7 +61,7 @@ Today's date when written: Sun 4 Oct 2026. Week 1 starts Mon 5 Oct. **Status rev
 | S3 | Intake completeness: collect 3 known tokens through the live route; measure cost | Ninad | Walker | Week 4 | No trades missing against an explorer; cost per token recorded | Todo |
 | E1 | Collector-view sufficiency: on MELT, recompute RQ-b from only what the collector would see (KOL-traded tokens, backfilled candidates, a control sample) | Walker | Ninad | Weeks 4 to 5 | Conclusions unchanged within the intervals; otherwise state the coverage needed | Todo |
 
-If hours run short the cut order is WalletLM, RQ-c, S3, S1, S2; E1 last (see `docs/LIVE_ARCHITECTURE.md` section 7).
+The cut order is: all stretch work first (WalletLM, then S3, S1, S2, with E1 last among them), then RQ-c; the H1 outcome is never cut (see `docs/LIVE_ARCHITECTURE.md` section 7).
 
 ## Live-phase prerequisites (roadmap; not tasks for this project, nothing here is started)
 

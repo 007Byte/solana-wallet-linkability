@@ -1,4 +1,4 @@
-# Evaluation spec (DRAFT v0.2, 9 Oct; needs agreement by Walker and Ninad: internal gate G0)
+# Evaluation spec (DRAFT v0.4, 9 Oct, aligned with the submitted proposal; needs agreement by Walker and Ninad: internal gate G0)
 
 Implements section 5 of detailed plan v2 and section 4 of `docs/PLAN_v3.md`. Decision rules and thresholds live in
 `docs/PREREGISTRATION.md`. If this spec and the code disagree, fix one of them before running anything.
@@ -12,7 +12,7 @@ Implements section 5 of detailed plan v2 and section 4 of `docs/PLAN_v3.md`. Dec
 It is not: accuracy at identifying same-owner wallets (there is no ground truth); a statement about wallets outside the
 linkable population (about 12% of wallets, bot-heavy); or any statement about a named person.
 
-This spec is the yardstick for the building blocks the project proves (`PLAN_v3.md` section 0, decision D18). Running the same
+Aligned with the submitted proposal (decision D22): the primary question is RQ-b, hypothesis H1 (section 8); RQ-a (sections 3 to 7) validates the signals and models; RQ-c is a simulation; the WalletLM model M1 and the collector checks are stretch work. This spec is the yardstick for the building blocks the project proves (`PLAN_v3.md` section 0, decision D18). Running the same
 protocol on live data is roadmap, not part of this project.
 
 ## 2. Data and windows
@@ -84,7 +84,7 @@ sizes may simply reflect similar funding amounts (untested), so B2 must be compa
 | B0 | early-buyer co-occurrence with permutation null | no label learning |
 | B1 | graph heuristic (union-find with evidence weights) | uses only allowed edges per configuration |
 | B2 | gradient boosting on pair features | tuned on dev, chosen on validation |
-| M1 | WalletLM (QLoRA) | must beat B2 on ambiguous pairs (no tier-1 evidence) or is reported as not beating it |
+| M1 | WalletLM (QLoRA) | stretch work (D22): must beat B2 on ambiguous pairs (no tier-1 evidence) or is reported as not beating it |
 
 ## 7. Metrics and uncertainty
 
@@ -94,7 +94,7 @@ sizes may simply reflect similar funding amounts (untested), so B2 must be compa
 
 ## 8. RQ-b and RQ-c (confirmatory only if their gates pass)
 
-### 8.1 RQ-b in three stages (v0.3 draft, 9 Oct; decided with Walker, to be agreed with Ninad)
+### 8.1 RQ-b (hypothesis H1) in three stages (decided with Walker; matches the submitted proposal; to be agreed with Ninad)
 
 The question is not "which wallets are linked to a KOL" but **do the same wallets, or the same group of wallets, consistently enter before a known KOL across
 many tokens, and how far ahead?** Three stages, each run only if the previous one shows something beyond the null:
@@ -158,7 +158,7 @@ All on development and validation windows only; the locked test has not been tou
 | Same-wallet matching (halves of one wallet's history) | `pseudopair_linkability.py` | Behaviour alone matches a wallet's halves: 27.9% top-1 among 3,000 (chance 0.03%); rises with activity | 40+ tokens in the window (20+ per half) |
 | Cross-wallet transfer (same-wallet model scores linked pairs) | `pseudopair_transfer.py` | AUC against co-trader pairs: funder 0.92, transfer 0.80, bundle 0.78 with deny-list and template filter | 40+ tokens, validation |
 | Feature ablation | `feature_ablation.py` | Trade size carries most of it (without it transfer AUC falls 0.105; alone it gives 0.88 funder) | same |
-| KOL-anchored test (H3) | `kol_anchored_test.py` | No support for H3 | 20+ tokens per window |
+| KOL-anchored test (old H3, now H1) | `kol_anchored_test.py` | No support for the old H3 | 20+ tokens per window |
 
 These used a stricter population (40+ tokens) than `MIN_ACTIVITY` = 5 because each half needs 20 tokens. They are config-C proxies and do not replace the
 confirmatory B2 runs, which use `MIN_ACTIVITY` unless changed at G0.

@@ -57,9 +57,9 @@ Ethics and the agent security boundary are Walker's; compute operations (Mac, Ex
   `In progress` and committing; one owner per task. If you are blocked, set `Blocked` and say on what.
 - **Weekly 30-minute sync** (proposed: Mondays; pick the slot and write it here: ______). Agenda: gate status, hours spent,
   cuts made, blockers. Log the outcome in the weekly log at the top of `docs/PHASES.md`.
-- **Decisions** go in the decisions log in `docs/PHASES.md` (next is D22). Technical questions go on the pull request or a GitHub issue.
+- **Decisions** go in the decisions log in `docs/PHASES.md` (next is D24). Technical questions go on the pull request or a GitHub issue.
 - **Hours:** each of us logs hours per week in `docs/PHASES.md`. At the end of Week 2 we compare against the 10-20 h/week plan
-  and decide cuts (WalletLM first, then RQ-b, then RQ-c; the floor is never cut).
+  and decide cuts (stretch work first, then RQ-c; the H1 outcome is never cut).
 - No result enters the paper without a second reader.
 
 ## 5. Ledger and coding agents (so nothing is duplicated and anyone can pick up where the other left off)
@@ -75,5 +75,5 @@ Ethics and the agent security boundary are Walker's; compute operations (Mac, Ex
 
 Wallet-to-wallet only, never real-world identity. No names or handles anywhere in the repo, docs, results, prompts or agents;
 KOLs appear only as `KOL_001`-style ids and the name table stays in the git-ignored `private/` folder on one machine.
-No private keys. No real-time output. We release the method, not a lookup tool. Results are statistical relationships between
+No private keys. No real-time output. We release the method, not a lookup tool. We believe the study is not human-subjects research and confirm that with Prof. Singhal before any further collection. Results are statistical relationships between
 wallets at a stated evidence tier, never a verdict about a person.

@@ -1,6 +1,6 @@
 # Phase map and decisions log
 
-Mirrors detailed plan v2 and the approved v3 update (`docs/PLAN_v3.md`). Phases 1-5 are committed before 1 Dec 2026;
+Mirrors detailed plan v2 and the approved v3 update (`docs/PLAN_v3.md`). Phases 1-4 are committed before 1 Dec 2026, P5 (WalletLM) is stretch work since 9 Oct (D22);
 6-8 are roadmap. Update the status column every week with the gate result, hours spent and any cuts.
 
 | Phase | Window | Owner | Code lives in | Status (9 Oct) |
@@ -8,8 +8,8 @@ Mirrors detailed plan v2 and the approved v3 update (`docs/PLAN_v3.md`). Phases 
 | P1 Foundation | Oct 5-18 | both | `ingest/`, `config.py`, `eval/` | Data layer, PnL and edge tables, evaluation windows and lookahead audit done and verified (audit not yet run on real data). KOL seed lists imported (175 wallets). Eval spec and pre-registration drafted (v0.2), awaiting agreement (G0). |
 | P2 Parser + B0 | Oct 12-25 | Ninad | `parse/`, `signals/`, `baselines/` | PnL and signals library done. Deny-list v1 and template filter v2 drafted by Walker + agent, awaiting Ninad's review. B0 not started. |
 | P3 Null model + B1 | Oct 19-Nov 1 | Ninad | `baselines/` | Not started (an exploratory KOL-anchored statistic exists, `baselines/kol_stats.py`; the agreed null model is W2-03). |
-| P4 FLOOR: classifier + held-out-signal eval | Oct 26-Nov 8 | Walker | `eval/` | Not started as the confirmatory floor. Early exploratory reads of configuration C (behaviour only) exist: `results/pseudopair_*.md`, `results/feature_ablation.md`. |
-| P5 WalletLM | Nov 2-22 | Ninad | `llm/` | Not started. Compute gate G5 about 2 Nov. |
+| P4 Validation: RQ-a, held-out protocol, locked test for H1 | Oct 26-Nov 8 | Walker | `eval/` | Not started as the confirmatory run. Early exploratory reads of configuration C (behaviour only) exist: `results/pseudopair_*.md`, `results/feature_ablation.md`. |
+| P5 WalletLM (stretch) | Nov 2-22 | Ninad | `llm/` | Stretch work, only if weeks 1 to 6 are on time (D22). Not started. Compute gate G5 only if it runs. |
 
 ## Weeks and phases
 
@@ -29,8 +29,8 @@ Week 3 is P2 and P3; Week 4 is P3 and P4; Week 5 is P4 and starts P5; Weeks 6-7 
 | G0 | Week 1 | `EVAL_SPEC.md` and `PREREGISTRATION.md` agreed by both of us (internal; no outside approval needed) |
 | G1 | Week 1 | Lookahead audit passes: injected future data is caught |
 | G-KOL | End of Week 2 | At least 30 distinct seed wallets, each with 100+ swaps and 50+ tokens in the window; otherwise RQ-b is on-chain-only exploratory. **Status 7 Oct: criterion met on the data** (80 wallets qualify, 60 from the 20 Feb 2025 board alone; see `results/kol_overlap.md`); go decision to be confirmed in the weekly sync |
-| G-FLOOR | Week 5 | Per-tier precision/recall with intervals under at least two held-out-signal configurations; locked test run once |
-| G5 | about 2 Nov | Measured seconds per pair times planned passes fits the Mac budget; otherwise file Explorer or rent a GPU |
+| G-H1 (formerly G-FLOOR) | Weeks 5-6 | Locked test run once; the H1 outcome (strong, partial or none) and RQ-a per-tier precision/recall with intervals under at least two held-out-signal configurations reported |
+| G5 | about 2 Nov, only if the stretch language-model work runs | Measured seconds per pair times planned passes fits the Mac budget; otherwise file Explorer or rent a GPU |
 | G-FREEZE | 20 Nov | Code frozen; every reported number regenerates from a clean checkout |
 
 ## Decisions added since plan v2
@@ -40,14 +40,16 @@ Week 3 is P2 and P3; Week 4 is P3 and P4; Week 5 is P4 and starts P5; Weeks 6-7 
 | D12 | KOL identity: public third-party or self-disclosed labels only, pseudonymised at ingestion (KOL_001), name table off-repo and offline, never published. No attribution of any other wallet's owner. | 4 Oct |
 | D13 | Effort: 10-20 h/week each through 1 Dec; tempo check at end of Week 2. | 4 Oct |
 | D14 | Compute: Mac mini (MLX) for LLM work for now; Explorer or rented GPU decided at G5. Supersedes plan v2 D5 (rent) as the default. | 4 Oct |
-| D15 | RQ-b: floor first; KOL track gated by G-KOL; fallback on-chain-only exploratory. | 4 Oct |
+| D15 | RQ-b: floor first; KOL track gated by G-KOL; fallback on-chain-only exploratory. *Floor-first superseded by D22.* | 4 Oct |
 | D16 | KOL seed wallet addresses stay out of git (git-ignored `private/`); Walker shares the lists and registry with Ninad directly. | 7 Oct |
 | D17 | Deny-list v1 (draft, for Ninad's review): exchange accounts plus hubs, i.e. accounts paired with more than 100 distinct wallets in a window's swap, transfer or bundle edges; built point-in-time per window. The swap tier is almost entirely hub-driven in validation (748 pairs fall to 10) and needs a decision in the spec. | 9 Oct |
 | D18 | Project framing: within one semester we prove the phenomenon and the fundamental building blocks on historical data, so that live data can be connected later. The blocks are derived from the live architecture (`docs/LIVE_ARCHITECTURE.md`), not listed from what already exists. Continuous live collection is roadmap. See `PLAN_v3.md` section 0. | 9 Oct |
 | D19 | Live design principles: a collector, one storage structure and CPU analysis come first (no powerful GPUs long-term; a language model is optional); coverage follows the KOL leaderboards all day rather than individual coins; analysis is lagged (30+ days), aggregate, with no lookup or real-time output. See `docs/LIVE_ARCHITECTURE.md`. | 9 Oct |
-| D20 | Four feasibility checks are in scope this semester, with pass criteria written first: S1 parser fidelity, S2 leaderboard capture (after the terms-of-use review), S3 intake completeness, E1 collector-view sufficiency on MELT. Cut order if hours are short: WalletLM, RQ-c, S3, S1, S2; E1 last. | 9 Oct |
+| D20 | *Superseded by D22 (stretch work).* Four feasibility checks are in scope this semester, with pass criteria written first: S1 parser fidelity, S2 leaderboard capture (after the terms-of-use review), S3 intake completeness, E1 collector-view sufficiency on MELT. Cut order if hours are short: WalletLM, RQ-c, S3, S1, S2; E1 last. | 9 Oct |
 | D21 | Decision criteria are written in the proposal as approaches, not fixed numbers: the proposal says what is tracked and the form of the rule; thresholds are chosen on the development window and recorded before the validation and locked-test runs, and may be refined during development but never after those results are seen. Outcomes are tiered (strong, partial, none), and the rest of the project stands whatever H1's outcome. The test-reduction approach is hierarchical: one aggregate test per anchor against placebo anchors first, then wallet-level tests inside passing anchors. | 9 Oct |
-| D22 | (next decision goes here) | |
+| D22 | Aligned with the submitted 3-page proposal: H1 (RQ-b) is the primary hypothesis and its outcome is never cut; RQ-a validates the method; RQ-c is a simulation; the language-model comparison and the collector checks S1, S2, S3, E1 are **stretch work**, done only if weeks 1 to 6 are on time (supersedes D20 and the floor-first rule of D15). Cut order: stretch first, then RQ-c. The detailed 9-page proposal (v7) is the reference version. | 9 Oct |
+| D23 | Snapshot policy: collect leaderboard snapshots dated before each window where they exist; otherwise use the available snapshots, report results by snapshot date and state the limitation (all current snapshots post-date the development and validation windows). | 9 Oct |
+| D24 | (next decision goes here) | |
 
 ## Rules
 

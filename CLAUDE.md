@@ -2,8 +2,8 @@
 
 Project: **Do Separate Wallets Mean Separate Identities? Evidence from Solana** (CS 6983, Fall 2026; Walker Yturbides lead, Ninad Rao
 engineer). We measure how well public on-chain behaviour recovers Solana wallets under common control, using the public MELT dataset.
-It is a **measurement**, never a tool for identifying people. Presentation 1 Dec 2026, report 15 Dec. The protected result ("floor"):
-per-tier precision and recall of recovering held-out linked-wallet signals. Full plan: `docs/PLAN_v3.md`; two-page summary:
+It is a **measurement**, never a tool for identifying people. Presentation 1 Dec 2026, report 15 Dec. The primary result (protected, never cut):
+the outcome of hypothesis H1 (RQ-b: do the same wallets or groups enter before documented KOLs beyond a base-rate null, and how far ahead), with RQ-a link-recovery numbers validating the method. The language-model comparison and the collector checks are stretch work. Full plan: `docs/PLAN_v3.md`; the submitted 3-page proposal and the detailed v7: `docs/proposal/`; two-page summary:
 `docs/TEAM_BRIEF.pdf`.
 
 ## Start of every session (do this before writing anything)

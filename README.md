@@ -11,9 +11,9 @@ This is a measurement, not an exposé. We link wallets to wallets, never to real
 
 | ID | Question | Produces |
 |---|---|---|
-| RQ-a | How accurately does public on-chain behaviour identify wallets under common control, and which signals carry the evidence? | Precision and recall per evidence tier |
-| RQ-b | Do candidate linked wallets enter a token before the influencer more often than matched control wallets, and by how much lead time? | Excess early-entry rate, lead-time distribution |
-| RQ-c | Which wallet practices measurably break these links, and which only appear to? | Effect size per practice |
+| RQ-b (primary, hypothesis H1) | Do the same wallets, or groups of wallets, enter tokens before a documented KOL more often than chance predicts, and how far ahead? Three stages: recurrence, group consistency, lead time | Excess early-entry rate, group persistence, lead-time distribution |
+| RQ-a (method validation) | How well does behaviour alone recover links shown by independent on-chain evidence (shared funder, bundle, transfer), and which signals carry the evidence? | Precision and recall per evidence tier |
+| RQ-c (evasion) | Which wallet practices measurably break these links, and which only appear to? | Effect size per practice |
 
 ## Approach
 
@@ -21,9 +21,11 @@ This is a measurement, not an exposé. We link wallets to wallets, never to real
 2. **Leakage-controlled evaluation.** Labels and test evidence come from the same family of signals (shared funders, co-signed transactions, shared bundles), so we hold out one signal source at a time and strip its edges from the model input.
 3. **Co-movement is evidence, not a conclusion.** We report tiered evidence and a measured false-positive rate, never a verdict about a person.
 
-**Scope.** In one semester this project proves the phenomenon and the building blocks of a later live system on historical data, and runs four small feasibility checks on the collector. The blocks are derived from the live architecture in `docs/LIVE_ARCHITECTURE.md`; continuous live collection is the next step and is not part of this project (`docs/PLAN_v3.md` section 0).
+**Scope.** In one semester this project proves the phenomenon and the building blocks of a later live system on historical data, and, as stretch work, four small feasibility checks of the collector. The blocks are derived from the live architecture in `docs/LIVE_ARCHITECTURE.md`; continuous live collection is the next step and is not part of this project (`docs/PLAN_v3.md` section 0).
 
-Minimum publishable result: measured precision and recall for behavioural wallet linking under the held-out-signal protocol, on a public dataset, before any language model is involved (Phase 4).
+Primary result: the outcome of H1 (strong, partial or none, against a base-rate null with matched controls and placebo anchors), with RQ-a precision and recall per evidence tier under the held-out-signal protocol; a negative H1 is a finding about wallet separation. The language-model comparison and the collector checks are stretch work.
+
+**Proposal.** The 3-page proposal for the professor and the detailed 9-page version are in `docs/proposal/`.
 
 **More:** where our data comes from now and later: `docs/DATA_SOURCES.md`; lessons from prior work: `docs/PRIOR_WORK.md`; dataset counts: `results/dataset_summary.md`.
 

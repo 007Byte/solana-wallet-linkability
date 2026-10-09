@@ -7,13 +7,18 @@ Decisions made today (add to the decisions log):
 - **D12 KOL identity:** public third-party or self-disclosed KOL labels only, pseudonymised at ingestion (KOL_001...), name table kept off-repo and offline, never published. We do not identify owners of any other wallet. No real-world attribution of our own.
 - **D13 Effort:** 10-20 h/week each, about 200 h total through 1 Dec. Tempo check at end of Week 2.
 - **D14 Compute:** Mac mini (32 GB, MLX) for LLM work for now. Explorer or a rented GPU is decided at gate G5 (about 2 Nov) from measured seconds per pair. Filing the Explorer request costs nothing and stays recommended as an option.
-- **D15 RQ-b:** floor first. The KOL track runs in parallel behind a go/no-go gate; fallback is an on-chain-only exploratory study.
+- **D15 RQ-b:** floor first. The KOL track runs in parallel behind a go/no-go gate; fallback is an on-chain-only exploratory study. *Superseded by D22 on 9 Oct: the H1 outcome (RQ-b) is the primary result.*
 
 ## 0. Amendment (9 Oct 2026): the live architecture comes first, and the building blocks follow from it
 
-Because of the one-semester limit, this project **proves the phenomenon and the fundamental building blocks** of a later live system on historical data, and runs four small feasibility checks.
+**Aligned with the submitted proposal (D22, D23).** The 3-page proposal for Prof. Singhal (`docs/proposal/`) is the snapshot; the detailed 9-page version (v7) in the same folder is the reference for this plan.
+Where they differ from earlier text in this file, they win: **H1 (RQ-b) is the primary hypothesis**, RQ-a validates the method, RQ-c is a simulation, and the language-model comparison and the collector checks are **stretch work**
+done only if weeks 1 to 6 are on time (cut order: stretch first, then RQ-c; the H1 outcome is never cut). Decision criteria are tiered and their numbers are chosen on the development window before validation (D21).
+Snapshot policy: collect snapshots dated before each window where they exist, else report by snapshot date with the limitation (D23). Section 8 below is the proposal's timeline.
+
+Because of the one-semester limit, this project **proves the phenomenon and the fundamental building blocks** of a later live system on historical data; four small feasibility checks of the collector are stretch work.
 An earlier version of this section listed what we had already built and called it "the building blocks"; that was backwards. The blocks are now **derived from the live architecture** in
-`docs/LIVE_ARCHITECTURE.md` (15 blocks, B1 to B15, each with why it matters, how this project proves it, and its status). Decisions D18 to D20.
+`docs/LIVE_ARCHITECTURE.md` (15 blocks, B1 to B15, each with why it matters, how this project proves it, and its status). Decisions D18 to D23.
 
 **The live product (roadmap).** A lagged measurement instrument: it follows the KOL leaderboards all day (they already filter who is making the biggest moves), collects the trades of the wallets and tokens they surface into one
 structure (DuckDB over Parquet), and, with a lag of 30 days or more, finds wallets or clusters that consistently enter before the KOLs and how far ahead. Aggregate output only; no lookup; no real-time output. Without powerful GPUs
@@ -22,7 +27,7 @@ long-term, the system is collection, storage and CPU analysis first; a language 
 **Coverage strategy:** snapshot leaderboards through the day; collect the KOLs' trades and the full trade list of every token they bought; backfill candidate wallets' histories on demand; keep a control sample of tokens no KOL traded for base rates; analyse afterwards.
 
 **What this project proves, in order.** P1: the phenomenon (consistent groups enter before documented KOLs beyond a base-rate null; RQ-b stages 1 to 3 on MELT); this is the motivation for building the collector.
-P2: the analysis blocks work under the held-out protocol. P3: the collector can feed the pipeline, by four small checks with pass criteria written first: **S1** parser fidelity (rebuild MELT's rows from raw transactions),
+P2: the analysis blocks work under the held-out protocol. P3 (stretch): the collector can feed the pipeline, by four small checks with pass criteria written first: **S1** parser fidelity (rebuild MELT's rows from raw transactions),
 **S2** leaderboard capture (after the terms-of-use review), **S3** intake completeness (collect known tokens and compare with an explorer), **E1** collector-view sufficiency (on MELT, recompute results from only what the collector would see). P4: this design, agreed by both of us.
 
 **The three blocks that decide whether the product can exist, all unproven today:** B4 parser, B3 collector completeness, B7 base-rate store. Of 15 blocks, about 4 are built (B2, B5, B6 for MELT, B14).
@@ -30,13 +35,14 @@ P2: the analysis blocks work under the held-out protocol. P3: the collector can 
 **Not in this project:** running the collector continuously, WalletLM in production, investigator and auditor agents, social data, out-of-time replication on 2026 data.
 
 ## 1. Scope
-**Committed (before 1 Dec):**
-- RQ-a floor: per-tier precision/recall of recovering linked wallets under the held-out-signal protocol, with intervals. Baselines B0 (early-buyer co-occurrence with null), B1 (graph), B2 (classifier).
-- RQ-c as a labelled simulation (evasion practices replayed by removing or perturbing signals).
-- M1 WalletLM as a gated comparison: it must beat B2 on ambiguous pairs or we report that it did not.
-- RQ-b: attempted if the KOL gate passes; otherwise exploratory on-chain-only.
+**Committed (before 1 Dec), as in the submitted proposal:**
+- **RQ-b / H1 (primary):** do the same wallets or groups enter before documented KOLs beyond a base-rate null, how consistently across tokens and windows, and how far ahead (recurrence, group consistency, lead time), with matched controls and placebo anchors. Thresholds chosen on the development window (D21).
+- **RQ-a (method validation):** per-tier precision and recall of recovering evidence-backed links under the held-out-signal protocol, with intervals. Baselines B0 (early-buyer co-occurrence with null), B1 (graph), B2 (classifier).
+- **RQ-c** as a labelled simulation (evasion practices replayed by removing or perturbing signals).
 
-**Declared roadmap, not built:** continuous live collection (section 0; only the four feasibility checks S1, S2, S3, E1 are in scope), agents A1/A2, Telegram capture, out-of-time replication.
+**Stretch work (only if weeks 1 to 6 are on time):** M1 WalletLM as a gated comparison (it must beat B2 on ambiguous pairs or we report that it did not) and the collector checks S1, S2, S3, E1.
+
+**Declared roadmap, not built:** continuous live collection (section 0; the four collector checks are stretch work), agents A1/A2, Telegram capture, out-of-time replication.
 
 **What we can claim:** how consistently public behaviour recovers wallet groups that share funding, bundling, swaps or transfers, on the linkable population (12% of wallets, bot-heavy), at stated evidence tiers with measured false-positive rates.
 **What we cannot claim:** accuracy at identifying same-owner wallets (no ground truth); anything about wallets outside the linkable population; anything about named people; front-running of public calls (no social data).
@@ -79,7 +85,7 @@ P2: the analysis blocks work under the held-out protocol. P3: the collector can 
 - **RQ-c:** simulated practices (exchange-funded fresh wallets, per-token wallet rotation, delayed entry, split bundles), measured as drop in recovery.
 
 ## 5. KOL seed track (gated, pseudonymised)
-1. **Setup (Week 1):** read the GMGN and Kolscan terms before using them (bake-off test 7; **still open, task W2-10**). The Solana Tracker API key is no longer blocking: archived leaderboard snapshots (20 Feb, 8 Mar, 19 Mar 2025) exist, but all post-date the development and validation windows (the 20 Feb snapshot is inside the locked-test window), so earlier snapshots are needed (task W2-13, decision D3); the API key is only needed for other dates. KOL seeds are in the approved proposal, so there is no approval or confirmation step.
+1. **Setup (Week 1):** read the GMGN and Kolscan terms before using them (bake-off test 7; **still open, task W2-10**). The Solana Tracker API key is no longer blocking: archived leaderboard snapshots (20 Feb, 8 Mar, 19 Mar 2025) exist, but all post-date the development and validation windows (the 20 Feb snapshot is inside the locked-test window), so earlier snapshots are needed (task W2-13, decision D23); the API key is only needed for other dates. KOL seeds are in the approved proposal, so there is no approval or confirmation step.
 2. **Pull:** priority order: (a) wallets KOLs self-disclose publicly, (b) Solana Tracker KOL endpoints (needs API key; free tier, historical coverage and redistribution terms undocumented, so verify), (c) GMGN / Kolscan only if terms allow. Raw responses go to a git-ignored private folder.
 3. **Pseudonymise at ingestion:** `seeds/kol_seed.parquet` has kol_id, wallet, source, label date, rank; the name table lives off-repo, offline, on one machine.
 4. **Overlap test:** how many seed wallets appear in MELT, how many tokens each traded. MELT only covers the bonding curve plus the first hour after migration, so partial visibility is expected and must be measured.
@@ -105,23 +111,20 @@ P2: the analysis blocks work under the held-out protocol. P3: the collector can 
 - **Pulls:** MELT (done), `sol_hourly` (in repo), KOL seeds (new), no live chain pulls before Phase 7.
 
 ## 8. Schedule and gates (7 working weeks, Thanksgiving week for presentation prep)
-| Week | Deliver | Gate |
+| Weeks | Deliver (as in the submitted proposal) | Gate |
 |---|---|---|
-| 1 (5-11 Oct) | EVAL_SPEC + PREREGISTRATION agreed by both; Ninad onboarded and has reviewed the built code. Already built: splits, lookahead audit, signals library (the KOL API key is no longer needed; see section 5) | G0 spec agreed; G1 audit passes (in tests) |
-| 2 (12-18 Oct) | B0 pipeline + null model; KOL pull and overlap test; tempo check | G-KOL |
-| 3 (19-25 Oct) | B1 graph; matched controls; validation numbers v1 | |
-| 4 (26 Oct-1 Nov) | B2; held-out-signal protocol; floor numbers on validation; WalletLM spike | |
-| 5 (2-8 Nov) | Floor on locked test (once); serialisation design | G-FLOOR, G5 |
-| 6 (9-15 Nov) | WalletLM train/score; RQ-c simulation; RQ-b | |
-| 7 (16-22 Nov) | Comparisons, cost per attribution, writing; code freeze 20 Nov | G-FREEZE |
-| 8 (23-30 Nov) | Presentation prep (no work on 26 Nov); 1 Dec presentation; report due 15 Dec | |
+| 1-2 (5-18 Oct) | Lookahead audit; snapshot policy; evaluation spec and the form of the decision criteria written down; Ninad onboarded and has reviewed the built code. Already built: splits, lookahead audit, signals library, deny-list, template filter | G0 spec agreed; G1 audit passes (in tests); G-KOL |
+| 3-4 (19 Oct-1 Nov) | Null model, matched controls and placebo anchors; baselines B0 to B2; held-out-signal protocol; RQ-b stage 1 on validation | |
+| 5-6 (2-15 Nov) | RQ-b stages 2 and 3; RQ-a; RQ-c; then the locked test, run once with thresholds fixed | G-H1 (formerly G-FLOOR) |
+| 7-8 (16-30 Nov) | Cost measurement; writing; code freeze 20 Nov; presentation preparation (no work on 26 Nov); 1 Dec presentation; report due 15 Dec | G-FREEZE |
+| Stretch | WalletLM comparison; collector checks S1, S2, S3, E1; only if weeks 1 to 6 are on time | G5 (only if WalletLM runs) |
 
 ## 9. Top risks
 1. No ground truth (framing and held-out protocol; report as signal recovery).
 2. Linkable population is 12% and bot-heavy (state it; do not generalise).
 3. KOL seeds too few or thinly visible in MELT (gate; fallback).
-4. Two people, 7 weeks (floor first; WalletLM and RQ-b cuttable).
-5. Mac scoring throughput (cap pairs; G5).
+4. Two people, 7 weeks (H1 first; stretch work cut first, then RQ-c).
+5. Mac scoring throughput (stretch work only; cap pairs; G5).
 6. Label transfer from bundlers to influencer wallets (pseudo-pairs; report failure as a finding). Partly addressed 9 Oct: a same-wallet model transfers to funder-linked pairs, but trade size carries most of it (possibly a funding artefact, untested).
 7. Seed source coverage and terms of use (coverage measured 7 Oct; terms of use of the leaderboard source not yet reviewed, W2-10).
 8. Ethics drift (hard rules in section 5; Prof informed).
