@@ -18,7 +18,7 @@ the outcome of hypothesis H1 (RQ-b: do the same wallets or groups enter before d
 ## End of every session
 1. Remove your claim; write a ledger entry (`python -m wallet_linking.ledger new --who "<person> + <agent>" --task <ID> --title "..."`)
    and fill every section honestly: what changed, how it was verified (commands and numbers), what was NOT verified, next steps.
-2. Update the task status in `docs/TASKS.md`; log decisions in `docs/PHASES.md` (next is D34).
+2. Update the task status in `docs/TASKS.md`; log decisions in `docs/PHASES.md` (next is D35).
 3. Commit under the human's own git identity. **Do not add Claude or Co-Authored-By lines to commits** (owner's instruction).
    **Push only when the human says so.** Never force-push, never change the remote, repo settings or collaborators unasked.
 
