@@ -5,7 +5,7 @@ Mirrors detailed plan v2 and the approved v3 update (`docs/PLAN_v3.md`). Phases 
 
 | Phase | Window | Owner | Code lives in | Status (9 Oct) |
 |---|---|---|---|---|
-| P1 Foundation | Oct 5-18 | both | `ingest/`, `config.py`, `eval/` | Data layer, PnL and edge tables, evaluation windows and lookahead audit done and verified (audit not yet run on real data). KOL seed lists imported (175 wallets). Eval spec and pre-registration drafted (v0.2), awaiting agreement (G0). |
+| P1 Foundation | Oct 5-18 | both | `ingest/`, `config.py`, `eval/` | Data layer, PnL and edge tables, evaluation windows and lookahead audit done and verified (G1 passes on real data for dev and val). KOL seed lists imported (175 wallets). Eval spec drafted; the H1 part of the pre-registration is frozen (tag `prereg-frozen`); G0 treated as agreed informally (initials blank). The 3-page proposal is complete (Walker, 9 Oct). |
 | P2 Parser + B0 | Oct 12-25 | Ninad | `parse/`, `signals/`, `baselines/` | PnL and signals library done. Deny-list v1 and template filter v2 drafted by Walker + agent, awaiting Ninad's review. B0 not started. |
 | P3 Null model + B1 | Oct 19-Nov 1 | Ninad | `baselines/` | Not started (an exploratory KOL-anchored statistic exists, `baselines/kol_stats.py`; the agreed null model is W2-03). |
 | P4 Validation: RQ-a, held-out protocol, locked test for H1 | Oct 26-Nov 8 | Walker | `eval/` | Not started as the confirmatory run. Early exploratory reads of configuration C (behaviour only) exist: `results/pseudopair_*.md`, `results/feature_ablation.md`. |
@@ -27,7 +27,7 @@ Week 3 is P2 and P3; Week 4 is P3 and P4; Week 5 is P4 and starts P5; Weeks 6-7 
 | Gate | When | Pass criterion |
 |---|---|---|
 | G0 | Week 1 | `EVAL_SPEC.md` and `PREREGISTRATION.md` agreed by both of us (internal; no outside approval needed) |
-| G1 | Week 1 | Lookahead audit passes: injected future data is caught |
+| G1 | Week 1 | Lookahead audit passes: injected future data is caught. **Status 9 Oct: passes on synthetic data and on REAL data for the dev and val windows** (`results/lookahead_audit_real.md`; builders only) |
 | G-KOL | End of Week 2 | At least 30 distinct seed wallets, each with 100+ swaps and 50+ tokens in the window; otherwise RQ-b is on-chain-only exploratory. **Status 7 Oct: criterion met on the data** (80 wallets qualify, 60 from the 20 Feb 2025 board alone; see `results/kol_overlap.md`); go decision to be confirmed in the weekly sync |
 | G-H1 (formerly G-FLOOR) | Weeks 5-6 | Locked test run once; the H1 outcome (strong, partial or none) and RQ-a per-tier precision/recall with intervals under at least two held-out-signal configurations reported |
 | G5 | about 2 Nov, only if the stretch language-model work runs | Measured seconds per pair times planned passes fits the Mac budget; otherwise file Explorer or rent a GPU |
