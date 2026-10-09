@@ -13,12 +13,12 @@ in the other person's area, say so first (a PR comment or a task on the board); 
 |---|---|---|---|
 | `ingest/`, `config.py`, data layer, provenance, `docs/DATA_NOTES.md`, `docs/GETTING_STARTED.md` | Ninad | Walker | built; Ninad takes over maintenance |
 | `parse/pnl.py`, `signals/` | Ninad | Walker | built; Ninad takes over maintenance |
-| `parse/denylist.py`, trade parser | Ninad | Walker | to do |
+| `parse/denylist.py`, `parse/templates.py` (account hygiene) | Ninad | Walker | drafted 9 Oct by Walker + agent; Ninad reviews and takes over (W2-01, W2-08). Trade parser: to do |
 | `baselines/b0_*`, `b1_*` (candidate generation, graph heuristics) | Ninad | Walker | to do |
 | `baselines/b2_classifier.py`, `llm/` (WalletLM, MLX, serialisation) | Ninad | Walker | to do |
 | `scripts/validate_data.py`, `verify_pnl.py`, `verify_edges.py`, `reproduce_melt_features.py` | Ninad | Walker | built |
 | `baselines/null_model.py` (permutation null, matched controls, multiple-testing correction) | Walker | Ninad | to do |
-| `eval/` (`splits`, `lookahead_audit` built; `heldout`, `metrics` to do) | Walker | Ninad | partly built |
+| `eval/` (`splits`, `lookahead_audit` built; `heldout`, `metrics` to do), `baselines/pseudopair.py`, `baselines/kol_stats.py` and the exploratory scripts (`pseudopair_*`, `feature_ablation`, `kol_anchored_test`, `build_denylist`, `build_template_filter`) | Walker | Ninad | partly built; exploratory scripts built, Ninad has not reviewed them (W2-09) |
 | `seeds/` (KOL pull, pseudonymisation), `scripts/signal_gate.py`, `scripts/whale_case_studies.py` | Walker | Ninad | seeds to do |
 | `docs/PLAN_v3.md`, `EVAL_SPEC.md`, `PREREGISTRATION.md`, `KOL_SEEDS.md`, paper, presentation | Walker | Ninad | drafted |
 | `docs/PHASES.md`, `docs/TASKS.md` | shared | each other | see section 4 |
@@ -57,7 +57,7 @@ Ethics and the agent security boundary are Walker's; compute operations (Mac, Ex
   `In progress` and committing; one owner per task. If you are blocked, set `Blocked` and say on what.
 - **Weekly 30-minute sync** (proposed: Mondays; pick the slot and write it here: ______). Agenda: gate status, hours spent,
   cuts made, blockers. Log the outcome in the weekly log at the top of `docs/PHASES.md`.
-- **Decisions** go in the decisions log in `docs/PHASES.md` (next is D16). Technical questions go on the pull request or a GitHub issue.
+- **Decisions** go in the decisions log in `docs/PHASES.md` (next is D19). Technical questions go on the pull request or a GitHub issue.
 - **Hours:** each of us logs hours per week in `docs/PHASES.md`. At the end of Week 2 we compare against the 10-20 h/week plan
   and decide cuts (WalletLM first, then RQ-b, then RQ-c; the floor is never cut).
 - No result enters the paper without a second reader.

@@ -66,7 +66,9 @@ KOL seed files (W1-09); initialling `docs/EVAL_SPEC.md` and `docs/PREREGISTRATIO
 
 **Next actions, in order:** (1) decide the swap tier's role in the evaluation spec (draft D17: 748 validation pairs fall to 10 after the deny-list);
 (2) test whether the spend similarity that carries the transfer is just similar funding amounts (needs funded or transferred amounts; check what the data records);
-(3) null model and matched controls (W2-03), then the proper KOL-anchored test; (4) one run of the whole chain on the locked test, under the protocol.
+(3) null model and matched controls (W2-03), then the proper KOL-anchored test; (4) one run of the whole chain on the locked test, under the protocol. Also open: terms-of-use review of the leaderboard source (W2-10), real-data lookahead audit (W2-11), the swap tier (W2-12), the hours log.
+
+**Framing (D18):** this project proves the building blocks (`docs/PLAN_v3.md` section 0); live blockchain and live leaderboard connection are roadmap.
 
 **Official course proposal:** the Word proposal (`Project_Proposal_draft.docx`, working copy with tracked changes) lives in Walker's OneDrive, not in this repo; it is
 being finalised for submission. Once final, a copy goes in `docs/plan-documents/`.

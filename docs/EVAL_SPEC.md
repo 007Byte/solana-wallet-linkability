@@ -1,4 +1,4 @@
-# Evaluation spec (DRAFT v0.1, needs agreement by Walker and Ninad: internal gate G0)
+# Evaluation spec (DRAFT v0.2, 9 Oct; needs agreement by Walker and Ninad: internal gate G0)
 
 Implements section 5 of detailed plan v2 and section 4 of `docs/PLAN_v3.md`. Decision rules and thresholds live in
 `docs/PREREGISTRATION.md`. If this spec and the code disagree, fix one of them before running anything.
@@ -11,6 +11,9 @@ Implements section 5 of detailed plan v2 and section 4 of `docs/PLAN_v3.md`. Dec
 
 It is not: accuracy at identifying same-owner wallets (there is no ground truth); a statement about wallets outside the
 linkable population (about 12% of wallets, bot-heavy); or any statement about a named person.
+
+This spec is the yardstick for the building blocks the project proves (`PLAN_v3.md` section 0, decision D18). Running the same
+protocol on live data is roadmap, not part of this project.
 
 ## 2. Data and windows
 
@@ -39,7 +42,16 @@ leaves correlated evidence. That is why section 5 has three held-out configurati
 
 ## 4. Population, positives and negatives
 
-- **Eligible wallet in a window:** at least `MIN_ACTIVITY` = 5 trades in that window (sensitivity: 3 and 10).
+- **Eligible wallet in a window:** at least `MIN_ACTIVITY` = 5 trades in that window (sensitivity: 3 and 10), **and not removed by the two
+  filters below**.
+- **Filter 1, deny-list (decision D17, draft):** exchange accounts (MELT's list) and hubs, meaning accounts paired with more than 100 distinct
+  wallets in that window's swap, transfer or bundle edge table (100 is the existing tight-cluster limit, not tuned). Built per window,
+  point-in-time (`parse/denylist.py`, `scripts/build_denylist.py`). Applied to every confirmatory run.
+- **Filter 2, template bots (v2):** for behaviour-only runs, wallets whose style is shared with many unrelated wallets are removed: the
+  densest 10% by distance to the 10th nearest unlinked neighbour, averaged over two half-window profiles (`parse/templates.py`). Rule v1
+  (a fixed radius) flagged 95% of wallets and was abandoned; v2's 10% and K = 10 were fixed in advance, before any result.
+- **Open: the swap tier.** After the deny-list only 10 swap-linked pairs remain among 40+-token validation wallets (748 before). As defined, swap is
+  not a usable tier-1 label set. Decide at G0 (task W2-12): drop it, redefine it, or keep it as a labelled case.
 - **Positives for signal s:** pairs with an s-edge built as-of the window end, both wallets eligible.
 - **Negatives (primary, hard):** co-trader pairs: both wallets bought the same token within 30 s in the window, neither
   linked by any signal. These control for "active at the same time".
@@ -58,6 +70,11 @@ leaves correlated evidence. That is why section 5 has three held-out configurati
 Behaviour features (as-of the window, no label leakage): token-set overlap and Jaccard, co-entry within 1/5/30 s and the
 lead-lag sign and size, same-slot and adjacent-slot activity, trade-size similarity, hold-time similarity, shared first-ten-
 buyer rate against base rate, time-of-day profile.
+
+**Built so far (exploratory proxy tests only):** per-wallet style features: median and spread of log spend, entry position, entry delay,
+holding time, swaps per token, return and win share, hour of day. **Not built yet:** the pair features above (token overlap, co-entry timing,
+lead-lag, same-slot activity), which B2 must include. Finding to respect: trade size carries most of the behaviour-only transfer, and similar
+sizes may simply reflect similar funding amounts (untested), so B2 must be compared with a size-only baseline.
 
 ## 6. Models
 
@@ -83,7 +100,21 @@ buyer rate against base rate, time-of-day profile.
 - **RQ-c:** replay simulated practices (fresh wallets funded through an exchange, per-token wallet rotation, delayed entry,
   split bundles) and measure the drop in recovery under configuration C. It is a simulation, stated as such.
 
-## 9. Governance
+## 9. Exploratory proxy tests already run (disclosed; not confirmatory)
+
+All on development and validation windows only; the locked test has not been touched. Details in `results/` and `docs/ledger/entries/`.
+
+| Test | Script | What it showed | Population |
+|---|---|---|---|
+| Same-wallet matching (halves of one wallet's history) | `pseudopair_linkability.py` | Behaviour alone matches a wallet's halves: 27.9% top-1 among 3,000 (chance 0.03%); rises with activity | 40+ tokens in the window (20+ per half) |
+| Cross-wallet transfer (same-wallet model scores linked pairs) | `pseudopair_transfer.py` | AUC against co-trader pairs: funder 0.92, transfer 0.80, bundle 0.78 with deny-list and template filter | 40+ tokens, validation |
+| Feature ablation | `feature_ablation.py` | Trade size carries most of it (without it transfer AUC falls 0.105; alone it gives 0.88 funder) | same |
+| KOL-anchored test (H3) | `kol_anchored_test.py` | No support for H3 | 20+ tokens per window |
+
+These used a stricter population (40+ tokens) than `MIN_ACTIVITY` = 5 because each half needs 20 tokens. They are config-C proxies and do not replace the
+confirmatory B2 runs, which use `MIN_ACTIVITY` unless changed at G0.
+
+## 10. Governance
 
 - Tune on dev, select on validation, freeze, then run the locked test **once**. Every deviation is logged in
   `PREREGISTRATION.md`.

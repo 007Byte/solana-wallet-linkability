@@ -1,4 +1,4 @@
-# Pre-registration (DRAFT v0.1, needs agreement by Walker and Ninad: internal gate G0)
+# Pre-registration (DRAFT v0.2, 9 Oct; needs agreement by Walker and Ninad: internal gate G0)
 
 Written before any confirmatory run. Numbers marked "starting point" can be changed before we agree it and not after; any
 later change goes in the deviations log with the reason and the date.
@@ -10,7 +10,9 @@ later change goes in the deviations log with the reason and the date.
   primary negative class and are not confirmatory evidence.
 - Whale pilot (9 wallets): no group of identical wallets recurred beyond chance, low power. Exploratory.
 - **Exploratory KOL-anchored test (7 Oct), development and validation windows only** (`scripts/kol_anchored_test.py`, `results/kol_anchored_test.md`): no support for H3. Linked wallets do not enter before KOL anchors more often than matched controls, and KOL anchors look no different from placebo anchors. The locked test window was not run. Because these two windows have now been looked at, any confirmatory H3 claim rests on the locked test only, and the matching, deny-list and statistic must be frozen before it is run.
-- Split sizes were computed (dev 18,625 tokens, validation 22,630, test 4,354). No model was run on any split.
+- **Exploratory behaviour-only proxy tests (7 to 9 Oct), development and validation windows only; the locked test was not run** (`results/pseudopair_*.md`, `results/feature_ablation.md`): a same-wallet matcher (27.9% top-1 among 3,000 candidates), its transfer to cross-wallet linked pairs (AUC 0.92 funder, 0.80 transfer, 0.78 bundle against co-trader pairs), and a feature ablation (trade size carries most of it). Because these windows were used, confirmatory H1 under configuration C rests on the locked test, and the pair features, filters and statistic must be frozen before it is run.
+- **Deny-list and template filter (9 Oct):** the hub limit (100 partners) and the template rule (densest 10%, K = 10) were fixed before their results, but their effect on the dev and validation windows has been seen (deny-list removes 30% of validation swap pairs, 20% of transfer, 5% of bundle; the swap tier almost vanishes). They are now frozen as starting points; changing them later goes in the deviations log.
+- Split sizes were computed (dev 18,625 tokens, validation 22,630, test 4,354). The behaviour-only proxy models above were trained on development and scored on validation; no confirmatory model has been run.
 - KOL seed overlap (175 distinct wallets from four public leaderboard lists; 142 in our data) and per-window activity counts were
   seen before the anchor rule below was fixed. The 20+ tokens threshold was chosen because 50+ leaves only 20 anchors in the locked
   test window; it was not chosen by looking at any outcome.
@@ -55,8 +57,16 @@ It is labelled a simulation.
 
 ## Fixed parameters (starting points)
 
-KOL anchor: 20+ tokens first bought per window; `MIN_ACTIVITY` 5 trades per window; co-trader window 30 s; negatives 10:1 and 100:1; funder cluster size 2-100; swap and
+Hub limit 100 distinct partners; template filter K = 10 and densest 10%; KOL anchor: 20+ tokens first bought per window; `MIN_ACTIVITY` 5 trades per window; co-trader window 30 s; negatives 10:1 and 100:1; funder cluster size 2-100; swap and
 transfer rows 2-20 wallets; bundles at most 20 wallets; bootstrap 1,000 repetitions, 95% intervals; BH alpha 0.05.
+
+## To settle together at G0 (open decisions)
+
+1. The swap tier's role (task W2-12): drop, redefine or keep as a labelled case.
+2. Whether the confirmatory runs use `MIN_ACTIVITY` = 5 or a stricter activity floor (the exploratory tests needed 40+ tokens).
+3. Whether the template filter applies to every confirmatory run or only to behaviour-only (configuration C) runs.
+4. Whether B2 must beat a trade-size-only baseline to count as using more than size.
+5. The terms-of-use review of the leaderboard source (W2-10), because RQ-b depends on it.
 
 ## Deviations log
 

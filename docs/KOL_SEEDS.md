@@ -18,7 +18,7 @@ use them as anchors. We do not identify the owner of any wallet ourselves. A see
 |---|---|---|
 | Wallets KOLs publish themselves | Highest provenance | No terms issue; manual collection; coverage unknown |
 | Solana Tracker KOL API (`/v2/pnl/leaderboard/kols`, `/period`, `/calendar`, `/date`) | Wallet address, `identity.name`, `identity.twitter`, PnL, win rate; period endpoint takes `start` and `end` dates | Needs an API key (`x-api-key`). ToS does not explicitly allow academic use; prohibits scraping outside the API and redistribution of raw data without written authorization. Plan pricing, number of KOLs and Dec 2024 to Feb 2025 coverage are not documented; we find out when we pull. |
-| GMGN KOL tags, Kolscan | Labels and leaderboards | Terms not yet read; only use if they allow it (plan bake-off test 7) |
+| GMGN KOL tags, Kolscan | Labels and leaderboards | **Terms not yet read (task W2-10, open since plan bake-off test 7).** We already use saved copies of a Kolscan leaderboard page: the current page and three Wayback Machine snapshots (20 Feb, 8 Mar, 19 Mar 2025). Only addresses are extracted; names and saved pages stay out of git. The review must say what we may use, whether archived copies change that, and what a live capture would need |
 
 ## Process
 

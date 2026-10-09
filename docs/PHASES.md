@@ -3,12 +3,12 @@
 Mirrors detailed plan v2 and the approved v3 update (`docs/PLAN_v3.md`). Phases 1-5 are committed before 1 Dec 2026;
 6-8 are roadmap. Update the status column every week with the gate result, hours spent and any cuts.
 
-| Phase | Window | Owner | Code lives in | Status (4 Oct) |
+| Phase | Window | Owner | Code lives in | Status (9 Oct) |
 |---|---|---|---|---|
-| P1 Foundation | Oct 5-18 | both | `ingest/`, `config.py`, `eval/` | Data layer, PnL and edge tables, evaluation windows and lookahead audit done and verified. Eval spec drafted, awaiting agreement (G0). |
-| P2 Parser + B0 | Oct 12-25 | Ninad | `parse/`, `signals/`, `baselines/` | PnL and signals library done. Deny-list and B0 not started. |
-| P3 Null model + B1 | Oct 19-Nov 1 | Ninad | `baselines/` | Not started. |
-| P4 FLOOR: classifier + held-out-signal eval | Oct 26-Nov 8 | Walker | `eval/` | Not started. |
+| P1 Foundation | Oct 5-18 | both | `ingest/`, `config.py`, `eval/` | Data layer, PnL and edge tables, evaluation windows and lookahead audit done and verified (audit not yet run on real data). KOL seed lists imported (175 wallets). Eval spec and pre-registration drafted (v0.2), awaiting agreement (G0). |
+| P2 Parser + B0 | Oct 12-25 | Ninad | `parse/`, `signals/`, `baselines/` | PnL and signals library done. Deny-list v1 and template filter v2 drafted by Walker + agent, awaiting Ninad's review. B0 not started. |
+| P3 Null model + B1 | Oct 19-Nov 1 | Ninad | `baselines/` | Not started (an exploratory KOL-anchored statistic exists, `baselines/kol_stats.py`; the agreed null model is W2-03). |
+| P4 FLOOR: classifier + held-out-signal eval | Oct 26-Nov 8 | Walker | `eval/` | Not started as the confirmatory floor. Early exploratory reads of configuration C (behaviour only) exist: `results/pseudopair_*.md`, `results/feature_ablation.md`. |
 | P5 WalletLM | Nov 2-22 | Ninad | `llm/` | Not started. Compute gate G5 about 2 Nov. |
 
 ## Weeks and phases
@@ -20,7 +20,7 @@ Week 3 is P2 and P3; Week 4 is P3 and P4; Week 5 is P4 and starts P5; Weeks 6-7 
 
 | Week | Gate status | Hours Walker | Hours Ninad | Cuts or changes | Blockers |
 |---|---|---|---|---|---|
-| 1 | | | | | |
+| 1 (5-11 Oct) | G1 passes in tests (real-data audit pending). G0 not yet agreed. G-KOL criterion met on the data (80 wallets against 30), go decision pending. | not logged | not logged | Added exploratory proxy tests, deny-list and template filter ahead of B0 (they inform the spec). Seed lists come from archived snapshots, so no API key needed. | Week 1 tasks W1-01 to W1-09 are still open (Ninad onboarding, review, sync slot, seed-file sharing); hours not logged, so the tempo check has no data |
 
 ## Gates
 
@@ -43,7 +43,8 @@ Week 3 is P2 and P3; Week 4 is P3 and P4; Week 5 is P4 and starts P5; Weeks 6-7 
 | D15 | RQ-b: floor first; KOL track gated by G-KOL; fallback on-chain-only exploratory. | 4 Oct |
 | D16 | KOL seed wallet addresses stay out of git (git-ignored `private/`); Walker shares the lists and registry with Ninad directly. | 7 Oct |
 | D17 | Deny-list v1 (draft, for Ninad's review): exchange accounts plus hubs, i.e. accounts paired with more than 100 distinct wallets in a window's swap, transfer or bundle edges; built point-in-time per window. The swap tier is almost entirely hub-driven in validation (748 pairs fall to 10) and needs a decision in the spec. | 9 Oct |
-| D18 | (next decision goes here) | |
+| D18 | Project framing: within one semester we prove the fundamental building blocks (point-in-time data layer, linking signals, account hygiene, evaluation protocol, behaviour baselines, seed pipeline) on historical data, so that live blockchain and live leaderboard data can be connected later. Live work is roadmap, not part of this project. See `PLAN_v3.md` section 0. | 9 Oct |
+| D19 | (next decision goes here) | |
 
 ## Rules
 
