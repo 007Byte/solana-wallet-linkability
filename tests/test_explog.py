@@ -46,3 +46,12 @@ def test_test_prep_log_takes_only_test(tmp_path, monkeypatch):
     for w in ("dev", "val"):
         with pytest.raises(ValueError):
             explog.log_test("s", w, "t", {}, {}, path=p)
+
+
+def test_test_run_log_takes_only_test(tmp_path, monkeypatch):
+    p = tmp_path / "test_run_log.csv"
+    monkeypatch.setattr(explog, "TEST_RUN_LOG_PATH", p)
+    explog.log_test("s", "test", "t", {}, {"x": 1}, path=p)
+    for w in ("dev", "val"):
+        with pytest.raises(ValueError):
+            explog.log_test("s", w, "t", {}, {}, path=p)

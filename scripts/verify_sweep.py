@@ -70,11 +70,11 @@ def lowest_bin(values, bins, q, v):
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sample", type=int, default=12)
-    ap.add_argument("--window", choices=["dev", "val"], default="dev")
+    ap.add_argument("--window", choices=["dev", "val", "test"], default="dev")
     args = ap.parse_args()
     WINDOW = args.window
-    SUF = "" if WINDOW == "dev" else "_val"
-    LOGP = explog.LOG_PATH if WINDOW == "dev" else explog.VAL_RUN_LOG_PATH
+    SUF = {"dev": "", "val": "_val", "test": "_test"}[WINDOW]
+    LOGP = {"dev": explog.LOG_PATH, "val": explog.VAL_RUN_LOG_PATH, "test": explog.TEST_RUN_LOG_PATH}[WINDOW]
     D = config.REPO_ROOT / "data" / "derived"
     ids = registry.load(config.REPO_ROOT / "private")
     seeds = set(ids)
@@ -226,19 +226,31 @@ def main() -> None:
 
     # protocol classification (docs/VALIDATION_RUN_PROTOCOL.md section 3), recomputed independently from the recomputed intervals
     LIM = np.log(1.25)
+    equiv_ok = True
+    prep = {"val": explog.VAL_LOG_PATH, "test": explog.TEST_PREP_LOG_PATH}.get(WINDOW)
+    if prep is not None:   # rule (a): equivalence only if the window's placebo-only MDE at the primary cell is at most Delta
+        mde = None
+        with open(prep, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                if row["script"] == "placebo_diagnostics.py" and row["test"] == "null_contrast_adjusted":
+                    pr = json.loads(row["params"])
+                    if pr["e"] == 15 and pr["m"] == 5:
+                        mde = json.loads(row["result"])["mde_log"]
+        equiv_ok = mde is not None and mde <= LIM
     cls = {}
     for k, (lo, hi) in adj_cells.items():
-        cls[k] = ("excess", lo > LIM) if lo > 0 else (("deficit", hi < -LIM) if hi < 0 else (("equivalent" if (lo > -LIM and hi < LIM) else "inconclusive"), False))
+        cls[k] = ("excess", lo > LIM) if lo > 0 else (("deficit", hi < -LIM) if hi < 0 else
+                 (("no_difference_not_powered_for_equivalence", False) if not equiv_ok else (("equivalent" if (lo > -LIM and hi < LIM) else "inconclusive"), False)))
     if (15, "events", 5) in cls:
         grid18 = [cls[(e, arm, m)][0] for arm in ("events", "crowd") for e in E_GRID for m in M_GRID if (e, arm, m) in cls]
         prim = cls[(15, "events", 5)][0]
         tier = ("strong" if all(c == "excess" for c in grid18) else "partial") if prim == "excess" else "none"
-        mine = {"primary_class": prim, "beyond_25pct": bool(cls[(15, "events", 5)][1]), "tier": tier, "robust_18_cells": len(set(grid18)) == 1, "class_counts_18_cells": {c: grid18.count(c) for c in sorted(set(grid18))}}
+        mine = {"primary_class": prim, "equivalence_allowed": bool(equiv_ok), "beyond_25pct": bool(cls[(15, "events", 5)][1]), "tier": tier, "robust_18_cells": len(set(grid18)) == 1, "class_counts_18_cells": {c: grid18.count(c) for c in sorted(set(grid18))}}
         lg = last.get(("protocol_classification", None, None, None, None))
         if lg is not None:
-            check(lg == mine, f"protocol classification recomputed from the independently recomputed intervals matches the logged one: {mine}")
-        elif WINDOW == "val":
-            check(False, "no protocol_classification row in the validation run log")
+            check({k: v for k, v in mine.items() if k in lg} == lg, f"protocol classification recomputed from the independently recomputed intervals matches the logged one: {mine}")   # the validation run row predates the equivalence_allowed field
+        elif WINDOW in ("val", "test"):
+            check(False, "no protocol_classification row in the run log")
         else:
             print(f"     (dev log has no classification row; recomputed for information: {mine})")
 
