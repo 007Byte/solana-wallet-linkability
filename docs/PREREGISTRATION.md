@@ -68,12 +68,12 @@ transfer rows 2-20 wallets; bundles at most 20 wallets; bootstrap 1,000 repetiti
 
 ## To settle together at G0 (open decisions)
 
-1. The swap tier's role (task W2-12): drop, redefine or keep as a labelled case.
-2. Whether the confirmatory runs use `MIN_ACTIVITY` = 5 or a stricter activity floor (the exploratory tests needed 40+ tokens).
-3. Whether the template filter applies to every confirmatory run or only to behaviour-only (configuration C) runs.
-4. Whether B2 must beat a trade-size-only baseline to count as using more than size.
+1. The swap tier's role (task W2-12): **decided by Walker, 9 Oct (D24): keep as a labelled case.** Write it into `EVAL_SPEC.md`.
+2. Whether the confirmatory runs use `MIN_ACTIVITY` = 5 or a stricter activity floor (the exploratory tests needed 40+ tokens). *Walker will raise this; the threshold sweep (D25) would show the curve.*
+3. Whether the template filter applies to every confirmatory run or only to behaviour-only (configuration C) runs. *Suggested, not agreed: every confirmatory run, plus the unfiltered result as a sensitivity row.*
+4. Whether B2 must beat a trade-size-only baseline to count as using more than size. *Suggested, not agreed: yes, add the size-only baseline.*
 5. The terms-of-use review of the leaderboard source (W2-10) and the human-subjects confirmation with Prof. Singhal, both before any further collection.
-6. The numeric margin for H1 and the minimum events per candidate: chosen on the development window, written here before the validation run.
+6. The numeric margin for H1 and the minimum events per candidate: chosen on the development window, written here before the validation run. *Suggested rule, not agreed: minimum events = the smallest count at which placebo anchors show a false-positive rate of 5% or less; margin = the smallest excess that stays above placebo across the neighbouring thresholds of the sweep (D25), so it is not a knife-edge.*
 
 *Decided on 9 Oct:* snapshot policy (D23); the hierarchical test reduction and the form of the support rule (D21); hypothesis numbering and priority, with the H1 outcome primary and the stretch work cut first (D22).
 
