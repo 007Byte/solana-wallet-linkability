@@ -66,6 +66,8 @@ H1 stage 1 CONFIRMATORY on the validation window (single run, protocol tag `vali
 
 Locked-test preparation (placebo-only and size-only, D35, `results/test_prep.md`): 49 seed anchors at the primary cell (underpowered), minimum detectable effect 1.325 (above the declared margin 1.25, so no equivalence statement is allowed for the test), pool fit moved more than 0.15 versus dev in every grid cell (instability reported as a finding); verified; the test run protocol is not yet written.
 
+H1 stage 1 on the LOCKED TEST window (single run, protocol tag `locked-test-protocol`, `results/locked_test_run.md`): primary cell deficit -0.230 (-0.421, -0.056) at 49 seed anchors, tier none, grid-dependent (14 of 18 cells deficit; equivalence not allowed, MDE 1.325; pool fit flagged in every cell); corroborates the validation outcome, which remains the project's H1 outcome (protocol section 5). Verified by `scripts/verify_sweep.py --window test`.
+
 **Not built yet:** B0, null model and matched controls, B1, B2 (a pair-feature gradient-boosting model exists only inside the pseudo-pair script), held-out-signal protocol code, metrics, WalletLM,
 RQ-c simulation, a one-command pipeline. (The lookahead audit on real data passes for the edge builders on dev and val, `results/lookahead_audit_real.md`; the PnL table and the downstream RQ-b scripts are not covered by it.)
 

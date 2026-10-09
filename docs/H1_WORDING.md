@@ -39,6 +39,17 @@ bundles, size and timing fingerprints; RQ-a) are measured separately and some ar
 ## 4b. Validation outcome, worded by the protocol (9 Oct; applied mechanically)
 "At equal size, KOL anchors have fewer recurrers than matched placebos (-0.193, 95% interval -0.265 to -0.125; about 18% fewer), at the primary cell and in all 18 events-arm and crowd-arm cells of the declared grid; excess recurrence above 25% is ruled out for this window (minimum detectable effect 1.154); the cause is not established." Scope sentence attached (section 2). H1 outcome tier: none. The raw count alone would classify as equivalent within 25%; that divergence is reported, not used to change the classification. Do not write "KOLs recur significantly less" without the qualifier, and never a statement about coordination or about wallets being unlinkable.
 
+## 4c. Locked-test outcome and the windows side by side (9 Oct; protocol section 5)
+Locked test, worded by the protocol: "In the locked test window (a regime-shift stress test), at equal size, seed anchors had fewer recurrers than matched placebos (-0.230, 95% interval -0.421 to -0.056), consistent with the development and validation windows; the window is underpowered (49 seed anchors, minimum detectable effect 1.325), the result is grid-dependent (14 of 18 grid cells deficit, the four m = 4 cells not distinguishable from no difference), equivalence cannot be claimed, and the pool fit differed from dev and validation in every cell." Tier none.
+
+| Window | Role | Seed anchors | MDE | Primary cell (95% interval) | Class | Grid (18 cells) |
+|---|---|---|---|---|---|---|
+| Development (1 Dec to 15 Jan) | exploratory (contrast seen before rules were fixed) | 70 | 1.125 | -0.181 (-0.251, -0.113) | deficit | robust (18 deficit) |
+| Validation (15 Jan to 14 Feb) | **confirmatory; the project's H1 outcome** | 83 | 1.154 | **-0.193 (-0.265, -0.125)** | deficit | robust (18 deficit) |
+| Locked test (14 Feb to 2 Mar) | confirmatory stress test, once | 49 | 1.325 | -0.230 (-0.421, -0.056) | deficit | grid-dependent (14 deficit, 4 no difference) |
+
+No pooled estimate or combined test is computed (design). The three windows agree in sign and class at the primary cell; the locked test cannot support equivalence and does not replace the validation outcome.
+
 ## 5. Open points for the reviewer
 1. Delta = log 1.25 is kept; its basis is conventional and the equivalence curve is reported alongside (Amendment A). A different margin now would be post hoc and logged as a deviation.
 2. (Done: size-adjusted statistic is the sole primary, Amendment A.) Is a negative result (fewer recurrers than size-matched placebos) to be reported as such if validation confirms it, with the cause left open?
