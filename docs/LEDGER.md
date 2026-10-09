@@ -33,7 +33,7 @@ Read recent entries with `python -m wallet_linking.ledger recent 5`; see the cla
 <!-- CLAIMS START -->
 | Task | Who (person + agent) | Branch | Since | Notes |
 |---|---|---|---|---|
-| (none) | | | | |
+| W2-19, W2-20 | Walker + agent | main | 2026-10-09 | threshold sweep (dev window only) and exploration log |
 <!-- CLAIMS END -->
 
 ## State snapshot (9 Oct 2026; keep current)
