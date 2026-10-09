@@ -25,7 +25,9 @@ This is a measurement, not an exposé. We link wallets to wallets, never to real
 
 Primary result: the outcome of H1 (strong, partial or none, against a base-rate null with matched controls and placebo anchors), with RQ-a precision and recall per evidence tier under the held-out-signal protocol; a negative H1 is a finding about wallet separation. The language-model comparison and the collector checks are stretch work.
 
-**Proposal.** The 3-page proposal for the professor and the detailed 9-page version are in `docs/proposal/`.
+**Proposal.** The 3-page proposal for the professor and the detailed 9-page version are in `docs/proposal/` (complete; not to be edited).
+
+**Where we are (9 Oct 2026).** Read `docs/STATUS.md` first (what was done, the results register with each result's status, what is next); `results/README.md` indexes every result file. Headline: H1 stage 1 (RQ-b) gave **no support**; at equal size, KOL anchors have *fewer* recurrers than matched placebos on the confirmatory validation window (-0.193, 95% interval -0.265 to -0.125, tier none, robust) and the locked test corroborates the sign (-0.230, underpowered, grid-dependent). RQ-a (link recovery) has exploratory proxy results only; its baselines, held-out protocol and locked test are still to do.
 
 **More:** where our data comes from now and later: `docs/DATA_SOURCES.md`; lessons from prior work: `docs/PRIOR_WORK.md`; dataset counts: `results/dataset_summary.md`.
 

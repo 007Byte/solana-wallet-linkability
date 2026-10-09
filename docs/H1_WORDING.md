@@ -1,6 +1,6 @@
-# H1 outcome wording (DRAFT for review, 9 Oct; nothing in it is a result)
+# H1 outcome wording (9 Oct; sections 1 to 3 were written before any validation run; sections 4b and 4c apply the protocol to the confirmatory results, which are in `results/validation_run.md` and `results/locked_test_run.md`)
 
-Status: wording for the report, the slides and `PREREGISTRATION.md`, written before any validation run. The numbers it refers to are the pre-declared rules
+Status: wording for the report, the slides and `PREREGISTRATION.md`. The numbers it refers to are the pre-declared rules
 (`PREREGISTRATION.md`, "Pre-run rules", decision D28) and the development-window calibration (`results/placebo_diagnostics.md`). It is for Walker and the reviewer to change.
 
 ## 1. What the project may claim, by outcome (all on the validation window, then the locked test once)

@@ -1,4 +1,4 @@
-# Review request for Ninad (draft message from Walker; send it yourself)
+# Review request for Ninad (message drafted for Walker to send; Walker reports that Ninad approved the decisions, D31; kept for the record. Written before the validation run: the confirmatory runs are done since, see `docs/STATUS.md`)
 
 Ninad, before the validation window is opened I need your review of the design, not of the code. Everything is frozen at the git tag `prereg-frozen` (commit c2d3fdb on `main`); the tag `pre-minactivity` marks the state before any threshold was touched.
 

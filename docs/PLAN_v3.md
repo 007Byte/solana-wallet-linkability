@@ -57,7 +57,7 @@ P2: the analysis blocks work under the held-out protocol. P3 (stretch): the coll
 | Signals vs tiers | T1 = swap + transfer + funder (tight, non-exchange); T2 = bundle; T3 = base-rate-adjusted early-entry recurrence. Gate passed, but against a co-trader baseline the lift is only about 4x. |
 | First premise test | Nine top-gain wallets: no identical-wallet group recurs beyond chance (low power). Linked-wallet version is next. |
 | Done since | Evaluation windows (`eval/splits.py`), lookahead audit, point-in-time signals library, drafts of the eval spec and pre-registration, team brief, setup guide, working agreement, task board (4 to 7 Oct). KOL seed lists and overlap; exploratory KOL-anchored test (no support for H3). Behaviour-only proxy tests: same-wallet matching (28% top-1 among 3,000), cross-wallet transfer (AUC 0.92 funder, 0.80 transfer, 0.78 bundle against co-trader pairs, deny-list and template filter applied), feature ablation (trade size carries most of it). Deny-list v1 and template-bot filter v2 (7 to 9 Oct). All exploratory, development and validation windows only. |
-| Still open | Eval spec and pre-registration agreed by both of us (G0); Ninad's review of the deny-list, template filter and ablation; the swap tier's role (D17); B0, null model and matched controls, B1, B2, held-out-signal code; real-data lookahead audit; terms-of-use review of the leaderboard source (W2-10); the hours log and tempo check. |
+| Still open | Eval spec and pre-registration agreed by both of us (G0; treated as agreed informally, D24, initials blank); Ninad's review of the deny-list, template filter and ablation; B0, B1, B2 and the held-out-signal code; the RQ-a locked-test protocol; terms-of-use review of the leaderboard source (W2-10); human-subjects confirmation (W2-17); the hours log and tempo check. (Closed since: the swap tier's role, D24; the real-data lookahead audit, G1 passes on dev and val; the H1 stage 1 pipeline on matched placebos, run on validation and the locked test, D28 to D37; see `docs/STATUS.md`.) |
 
 ## 3. Architecture (what is built where)
 **Data layers (all reproducible from raw by one command):**
@@ -116,6 +116,8 @@ P2: the analysis blocks work under the held-out protocol. P3 (stretch): the coll
 | 1-2 (5-18 Oct) | Lookahead audit; snapshot policy; evaluation spec and the form of the decision criteria written down; Ninad onboarded and has reviewed the built code. Already built: splits, lookahead audit, signals library, deny-list, template filter | G0 spec agreed; G1 audit passes (in tests); G-KOL |
 | 3-4 (19 Oct-1 Nov) | Null model, matched controls and placebo anchors; baselines B0 to B2; held-out-signal protocol; RQ-b stage 1 on validation | |
 | 5-6 (2-15 Nov) | RQ-b stages 2 and 3; RQ-a; RQ-c; then the locked test, run once with thresholds fixed | G-H1 (formerly G-FLOOR) |
+
+*Status 9 Oct (ahead of this timeline for H1):* the H1 stage 1 validation run and the locked-test run were done on 9 Oct under pre-registered protocols (tier none; stages 2 and 3 are not run because stage 1 shows nothing beyond the null); the H1 part of G-H1 is recorded. What remains of weeks 3 to 6 is RQ-a (baselines, held-out protocol, its own locked test), RQ-c and the writing.
 | 7-8 (16-30 Nov) | Cost measurement; writing; code freeze 20 Nov; presentation preparation (no work on 26 Nov); 1 Dec presentation; report due 15 Dec | G-FREEZE |
 | Stretch | WalletLM comparison; collector checks S1, S2, S3, E1; only if weeks 1 to 6 are on time | G5 (only if WalletLM runs) |
 

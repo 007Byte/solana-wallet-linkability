@@ -1,4 +1,4 @@
-# Evaluation spec (DRAFT v0.4, 9 Oct, aligned with the submitted proposal; needs agreement by Walker and Ninad: internal gate G0)
+# Evaluation spec (v0.5, 9 Oct; section 8.1 to 8.3 for H1 stage 1 are implemented as written in `docs/PREREGISTRATION.md` (D28 to D37, frozen at the tags `prereg-frozen`, `validation-protocol`, `locked-test-protocol`); the RQ-a parts (sections 3 to 7) are still a draft; gate G0 is treated as agreed informally, D24, initials blank)
 
 Implements section 5 of detailed plan v2 and section 4 of `docs/PLAN_v3.md`. Decision rules and thresholds live in
 `docs/PREREGISTRATION.md`. If this spec and the code disagree, fix one of them before running anything.
@@ -50,8 +50,7 @@ leaves correlated evidence. That is why section 5 has three held-out configurati
 - **Filter 2, template bots (v2):** for behaviour-only runs, wallets whose style is shared with many unrelated wallets are removed: the
   densest 10% by distance to the 10th nearest unlinked neighbour, averaged over two half-window profiles (`parse/templates.py`). Rule v1
   (a fixed radius) flagged 95% of wallets and was abandoned; v2's 10% and K = 10 were fixed in advance, before any result.
-- **Open: the swap tier.** After the deny-list only 10 swap-linked pairs remain among 40+-token validation wallets (748 before). As defined, swap is
-  not a usable tier-1 label set. Decide at G0 (task W2-12): drop it, redefine it, or keep it as a labelled case.
+- **The swap tier (decided 9 Oct, D24, task W2-12): a labelled case, not a pooled tier.** After the deny-list only 10 swap-linked pairs remain among 40+-token validation wallets (748 before), so as defined swap is not a usable tier-1 label set. It is kept and reported separately, labelled as a small case with its counts and intervals, and is never pooled with the other tiers or used to support a headline number.
 - **Positives for signal s:** pairs with an s-edge built as-of the window end, both wallets eligible.
 - **Negatives (primary, hard):** co-trader pairs: both wallets bought the same token within 30 s in the window, neither
   linked by any signal. These control for "active at the same time".
@@ -93,6 +92,8 @@ sizes may simply reflect similar funding amounts (untested), so B2 must be compa
 - Cost per attribution for B-series versus M1: tokens, dollars, minutes.
 
 ## 8. RQ-b and RQ-c (confirmatory only if their gates pass)
+
+**Implementation status (9 Oct).** Stage 1 of H1 was implemented and run as follows, which supersedes the per-candidate details of 8.2 to 8.3 for stage 1: seed anchors against bin-matched placebo anchors (tokens x events x entry rank; crowd as a robustness arm), the number of recurrers per anchor as the outcome, the primary statistic a placebo-fitted size-adjusted residual (Amendment A), parameters chosen by a placebo-only rule, bootstrap intervals with recorded seeds. The authoritative definitions are in `docs/PREREGISTRATION.md`; the single confirmatory runs are in `docs/VALIDATION_RUN_PROTOCOL.md` and `docs/LOCKED_TEST_RUN_PROTOCOL.md`. The per-candidate permutation null of 8.3 and the wallet-level tests would run only inside anchors that pass stage 1 (none did), so they are not built; stages 2, 3 and 2b are not run on the confirmatory windows (stage 1 showed nothing beyond the null).
 
 ### 8.1 RQ-b (hypothesis H1) in three stages (decided with Walker; matches the submitted proposal; to be agreed with Ninad)
 
