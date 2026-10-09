@@ -9,7 +9,7 @@ because entry timing is not matched (KOLs entering later in a token's life)? Thr
      the timing terms to the placebo fit ("timing-adjusted", diagnostic only, NOT a statistic of the frozen design).
   3. Log-linearity: pool residuals by decile of the fitted value; a quadratic extension (squares and the product of log events and log crowd) fitted on the pool, its R-squared
      gain, and the KOL-versus-placebo contrast under it.
-Every number is a test and goes to results/exploration_log.csv. Reads the sweep's intermediates (run scripts/threshold_sweep.py first).
+Every number is a test and goes to results/exploration_log.csv. Reads the sweep's intermediates (run scripts/threshold_sweep.py first); checked by scripts/verify_gap_diagnostics.py.
 
     python scripts/gap_diagnostics.py [--no-log]
 """
@@ -67,6 +67,8 @@ def main() -> None:
         group by wallet""")
     # the token windows: all of the token's buyers count for the sequence, the anchor's events are the dev-window ones used by the sweep
     T = con.execute("select * from tim").df()
+    con.register("tim_df", T)   # intermediate for scripts/verify_gap_diagnostics.py (git-ignored)
+    con.execute(f"copy tim_df to '{(D / 'verify_gap_timing.parquet').as_posix()}' (format parquet)")
     A = A.merge(T, on="wallet", how="left")
     A = A.dropna(subset=["pct", "logage"]).reset_index(drop=True)
     pool = A[~A["is_kol"]].reset_index(drop=True)

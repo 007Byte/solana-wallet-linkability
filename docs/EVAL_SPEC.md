@@ -42,7 +42,7 @@ leaves correlated evidence. That is why section 5 has three held-out configurati
 
 ## 4. Population, positives and negatives
 
-- **Eligible wallet in a window:** at least `MIN_WALLET_ACTIVITY` = 5 trades in that window (primary 5; declared sensitivity 5 / 10 / 20, D30; was `MIN_ACTIVITY`, split from the RQ-b anchor rules by D28), **and not removed by the two
+- **Eligible wallet in a window:** at least `MIN_WALLET_ACTIVITY` = 5 trades in that window (primary 5; declared sensitivity 1 / 3 / 5 / 10, D30 and D31; was `MIN_ACTIVITY`, split from the RQ-b anchor rules by D28), **and not removed by the two
   filters below**.
 - **Filter 1, deny-list (decision D17, draft):** exchange accounts (MELT's list) and hubs, meaning accounts paired with more than 100 distinct
   wallets in that window's swap, transfer or bundle edge table (100 is the existing tight-cluster limit, not tuned). Built per window,

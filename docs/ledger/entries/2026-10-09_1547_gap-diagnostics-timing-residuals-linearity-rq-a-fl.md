@@ -18,7 +18,8 @@
 - Conclusion: neither entry timing nor the log-linear form explains the gap; no entry-matching amendment is warranted by these diagnostics. The cause is open.
 
 ## NOT verified
-- `gap_diagnostics.py` has no independent verify script (the timing measures, the window-function percentile and the pool fit are not recomputed independently). Treat its numbers as unverified until one exists.
+- UPDATE (same day, D31): `scripts/verify_gap_diagnostics.py` written and run: ALL CHECKS PASSED (entry percentile and log age recomputed event by event for 30 sampled anchors, 2,612 events; all 15 logged diagnostics recomputed with independent fits and bootstrap seeds). Corrupting the saved timing table makes it fail. Boundary: unsampled anchors' timing trusts the SQL window functions; the PnL table is covered by `verify_pnl.py`; the check is that the diagnostics are computed as specified, not that they are the right ones.
+- Floor: D31 revises the `MIN_WALLET_ACTIVITY` sensitivity grid to 1 / 3 / 5 / 10 (primary 5). Ninad approved the decisions per Walker (W2-23 treated as approved); `main` pushed.
 - The cause of the gap is unexplained. Candidate features not examined: the anchor's own trade size, token type. Any further dev analysis is logged and cannot change the frozen matching except by a pre-registered amendment before validation opens.
 - Nothing is confirmatory; dev cannot support a confirmatory claim.
 
