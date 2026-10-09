@@ -10,16 +10,18 @@ Prices, limits and terms change often; anything tagged [S] or [U] must be re-che
 |---|---|---|---|
 | **MELT dataset** (GitHub `git-disl/MELT`; paper arXiv 2602.13480) | Pump.fun launch-phase trades and the first hour after migration, with a wallet and token delta per trade; first-signer file (funder), exchange account list, Jito bundle files | Public download, converted to Parquet and queried with DuckDB | CC BY-NC (non-commercial research). **Done**: 218.5M trades, 45,609 tokens, 7.0M wallets, 19 integrity checks pass [V] |
 | **KOL leaderboard, current page** (Kolscan) | Wallets currently ranked as KOLs | Page saved by hand into git-ignored `private/`; addresses extracted by `seeds/kol_import.py` | Terms of use **not yet reviewed (task W2-10)**. 50 wallets; 23 appear in MELT (the rest started trading after the data ends) |
-| **KOL leaderboard, Wayback Machine snapshots** (20 Feb, 8 Mar, 19 Mar 2025) | Wallets that were publicly ranked as KOLs *during* the data's period | Archived pages saved by hand (our fetch tool cannot reach the archive); same importer | Terms of use not yet reviewed (W2-10). 115, 115 and 123 wallets; 114 of the 115 on the 20 Feb snapshot are in MELT |
+| **KOL leaderboard, Wayback Machine snapshots** (20 Feb, 8 Mar, 19 Mar 2025) | Wallets publicly ranked as KOLs on those dates (the dates are at or after the end of the data: see the dating caveat below) | Archived pages saved by hand (our fetch tool cannot reach the archive); same importer | Terms of use not yet reviewed (W2-10). 115, 115 and 123 wallets; 114 of the 115 on the 20 Feb snapshot are in MELT |
 | MELT's SOL hourly price table | USD context where needed | Part of the dataset | CC BY-NC |
 
 Together the four lists give **175 distinct seed wallets, 142 of them in MELT, 80 meeting the activity rule** (`results/dataset_summary.md`).
 Seeds are pseudonymised (KOL_001 and so on) and never committed; names in saved pages never leave the private folder.
 
+**Dating caveat (found 9 Oct in the proposal review):** all three snapshots and the current page POST-DATE the development (ends 15 Jan) and validation (ends 14 Feb) windows; the 20 Feb snapshot falls inside the locked-test window (14 Feb to 2 Mar) and the 8 and 19 Mar snapshots fall after the data ends (1 Mar). Leaderboards rank by recent success, so using a snapshot to pick anchors for an earlier window selects wallets on later performance (look-ahead). Options (decision D3): add snapshots dated before each window and use only those for that window; or use all snapshots and report results separately by snapshot date, stating the limitation. Task W2-13 collects earlier snapshots.
+
 ### Expanding the seed list inside this project (cheap, same method)
 Every additional leaderboard list adds candidate anchors. The procedure is already built: save the page, run `kol_import` then `kol_overlap`, and count how many new
 wallets exist in MELT and meet the activity rule *before* adding them to the study.
-- **More Wayback snapshots of the same leaderboard**, spaced across Dec 2024 to Mar 2025 (the data's period). Needs you to save the pages; the importer is ready.
+- **More Wayback snapshots of the same leaderboard**, dated BEFORE each window starts (early Dec 2024 for development, mid Jan 2025 for validation, mid Feb 2025 for the locked test), which fixes the dating caveat. Needs you to save the pages; the importer is ready.
 - **Other KOL leaderboards or tag lists** (GMGN KOL tags; Solana Tracker KOL API: wallet, period PnL and win rate, needs an API key, terms do not explicitly allow academic use and prohibit redistribution [V]); self-disclosed KOL wallets (highest provenance, manual). Only if their terms allow it.
 - The current page is already included (above); 19 of its wallets meet the activity rule (some also appear on the archived lists).
 

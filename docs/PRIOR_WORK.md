@@ -31,7 +31,8 @@ Comment bot: a few-shot language-model classifier. Limitation they state: gradua
 ## 2. MELT / MemeTrans (Hu, Tekin, Xu, Liu; arXiv 2602.13480)
 Our data source. Token-level risk labels, bundle links by co-purchase, shared funder and Jito bundle ID, no published precision for the links. Our files hold 45,609 tokens; the paper reports 41,470 launches (3,906 of our tokens lack MELT's own feature rows, see `docs/DATA_NOTES.md`). Their discussion names account linking as a future use: the same group could publish it, so our ground is the evaluation protocol and the influencer-specific early-entry measurement.
 
-## 3. Hu et al., *Matching Accounts via Pseudo Fine-tuning* (ACM TIST 17(1), 2026)
+## 3. Hu, Huang, Ilhan, Tekin, Eisenhauer, Loper, Liu. *Matching Accounts on Blockchain via Pseudo Fine-tuning of Language Models* (ACM TIST 17(1), 2026)
+(Title and authors identified on 9 Oct through a secondary web index; confirm against the ACM Digital Library page. Earlier documents used a shortened title.)
 Nearest prior art for WalletLM. Builds pseudo-labelled pairs from one account's transactions in different periods. We use the same trick for our same-wallet proxy test (28% top-1 among 3,000 candidates) and as WalletLM training data.
 
 ## 4. Commercial wallet clustering (Bubblemaps, Nansen, GMGN)

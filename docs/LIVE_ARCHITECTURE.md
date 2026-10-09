@@ -93,7 +93,7 @@ tests the live design cheaply. The floor and P1 are never cut.
 - **Ethics.** Names appear in raw pages; they stay in the private store and are pseudonymised at ingestion (C2). The release gate (C12) enforces the lag and the aggregate-only output.
 
 ## 9. Open decisions
-1. Snapshot interval and which leaderboard windows to follow (depends on what the source offers and its terms).
+1. **Decided 9 Oct (Walker): hourly snapshots as the starting point.** Which leaderboard windows to follow still depends on what the source offers and its terms.
 2. Size of the control sample.
 3. Whether S1 to S3 run on the free tier or need a paid month (budget has $147 reserved, likely unspent).
-4. Where the collector runs long-term (a small always-on machine versus scheduled runs on a laptop).
+4. **Decided 9 Oct (Walker): a small always-on machine** (not scheduled runs on a laptop). Which machine is still to be chosen.

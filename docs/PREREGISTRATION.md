@@ -67,6 +67,10 @@ transfer rows 2-20 wallets; bundles at most 20 wallets; bootstrap 1,000 repetiti
 3. Whether the template filter applies to every confirmatory run or only to behaviour-only (configuration C) runs.
 4. Whether B2 must beat a trade-size-only baseline to count as using more than size.
 5. The terms-of-use review of the leaderboard source (W2-10), because RQ-b depends on it.
+6. **Snapshot dating (D3):** all snapshots post-date the development and validation windows, so anchors chosen from them are selected on later performance. Use only snapshots dated before each window, or report by snapshot date with the limitation stated.
+7. **The number of tests (D1):** how to avoid an underpowered null model (`EVAL_SPEC.md` section 8.3a).
+8. **What counts as support for the RQ-b hypothesis (D2):** a rule in the form "the KOL anchors' pass rate exceeds the placebo anchors' by an amount whose 95% interval excludes zero on validation, with the locked test agreeing in sign" is preferred to a fixed count N.
+9. **Naming and priority:** the draft proposal (v5) calls the RQ-b hypothesis "H1" and makes RQ-b the primary result, while this document calls the RQ-a floor "H1" and protects the floor above everything else. Pick one hypothesis numbering and one protected result.
 
 ## Deviations log
 
