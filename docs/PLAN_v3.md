@@ -9,38 +9,25 @@ Decisions made today (add to the decisions log):
 - **D14 Compute:** Mac mini (32 GB, MLX) for LLM work for now. Explorer or a rented GPU is decided at gate G5 (about 2 Nov) from measured seconds per pair. Filing the Explorer request costs nothing and stays recommended as an option.
 - **D15 RQ-b:** floor first. The KOL track runs in parallel behind a go/no-go gate; fallback is an on-chain-only exploratory study.
 
-## 0. Amendment (9 Oct 2026): this project proves the building blocks of a later live system
+## 0. Amendment (9 Oct 2026): the live architecture comes first, and the building blocks follow from it
 
-Because of the one-semester limit, the goal of this project is to **prove the fundamental building blocks** that a later live system needs, on
-historical data where every block can be measured against known answers. Once the blocks are proven we grow the project: connect live blockchain
-data and the live leaderboard, and run the same parsers, signals and evaluation protocol on them. The live connection is roadmap, not part of this
-project (decision D18). The course proposal says the same.
+Because of the one-semester limit, this project **proves the phenomenon and the fundamental building blocks** of a later live system on historical data, and runs four small feasibility checks.
+An earlier version of this section listed what we had already built and called it "the building blocks"; that was backwards. The blocks are now **derived from the live architecture** in
+`docs/LIVE_ARCHITECTURE.md` (15 blocks, B1 to B15, each with why it matters, how this project proves it, and its status). Decisions D18 to D20.
 
-| # | Building block | "Proven" means | Status (9 Oct) | What the live phase reuses it for |
-|---|---|---|---|---|
-| 1 | Point-in-time data layer | Raw to Parquet reproducibly; 19 integrity checks pass; every feature built only from earlier events; the lookahead audit catches injected future data | Built and verified. Audit tested on synthetic data; **not yet run on real data** | The storage and as-of rules a live stream must obey |
-| 2 | Wallet-by-token features | Entry order, spend and PnL reproduced independently from raw rows | Built and verified | Feature code run on live rows |
-| 3 | Linking signals | Funder, bundle, swap and transfer as point-in-time wallet-pair edges, each checked against raw rows | Built. The swap tier is almost entirely hub-driven (D17) | Evidence extraction for new wallets |
-| 4 | Account hygiene | A deny-list (exchange accounts, hubs) and a template-bot filter keep infrastructure and commodity scripts out | Built and checked; template filter v1 failed, v2 works; **awaits Ninad's review** | Required before any live attribution |
-| 5 | Evaluation protocol | Windows, held-out-signal configurations, a null model with matched controls, a locked test run once | Windows and audit built. **Held-out code, null model and matched controls not built** | The yardstick a live system is judged against |
-| 6 | Behaviour baselines and proxy tests | B0, B1, B2 beat a naive baseline; same-wallet and cross-wallet proxy tests | Proxy tests done (exploratory, development and validation only). **B0, B1, B2 and the confirmatory runs not built** | The scoring core |
-| 7 | Seed pipeline | Public leaderboard lists become pseudonymous seed wallets, with influencers documented in time (archived snapshots) | Built (saved pages in, KOL_nnn ids out). 175 wallets, 142 in MELT | The same importer on a live leaderboard page |
-| 8 | Language-model comparison | WalletLM against B2 on ambiguous pairs | Not started (gated by G5) | An optional scorer |
-| 9 | Cost per attribution | Tokens, dollars and minutes per attribution | Not started | Sizing a live system |
+**The live product (roadmap).** A lagged measurement instrument: it follows the KOL leaderboards all day (they already filter who is making the biggest moves), collects the trades of the wallets and tokens they surface into one
+structure (DuckDB over Parquet), and, with a lag of 30 days or more, finds wallets or clusters that consistently enter before the KOLs and how far ahead. Aggregate output only; no lookup; no real-time output. Without powerful GPUs
+long-term, the system is collection, storage and CPU analysis first; a language model is a small, optional judgment step.
 
-**The live product (roadmap) and where each block goes.** The live system is a lagged monitor over recent public chain data (never real-time output; 30+ days lag), built on the
-hypothesis this research tests, with the proven blocks as its foundation. Layers (plan v2 section 6.1): **L1 intake** (stream recent transactions), **L2 reconcile** (backfill what intake missed),
-**L3 triage** (parse into trades, apply the deny-list and filters, build signals, score with the null model and baselines; deterministic code carries all the volume), **L4 judgment** (WalletLM
-scores only ambiguous pairs; an investigator and an auditor agent are roadmap, read-only), **L5 evidence store** (DuckDB over Parquet with provenance). Mapping: blocks 1 to 4 become L3 and L5; block 5 is the
-yardstick every release is judged against; block 6 is the L3 scoring core; block 7 feeds seed wallets (a live leaderboard replaces saved pages); block 8 is L4; block 9 sizes it. See `docs/DATA_SOURCES.md` for the sources each layer needs.
+**Coverage strategy:** snapshot leaderboards through the day; collect the KOLs' trades and the full trade list of every token they bought; backfill candidate wallets' histories on demand; keep a control sample of tokens no KOL traded for base rates; analyse afterwards.
 
-**Not proven by this project (the first work of the live phase):**
-- **Raw-transaction parsing.** Our trades come from MELT's already-parsed rows. A live system must parse raw Solana transactions into the same rows
-  (bake-off tests 1 and 2 would check that nothing is missed).
-- **Funder and bundle evidence outside MELT's window.** MELT supplies the first-signer and Jito bundle files; a live system must derive its own (section 4.5 of plan v2).
-- **Streaming intake, reconciliation and throughput** (bake-off test 5), and a PumpSwap migration detector (MELT detects Raydium migration).
-- **Live leaderboard capture.** Our importer reads saved pages. The source's terms of use have not been reviewed yet (task W2-10).
-- **Out-of-time behaviour** (2026 against 2025 conditions).
+**What this project proves, in order.** P1: the phenomenon (consistent groups enter before documented KOLs beyond a base-rate null; RQ-b stages 1 to 3 on MELT); this is the motivation for building the collector.
+P2: the analysis blocks work under the held-out protocol. P3: the collector can feed the pipeline, by four small checks with pass criteria written first: **S1** parser fidelity (rebuild MELT's rows from raw transactions),
+**S2** leaderboard capture (after the terms-of-use review), **S3** intake completeness (collect known tokens and compare with an explorer), **E1** collector-view sufficiency (on MELT, recompute results from only what the collector would see). P4: this design, agreed by both of us.
+
+**The three blocks that decide whether the product can exist, all unproven today:** B4 parser, B3 collector completeness, B7 base-rate store. Of 15 blocks, about 4 are built (B2, B5, B6 for MELT, B14).
+
+**Not in this project:** running the collector continuously, WalletLM in production, investigator and auditor agents, social data, out-of-time replication on 2026 data.
 
 ## 1. Scope
 **Committed (before 1 Dec):**
@@ -49,7 +36,7 @@ yardstick every release is judged against; block 6 is the L3 scoring core; block
 - M1 WalletLM as a gated comparison: it must beat B2 on ambiguous pairs or we report that it did not.
 - RQ-b: attempted if the KOL gate passes; otherwise exploratory on-chain-only.
 
-**Declared roadmap, not built:** live blockchain intake and a live leaderboard connection (see section 0), agents A1/A2, Telegram capture, out-of-time replication.
+**Declared roadmap, not built:** continuous live collection (section 0; only the four feasibility checks S1, S2, S3, E1 are in scope), agents A1/A2, Telegram capture, out-of-time replication.
 
 **What we can claim:** how consistently public behaviour recovers wallet groups that share funding, bundling, swaps or transfers, on the linkable population (12% of wallets, bot-heavy), at stated evidence tiers with measured false-positive rates.
 **What we cannot claim:** accuracy at identifying same-owner wallets (no ground truth); anything about wallets outside the linkable population; anything about named people; front-running of public calls (no social data).

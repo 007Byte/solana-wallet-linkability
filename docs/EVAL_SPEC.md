@@ -133,6 +133,11 @@ Development window: 71 anchors, 8,405 events; 217,657 candidate wallets were bef
 median 148 s (quartiles 30 s and 850 s); over recurrers median 81 s. Only 3% of recurrers are first-ten buyers in half their own tokens, so recurrence is not mostly sniping. But "97% of an anchor's events have a recurrer before it"
 is expected by chance with about 156 recurrers per anchor, which is why the null model comes first.
 
+### 8.5a Collector-view sufficiency (experiment E1, added 9 Oct)
+The live collector will not see the whole market. It follows the leaderboards, collects the tokens KOLs bought, backfills candidate wallets, and keeps a control sample (`docs/LIVE_ARCHITECTURE.md` section 3).
+On MELT, which has the full market, recompute stages 1 to 3 using only that restricted view and compare with the full-market results. Pass: the conclusions agree within their intervals; otherwise report the coverage the collector needs.
+Any sufficiency claim is exploratory until the full-market null model (W2-03) exists.
+
 ### 8.6 RQ-c
 - **RQ-c:** replay simulated practices (fresh wallets funded through an exchange, per-token wallet rotation, delayed entry,
   split bundles) and measure the drop in recovery under configuration C. It is a simulation, stated as such.

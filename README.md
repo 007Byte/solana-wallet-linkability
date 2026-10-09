@@ -21,7 +21,7 @@ This is a measurement, not an exposé. We link wallets to wallets, never to real
 2. **Leakage-controlled evaluation.** Labels and test evidence come from the same family of signals (shared funders, co-signed transactions, shared bundles), so we hold out one signal source at a time and strip its edges from the model input.
 3. **Co-movement is evidence, not a conclusion.** We report tiered evidence and a measured false-positive rate, never a verdict about a person.
 
-**Scope.** In one semester this project proves the fundamental building blocks (a verified point-in-time data layer, linking signals, account hygiene, an evaluation protocol, behaviour baselines and a seed pipeline) on historical data. Connecting live blockchain data and a live leaderboard is the next step and uses the same blocks; it is not part of this project (`docs/PLAN_v3.md` section 0).
+**Scope.** In one semester this project proves the phenomenon and the building blocks of a later live system on historical data, and runs four small feasibility checks on the collector. The blocks are derived from the live architecture in `docs/LIVE_ARCHITECTURE.md`; continuous live collection is the next step and is not part of this project (`docs/PLAN_v3.md` section 0).
 
 Minimum publishable result: measured precision and recall for behavioural wallet linking under the held-out-signal protocol, on a public dataset, before any language model is involved (Phase 4).
 

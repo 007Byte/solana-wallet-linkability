@@ -38,6 +38,7 @@ Today's date when written: Sun 4 Oct 2026. Week 1 starts Mon 5 Oct. **Status rev
 | W2-12 | Decide the swap tier's role (D17: 748 validation pairs fall to 10 after the deny-list): drop, redefine or keep as a labelled case in `EVAL_SPEC.md` | Both | | Fri 16 Oct | Decision written in the spec and `PHASES.md` | Todo |
 | W2-13 | Gather more leaderboard snapshots (Wayback, spaced across Dec 2024 to Mar 2025; other KOL lists if terms allow) and run each against the database with `kol_import` and `kol_overlap`; count new in-MELT wallets before adding them | Walker | Ninad | Sun 18 Oct | New wallets counted and added to the private registry; `docs/DATA_SOURCES.md` updated | Todo |
 | W2-14 | Finalise the base-rate null model and the three-stage RQ-b definition (`EVAL_SPEC.md` section 8) together with Ninad; folds into W2-03 | Both | | Fri 16 Oct | Definitions agreed; synthetic-data tests planned | Todo |
+| W2-15 | Agree `docs/LIVE_ARCHITECTURE.md` (blocks B1 to B15, coverage strategy, the four feasibility checks and their pass criteria) with Ninad | Walker | Ninad | Fri 16 Oct | Both initialled; changes logged | Todo |
 
 ## Weeks 3-8 (detail added each Friday for the next week)
 
@@ -50,7 +51,20 @@ Today's date when written: Sun 4 Oct 2026. Week 1 starts Mon 5 Oct. **Status rev
 | 7 (16-22 Nov) | Comparisons, cost per attribution, writing; code freeze Fri 20 Nov | Both | G-FREEZE |
 | 8 (23-30 Nov) | Presentation prep (no work Thu 26 Nov); present Tue 1 Dec; report due Tue 15 Dec | Both | |
 
+## Feasibility checks (decision D20; in scope, small, pass criteria written before each run)
+
+| ID | Check | Owner | Reviewer | When | Pass criterion | Status |
+|---|---|---|---|---|---|---|
+| S1 | Parser fidelity: rebuild MELT's trade rows for 2 or 3 tokens from raw transactions | Ninad | Walker | Week 3 | Same wallets, same order, amounts within 1% | Todo |
+| S2 | Leaderboard capture: capture one source repeatedly for a day, after the terms-of-use review (W2-10) | Walker | Ninad | Week 4 | Snapshots parse; rankings match the saved-page importer on a known day | Todo (blocked by W2-10) |
+| S3 | Intake completeness: collect 3 known tokens through the live route; measure cost | Ninad | Walker | Week 4 | No trades missing against an explorer; cost per token recorded | Todo |
+| E1 | Collector-view sufficiency: on MELT, recompute RQ-b from only what the collector would see (KOL-traded tokens, backfilled candidates, a control sample) | Walker | Ninad | Weeks 4 to 5 | Conclusions unchanged within the intervals; otherwise state the coverage needed | Todo |
+
+If hours run short the cut order is WalletLM, RQ-c, S3, S1, S2; E1 last (see `docs/LIVE_ARCHITECTURE.md` section 7).
+
 ## Live-phase prerequisites (roadmap; not tasks for this project, nothing here is started)
+
+Plan v2's bake-off tests 1, 2 and 5 are now covered, in small form, by S3, S1 and S3. Tests 3, 6 and 8 stay in the live phase.
 
 These are plan v2's Phase 1 bake-off tests that concern live or outside-MELT data. We deliberately did not run them: this project proves the
 building blocks on MELT (decision D18). They are the first work when we grow into the live phase.
