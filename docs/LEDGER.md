@@ -33,7 +33,7 @@ Read recent entries with `python -m wallet_linking.ledger recent 5`; see the cla
 <!-- CLAIMS START -->
 | Task | Who (person + agent) | Branch | Since | Notes |
 |---|---|---|---|---|
-| (none) | | | | |
+| W2-22 | Walker + agent | main | 2026-10-09 | stage 2b specificity test, placebos matched on events, size-only baseline definition |
 <!-- CLAIMS END -->
 
 ## State snapshot (9 Oct 2026; keep current)
