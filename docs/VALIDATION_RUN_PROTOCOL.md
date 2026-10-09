@@ -1,4 +1,6 @@
-# Validation run protocol (H1 stage 1; DRAFT until tagged `validation-protocol`)
+# Validation run protocol (H1 stage 1; frozen at the tag `validation-protocol`)
+
+**Status:** sections 3 (classification) and 4 (wording) approved by Walker as written, 9 Oct 2026, before any validation KOL-versus-placebo number exists. After the tag, any change is a dated deviation, not an edit.
 
 Written 9 Oct 2026 BEFORE any validation KOL-versus-placebo number exists. It fixes what is run, how every outcome is classified and how it is worded. It follows the frozen design (`prereg-frozen`; `docs/PREREGISTRATION.md`: pre-run rules D28, Amendment A D29, preparation protocol D32). Nothing here changes that design. The run is made once, on Walker's explicit go.
 

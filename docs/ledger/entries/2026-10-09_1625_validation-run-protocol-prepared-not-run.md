@@ -17,10 +17,10 @@
 
 ## NOT verified / boundaries
 - The validation path of `threshold_sweep.py` has not been executed (by design); it shares the code path with dev apart from the window, file suffix, log path and guards. A fault there would be a technical fault handled under section 6 of the protocol.
-- The classification thresholds (Delta = log 1.25, tier definitions over the 18 cells) are fixed here but are my formalisation of D21 and H1_WORDING; Walker should read section 3 before the tag.
+- The classification thresholds (Delta = log 1.25, tier definitions over the 18 cells) were my formalisation of D21 and H1_WORDING; Walker approved sections 3 and 4 as written (9 Oct) before the tag.
 
 ## State left behind
-- Protocol committed locally; awaiting: Walker's read of `VALIDATION_RUN_PROTOCOL.md` section 3, push and tag `validation-protocol`, then Walker's explicit go.
+- Protocol approved by Walker (sections 3 and 4 as written), pushed and tagged `validation-protocol`; awaiting Walker's explicit go for the run.
 
 ## Handoff
 - Walker: read the protocol (sections 3 and 4 especially); say push and tag; say go. The run is then one command followed by `verify_sweep.py --window val`.
