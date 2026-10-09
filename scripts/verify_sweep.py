@@ -1,14 +1,20 @@
-"""Independent check of scripts/threshold_sweep.py (task W2-19; pattern of scripts/verify_pnl.py). Development window only.
+"""Independent check of scripts/threshold_sweep.py, version 2 (tasks W2-19 and W2-22; pattern of scripts/verify_pnl.py). Development window only.
 
-The sweep uses DuckDB joins; this script recomputes the same quantities in plain Python/pandas, from the definitions in docs/EVAL_SPEC.md 8.2 and the
-script header, WITHOUT importing or reading the sweep's SQL, and compares:
-  1. Eligibility: tokens and events per wallet, the KOL anchor counts per T, and that every placebo is eligible, not a seed, not deny-listed, not
-     reused, and shares its KOL's tokens/events/entry-rank bins (recomputed with numpy ranks) for the 'events' level (tokens bin for 'loose').
-  2. The recurrence histogram (candidates by number of earlier events) for a random sample of KOL and placebo anchors, recomputed event by event from
-     the PnL table: candidate = another wallet whose first buy of the token is strictly earlier, not a token creator, not deny-listed, not a seed wallet.
-  3. Every sweep cell logged in results/exploration_log.csv (anchors, medians, mean log-ratio, share above 1) and the size diagnostics (events, crowd,
-     recurrers per earlier-buyer slot), recomputed from the saved histogram and placebo list (bootstrap intervals are not compared).
-Inputs are the git-ignored intermediates written by the sweep (data/derived/verify_sweep_*.parquet). Produce them without touching the log with:
+The sweep uses DuckDB joins; this script recomputes the same quantities in plain Python/pandas/numpy from the definitions in docs/EVAL_SPEC.md 8.2 and
+docs/PREREGISTRATION.md (pre-run rules 1 to 5), WITHOUT reading the sweep's SQL or importing eval/matching.py, and compares:
+  1. Eligibility: tokens, events and median entry rank of every saved anchor against a recount from the PnL table; every saved anchor has crowd > 0; wallets
+     that meet the token and event floors but were dropped for crowd = 0 really have no earlier buyer.
+  2. For a random sample of anchors (KOL and pool): the recurrence histogram and the crowd, recomputed event by event (candidate = another wallet whose first
+     buy of the token is strictly earlier; token creators, deny-listed accounts and seed wallets excluded). The saved R(m), crowd, per-slot and raw columns are
+     recomputed from the saved histogram for ALL anchors.
+  3. Matching: for every (e, arm) the pool is rebuilt AFTER the floors (non-seed, non-deny-listed, tokens >= 20, events >= e), bins are recomputed with the plain
+     rank rule (sort by value then wallet address, bin = rank * q // n; a seed anchor takes the lowest bin whose maximum is at least its value), and every placebo
+     must sit in its KOL's cell, be used once per (e, arm), and be at most 4 per KOL. No tolerance.
+  4. Every logged cell (mean log-ratio, 95% bootstrap interval with the recorded seed, share above 0, anchors) and the size-balance rows are recomputed from the
+     saved tables with an independent bootstrap and compared with results/exploration_log.csv.
+Boundary of what is verified: anchors that are not sampled are covered through (1), (3) and (4), which trust the SQL histogram for them; the PnL table is
+verified by scripts/verify_pnl.py; the design choices themselves are not checked here.
+Inputs are the git-ignored intermediates written by the sweep. Produce them without touching the log or the results file with:
     python scripts/threshold_sweep.py --no-log --out <tmpfile>
 
 Usage: python scripts/verify_sweep.py [--sample 12]
@@ -17,6 +23,7 @@ import argparse
 import csv
 import json
 import sys
+import zlib
 
 import duckdb
 import numpy as np
@@ -26,8 +33,7 @@ from wallet_linking import config
 from wallet_linking.eval import explog, splits
 from wallet_linking.seeds import registry
 
-WINDOW, MIN_SPENT, EVENTS_MIN = "dev", 1.0, 5
-M_GRID, T_GRID = [3, 4, 5, 6, 8, 10, 15, 20], [5, 10, 20, 40]
+WINDOW, MIN_SPENT, T_MIN, BOOT = "dev", 1.0, 20, 2000
 FAILS: list[str] = []
 
 
@@ -37,12 +43,26 @@ def check(ok: bool, msg: str) -> None:
         FAILS.append(msg)
 
 
-def bins(values: np.ndarray, q: int) -> np.ndarray:
-    """Quantile bin by rank with ties broken by position (same construction as pd.qcut on rank(method='first'))."""
-    order = np.argsort(values, kind="stable")
+def seed_of(*parts) -> int:
+    return zlib.crc32("|".join(str(p) for p in parts).encode()) % (2**32)
+
+
+def boot(x, seed):
+    x = np.asarray(x, float)
+    means = np.random.default_rng(seed).choice(x, size=(BOOT, len(x)), replace=True).mean(axis=1)
+    return x.mean(), np.quantile(means, 0.025), np.quantile(means, 0.975)
+
+
+def rank_bins(values, q):
+    order = np.argsort(np.asarray(values, float), kind="stable")
     rank = np.empty(len(values), int)
     rank[order] = np.arange(len(values))
     return np.minimum(rank * q // len(values), q - 1)
+
+
+def lowest_bin(values, bins, q, v):
+    mx = [np.asarray(values, float)[bins == i].max() for i in range(q)]
+    return min(int(np.searchsorted(mx, v, side="left")), q - 1)
 
 
 def main() -> None:
@@ -51,127 +71,133 @@ def main() -> None:
     args = ap.parse_args()
     D = config.REPO_ROOT / "data" / "derived"
     ids = registry.load(config.REPO_ROOT / "private")
+    seeds = set(ids)
     a, b = splits.bounds(WINDOW)
     con = duckdb.connect()
     pnl = (D / "wallet_token_pnl_pre.parquet").as_posix()
+    load = lambda n: con.execute(f"select * from read_parquet('{(D / n).as_posix()}')").df()
     deny = set(con.execute(f"select wallet from read_parquet('{(D / f'denylist_{WINDOW}.parquet').as_posix()}')").df()["wallet"])
-    hist = con.execute(f"select * from read_parquet('{(D / 'verify_sweep_hist.parquet').as_posix()}')").df()
-    plc = con.execute(f"select * from read_parquet('{(D / 'verify_sweep_plc.parquet').as_posix()}')").df()
+    hist, plc, A = load("verify_sweep_hist.parquet"), load("verify_sweep_plc.parquet"), load("verify_sweep_anchors.parquet")
+    M_GRID = sorted(int(c[1:]) for c in A.columns if c.startswith("R") and c[1:].isdigit())
+    E_GRID = sorted(plc["e"].unique())
+    A = A.sort_values("wallet").reset_index(drop=True)
 
     # ---- 1. eligibility ------------------------------------------------------------------------------------------------------------------
     w = con.execute(f"""select wallet, mint, first_buy_key, entry_rank, sol_spent from read_parquet('{pnl}')
                         where first_buy_ts >= {a} and first_buy_ts < {b} and n_swaps > 0 and not is_dev""").df()
     w["event"] = (w["entry_rank"] >= 2) & (w["sol_spent"] >= MIN_SPENT) & w["first_buy_key"].notna()
     g = w.groupby("wallet").agg(tokens=("mint", "size"), events=("event", "sum"), med_rank=("entry_rank", "median"))
-    elig = g[(g["tokens"] >= min(T_GRID)) & (g["events"] >= EVENTS_MIN)].sort_index()
-    kol_el = elig[elig.index.isin(ids)]
-    pool = elig[~elig.index.isin(ids) & ~elig.index.isin(deny)]
-    tok, evn = elig["tokens"].to_dict(), elig["events"].to_dict()
-    check(set(plc["kol"]) <= set(kol_el.index), f"every KOL in the placebo list is an eligible KOL anchor ({plc['kol'].nunique()} KOLs)")
-    check(len(kol_el) == plc["kol"].nunique() or len(kol_el) >= plc["kol"].nunique(), f"{len(kol_el)} eligible KOL anchors (tokens >= {min(T_GRID)}, events >= {EVENTS_MIN})")
-    for T in T_GRID:
-        print(f"     KOL anchors with T >= {T}: {int((kol_el['tokens'] >= T).sum())}")
-    p = plc["placebo"]
-    check(p.isin(pool.index).all(), "every placebo is eligible, not a seed and not deny-listed")
-    check(not plc.duplicated(["placebo"]).any(), "no placebo is used twice")
-    pb = pd.DataFrame({"tbin": bins(pool["tokens"].to_numpy(float), 10), "ebin": bins(pool["events"].to_numpy(float), 10),
-                       "rbin": bins(pool["med_rank"].to_numpy(float), 5)}, index=pool.index)
-    # a KOL's bin = the pool bin of the first pool wallet whose value is >= the KOL's value (searchsorted on bin maxima)
-    def kol_bin(col, key, q):
-        mx = [pool[col].to_numpy()[pb[key].to_numpy() == i].max() for i in range(q)]
-        return {k: min(int(np.searchsorted(mx, kol_el.loc[k, col], side="left")), q - 1) for k in kol_el.index}
-    kb = {"tbin": kol_bin("tokens", "tbin", 10), "ebin": kol_bin("events", "ebin", 10), "rbin": kol_bin("med_rank", "rbin", 5)}
-    bad = 0
-    for r in plc.itertuples():
-        keys = ["tbin"] if r.level == "loose" else ["tbin", "ebin", "rbin"]
-        bad += any(pb.loc[r.placebo, k] != kb[k][r.kol] for k in keys)
-    check(bad == 0, f"all {len(plc)} placebo assignments sit in their KOL's bins ({bad} mismatches)")
+    el = g[(g["tokens"] >= T_MIN) & (g["events"] >= min(E_GRID))]
+    el = el[el.index.isin(ids) | ~el.index.isin(deny)]
+    A_idx = A.set_index("wallet")
+    same = (A_idx.loc[:, ["tokens", "events"]].astype(float).to_numpy() == g.loc[A_idx.index, ["tokens", "events"]].astype(float).to_numpy()).all() \
+        and np.allclose(A_idx["med_rank"].to_numpy(float), g.loc[A_idx.index, "med_rank"].to_numpy(float))
+    check(bool(same), f"tokens, events and median entry rank of all {len(A):,} saved anchors match a recount from the PnL table")
+    check(bool((A["crowd"] > 0).all()), "every saved anchor has crowd > 0")
+    dropped = sorted(set(el.index) - set(A["wallet"]))
+    check(set(A["wallet"]) <= set(el.index), f"no saved anchor falls below the token or event floors or is a deny-listed non-seed ({len(A):,} saved, {len(el):,} meet the floors)")
 
-    # ---- 2. histogram for sampled anchors, recomputed from the PnL table -----------------------------------------------------------------
+    # ---- 2. histogram and crowd for sampled anchors, plus saved columns from the histogram -------------------------------------------------
     rng = np.random.default_rng(5)
-    kols_in = sorted(set(plc["kol"])); plc_in = sorted(set(plc["placebo"]))
-    sample = list(rng.choice(kols_in, size=min(args.sample, len(kols_in)), replace=False)) + list(rng.choice(plc_in, size=min(args.sample, len(plc_in)), replace=False))
-    seeds = set(ids)
+    kol_all = sorted(A.loc[A["is_kol"], "wallet"]); pool_all = sorted(A.loc[~A["is_kol"], "wallet"])
+    sample = list(rng.choice(kol_all, size=min(args.sample, len(kol_all)), replace=False)) + list(rng.choice(pool_all, size=args.sample, replace=False)) + dropped
     ev = w[w["wallet"].isin(sample) & w["event"]]
     mints = sorted(ev["mint"].unique())
     allrows = con.execute(f"""select mint, wallet, first_buy_key from read_parquet('{pnl}')
                               where first_buy_key is not null and not is_dev and mint in ({','.join(repr(m) for m in mints)})""").df()
     by_mint = {m: sub for m, sub in allrows.groupby("mint")}
-    mism = 0
-    got = {x: dict(zip(h["k"], h["c"])) for x, h in hist[hist["wallet"].isin(sample)].groupby("wallet")}
+    got = {x: {int(k): int(c) for k, c in zip(h["k"], h["c"])} for x, h in hist[hist["wallet"].isin(sample)].groupby("wallet")}
+    mism = crowd_bad = 0
+    drop_ok = True
     for x in sample:
         cnt: dict[str, int] = {}
+        nb = 0
         for r in ev[ev["wallet"] == x].itertuples():
             sub = by_mint[r.mint]
             ok = sub[(sub["first_buy_key"] < r.first_buy_key) & (sub["wallet"] != x) & ~sub["wallet"].isin(deny) & ~sub["wallet"].isin(seeds)]
+            nb += len(ok)
             for cw in ok["wallet"]:
                 cnt[cw] = cnt.get(cw, 0) + 1
+        if x in dropped:
+            drop_ok &= nb == 0
+            continue
         mine: dict[int, int] = {}
         for k in cnt.values():
             mine[k] = mine.get(k, 0) + 1
-        if mine != {int(k): int(c) for k, c in got.get(x, {}).items()}:
-            mism += 1
-            print(f"     histogram mismatch for sampled anchor #{sample.index(x)}")
-    check(mism == 0, f"recurrence histogram matches for all {len(sample)} sampled anchors ({len(ev):,} events recomputed)")
+        mism += mine != got.get(x, {})
+        crowd_bad += abs(nb / len(ev[ev["wallet"] == x]) - A_idx.loc[x, "crowd"]) > 1e-9
+    check(mism == 0, f"recurrence histogram matches for all {len(sample) - len(dropped)} sampled anchors ({len(ev):,} events recomputed)")
+    check(crowd_bad == 0, "crowd (mean earlier buyers per event) matches for the sampled anchors")
+    check(drop_ok, f"all {len(dropped)} anchors dropped for crowd = 0 really have no earlier buyer on any event")
+    hh = {x: h for x, h in hist.groupby("wallet")}
+    bad_cols = 0
+    for x, row in A_idx.iterrows():
+        h = hh.get(x)
+        crowd = 0.0 if h is None else float((h["k"] * h["c"]).sum()) / row["events"]
+        bad_cols += abs(crowd - row["crowd"]) > 1e-9
+        for m in M_GRID:
+            R = 0 if h is None else int(h.loc[h["k"] >= m, "c"].sum())
+            bad_cols += (R != row[f"R{m}"]) or abs(np.log((R + 0.5) / (row["events"] * crowd)) - row[f"slot{m}"]) > 1e-9 or abs(np.log(R + 1.0) - row[f"raw{m}"]) > 1e-9
+    check(bad_cols == 0, f"saved crowd, R(m), per-slot and raw columns recomputed from the histogram for all {len(A):,} anchors ({bad_cols} mismatches)")
 
-    # ---- 3. cells and diagnostics from the saved histogram -------------------------------------------------------------------------------
-    hh = {x: h.sort_values("k") for x, h in hist.groupby("wallet")}
-    def R(x, m):
-        h = hh.get(x)
-        return 0 if h is None else int(h.loc[h["k"] >= m, "c"].sum())
-    def crowd(x):
-        h = hh.get(x)
-        return 0.0 if h is None else float((h["k"] * h["c"]).sum()) / evn[x]
+    # ---- 3. matching ---------------------------------------------------------------------------------------------------------------------
+    arms = {"loose": [("tokens", 10)], "events": [("tokens", 10), ("events", 10), ("med_rank", 5)], "crowd": [("tokens", 10), ("events", 10), ("med_rank", 5), ("crowd", 5)]}
+    bad_cell = bad_dup = bad_n = 0
+    for e in E_GRID:
+        sub = A[A["events"] >= e].reset_index(drop=True)
+        pool = sub[~sub["is_kol"]].reset_index(drop=True)
+        kols = sub[sub["is_kol"]].reset_index(drop=True)
+        pb = {col: rank_bins(pool[col].to_numpy(), q) for col, q in {c for arm in arms.values() for c in arm}}
+        kb = {col: [lowest_bin(pool[col].to_numpy(), pb[col], q, v) for v in kols[col]] for col, q in {c for arm in arms.values() for c in arm}}
+        pidx = pool.set_index("wallet").index
+        for arm, dims in arms.items():
+            p = plc[(plc["e"] == e) & (plc["arm"] == arm)]
+            bad_dup += p["placebo"].duplicated().any()
+            bad_n += (p.groupby("kol").size() > 4).any() or not set(p["kol"]) <= set(kols["wallet"])
+            kpos = {k: i for i, k in enumerate(kols["wallet"])}
+            for r in p.itertuples():
+                j = pidx.get_loc(r.placebo)
+                bad_cell += any(pb[col][j] != kb[col][kpos[r.kol]] for col, _ in dims)
+    check(bad_cell == 0 and bad_dup == 0 and bad_n == 0, f"all {len(plc)} placebo assignments sit in their KOL's cell under the plain rank rule, no placebo is reused within an (e, arm), at most 4 per KOL "
+          f"({bad_cell} cell mismatches, {bad_dup} reuses, {bad_n} count errors)")
+
+    # ---- 4. logged cells and balance rows ------------------------------------------------------------------------------------------------
     last = {}
     with open(explog.LOG_PATH, newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             if row["script"] == "threshold_sweep.py":
                 pr = json.loads(row["params"])
-                last[(row["test"], pr.get("strictness"), pr.get("T"), pr.get("m"))] = json.loads(row["result"])
+                if "arm" in pr:
+                    last[(row["test"], pr["e"], pr["arm"], pr.get("stat"), pr.get("m"))] = json.loads(row["result"])
     ncell = nbad = 0
-    for level in ("loose", "events"):
-        for T in T_GRID:
-            for m in M_GRID:
-                logged = last.get(("stage1_recurrence_vs_placebo", level, T, m))
-                if logged is None:
-                    continue
-                ratios, rkv, rpv = [], [], []
-                for k in kol_el.index[kol_el["tokens"] >= T]:
-                    ps = [q for q in plc[(plc["kol"] == k) & (plc["level"] == level)]["placebo"] if tok[q] >= T]
-                    if not ps:
-                        continue
-                    rp = float(np.mean([R(q, m) for q in ps]))
-                    ratios.append(np.log((R(k, m) + 1) / (rp + 1))); rkv.append(R(k, m)); rpv.append(rp)
+    for e in E_GRID:
+        sub = A[A["events"] >= e].reset_index(drop=True)
+        pool = sub[~sub["is_kol"]].set_index("wallet")
+        kidx = sub[sub["is_kol"]].set_index("wallet")
+        for arm in arms:
+            p = plc[(plc["e"] == e) & (plc["arm"] == arm)]
+            of = {k: list(h["placebo"]) for k, h in p.groupby("kol")}
+            incl = [k for k in kidx.index if k in of and len(of[k]) >= 1]
+            for nm in ("tokens", "events", "crowd"):
+                vals = [np.log(kidx.loc[k, nm]) - np.log(pool.loc[of[k], nm].to_numpy(float)).mean() for k in incl]
+                lg = last.get((f"balance_{nm}", e, arm, None, None))
+                mean, lo, hi = boot(vals, seed_of("balance", e, arm, nm))
+                ok = lg is not None and abs(mean - lg["mean_logratio"]) < 6e-5 and abs(lo - lg["ci_lo"]) < 6e-5 and abs(hi - lg["ci_hi"]) < 6e-5 and lg["seed"] == seed_of("balance", e, arm, nm)
                 ncell += 1
-                mine = (len(ratios), float(np.median(rkv)), float(np.median(rpv)), float(np.mean(ratios)), float(np.mean(np.array(ratios) > 0)))
-                ref = (logged["anchors"], logged["median_R_kol"], logged["median_R_placebo"], logged["mean_logratio"], logged["share_gt1"])
-                if not all(abs(x - y) < 1e-3 for x, y in zip(mine, ref)):
-                    nbad += 1
-                    print(f"     cell mismatch {level} T={T} m={m}: recomputed {mine} vs logged {ref}")
-    check(ncell > 0 and nbad == 0, f"{ncell} logged sweep cells recomputed, {nbad} mismatches")
-
-    pairs = []
-    for k in kol_el.index[kol_el["tokens"] >= 20]:
-        ps = [q for q in plc[(plc["kol"] == k) & (plc["level"] == "events")]["placebo"] if tok[q] >= 20]
-        if ps:
-            pairs.append((k, ps))
-    dbad = 0
-    for name, f_ in (("diagnostic_events", lambda x: evn[x]), ("diagnostic_crowd", crowd)):
-        kv = np.array([f_(k) for k, _ in pairs]); pv = np.array([np.mean([f_(q) for q in ps]) for _, ps in pairs])
-        ref = last.get((name, "events", None, None), last.get((name, "events", 20, None)))
-        lr = float(np.mean(np.log((kv + 1e-9) / (pv + 1e-9))))
-        ok = ref is not None and abs(lr - ref["mean_logratio"]) < 1e-3 and abs(np.median(kv) - ref["median_kol"]) < 1e-3
-        dbad += not ok
-        print(f"     {name}: recomputed mean log-ratio {lr:+.4f}, logged {None if ref is None else ref['mean_logratio']}")
-    for m in M_GRID:
-        den = lambda x: max(evn[x] * crowd(x), 1e-9)
-        kv = np.array([R(k, m) / den(k) for k, _ in pairs]); pv = np.array([np.mean([R(q, m) / den(q) for q in ps]) for _, ps in pairs])
-        lr = float(np.mean(np.log((kv + 1e-3) / (pv + 1e-3))))
-        ref = last.get(("diagnostic_recurrers_per_slot", "events", 20, m))
-        ok = ref is not None and abs(lr - ref["mean_logratio"]) < 1e-3
-        dbad += not ok
-        print(f"     recurrers per slot m={m}: recomputed {lr:+.4f}, logged {None if ref is None else ref['mean_logratio']}")
-    check(dbad == 0, f"size diagnostics recomputed ({dbad} mismatches)")
+                nbad += not ok
+            for st in ("slot", "raw"):
+                for m in M_GRID:
+                    col = f"{st}{m}"
+                    ratios = [kidx.loc[k, col] - pool.loc[of[k], col].mean() for k in incl]
+                    mean, lo, hi = boot(ratios, seed_of("sweep", e, arm, st, m))
+                    lg = last.get(("stage1_recurrence_vs_placebo", e, arm, st, m))
+                    ok = (lg is not None and lg["anchors"] == len(ratios) and abs(mean - lg["mean_logratio"]) < 6e-5 and abs(lo - lg["ci_lo"]) < 6e-5
+                          and abs(hi - lg["ci_hi"]) < 6e-5 and abs(float(np.mean(np.array(ratios) > 0)) - lg["share_gt0"]) < 6e-4 and lg["seed"] == seed_of("sweep", e, arm, st, m))
+                    ncell += 1
+                    if not ok:
+                        nbad += 1
+                        print(f"     mismatch e={e} arm={arm} {st} m={m}: recomputed {mean:+.4f} ({lo:+.4f}, {hi:+.4f}) vs logged {lg}")
+    check(ncell > 0 and nbad == 0, f"{ncell} logged cells and balance rows recomputed with an independent bootstrap (recorded seeds), {nbad} mismatches")
 
     print(f"\n{'ALL CHECKS PASSED' if not FAILS else str(len(FAILS)) + ' CHECK(S) FAILED'}")
     sys.exit(1 if FAILS else 0)

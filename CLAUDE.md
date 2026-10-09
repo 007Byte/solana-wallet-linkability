@@ -18,7 +18,7 @@ the outcome of hypothesis H1 (RQ-b: do the same wallets or groups enter before d
 ## End of every session
 1. Remove your claim; write a ledger entry (`python -m wallet_linking.ledger new --who "<person> + <agent>" --task <ID> --title "..."`)
    and fill every section honestly: what changed, how it was verified (commands and numbers), what was NOT verified, next steps.
-2. Update the task status in `docs/TASKS.md`; log decisions in `docs/PHASES.md` (next is D28).
+2. Update the task status in `docs/TASKS.md`; log decisions in `docs/PHASES.md` (next is D29).
 3. Commit under the human's own git identity. **Do not add Claude or Co-Authored-By lines to commits** (owner's instruction).
    **Push only when the human says so.** Never force-push, never change the remote, repo settings or collaborators unasked.
 
@@ -50,7 +50,7 @@ the outcome of hypothesis H1 (RQ-b: do the same wallets or groups enter before d
   point-in-time (`wallet_dictionary`, `first_seen`, `swap_edges`, `transfer_edges`, `bundle_edges`, `funder_edges`).
 - `eval/splits.py`: `WINDOWS`, `bounds`, `split_of`, `as_builder_args`. `eval/lookahead_audit.py`: `audit`.
 - `seeds/`: `kol_import.extract_wallets` (addresses from a saved page), `registry` (stable `KOL_nnn` ids, in `private/`).
-- `baselines/pseudopair.py` + `scripts/pseudopair_linkability.py`: behaviour-only same-wallet matching (proxy test) and `scripts/pseudopair_transfer.py` (does it score cross-wallet linked pairs); `scripts/feature_ablation.py` (which feature groups carry it); `scripts/threshold_sweep.py` and `scripts/specificity_2b.py` (RQ-b stage 1 sweep and stage 2b, dev only, every test logged by `eval/explog.py`; checked by `scripts/verify_sweep.py` and `scripts/verify_specificity_2b.py`; replay with `--no-log`); `scripts/dataset_summary.py` and `scripts/early_entry_profile.py` (counts for the proposal; the second is descriptive and needs `private/`); data sources: `docs/DATA_SOURCES.md`; lessons from prior work: `docs/PRIOR_WORK.md`; `baselines/kol_stats.py`: H3 statistics.
+- `baselines/pseudopair.py` + `scripts/pseudopair_linkability.py`: behaviour-only same-wallet matching (proxy test) and `scripts/pseudopair_transfer.py` (does it score cross-wallet linked pairs); `scripts/feature_ablation.py` (which feature groups carry it); `scripts/placebo_diagnostics.py` and `scripts/placebo_scaling.py` (placebo-only, blind choice of the H1 parameters, D28), `scripts/threshold_sweep.py` and `scripts/specificity_2b.py` (RQ-b stage 1 on the declared grid and stage 2b, dev only, every test logged by `eval/explog.py`, bins and bootstrap seeds from `eval/matching.py`; checked by `scripts/verify_sweep.py` and `scripts/verify_specificity_2b.py`; replay with `--no-log`); `scripts/dataset_summary.py` and `scripts/early_entry_profile.py` (counts for the proposal; the second is descriptive and needs `private/`); data sources: `docs/DATA_SOURCES.md`; lessons from prior work: `docs/PRIOR_WORK.md`; `baselines/kol_stats.py`: H3 statistics.
 - `ledger.py`: the ledger helper. Scripts: `validate_data`, `verify_pnl`, `verify_edges`, `reproduce_melt_features`, `signal_gate`,
   `whale_case_studies`, `kol_overlap` (all documented in their docstrings and in `docs/GETTING_STARTED.md`).
 - `parse/denylist.py` (hubs and exchange accounts; `scripts/build_denylist.py`, per window); `parse/templates.py` (template-bot filter; v2 density rule is the default, v1 failed, see ledger; `scripts/build_template_filter.py`). Planned, not built yet: `baselines/` (B0, B1, B2, null model), `eval/heldout.py`, `eval/metrics.py`, `llm/`.
