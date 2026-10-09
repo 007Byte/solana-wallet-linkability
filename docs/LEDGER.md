@@ -12,6 +12,8 @@ Four records, one job each:
 
 Read recent entries with `python -m wallet_linking.ledger recent 5`; see the claims with `python -m wallet_linking.ledger claims`.
 
+**New here? Read `docs/STATUS.md` first** (where we are, results and their status, what is next); `results/README.md` indexes every result file.
+
 ## Start of a session
 1. `git pull --rebase`, then `pytest` (it must pass before you change anything).
 2. Read the recent entries and the claims; read your task in `docs/TASKS.md`. Check that nothing already exists or is claimed.

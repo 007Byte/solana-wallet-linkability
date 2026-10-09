@@ -6,9 +6,9 @@ Mirrors detailed plan v2 and the approved v3 update (`docs/PLAN_v3.md`). Phases 
 | Phase | Window | Owner | Code lives in | Status (9 Oct) |
 |---|---|---|---|---|
 | P1 Foundation | Oct 5-18 | both | `ingest/`, `config.py`, `eval/` | Data layer, PnL and edge tables, evaluation windows and lookahead audit done and verified (G1 passes on real data for dev and val). KOL seed lists imported (175 wallets). Eval spec drafted; the H1 part of the pre-registration is frozen (tag `prereg-frozen`); G0 treated as agreed informally (initials blank). The 3-page proposal is complete (Walker, 9 Oct). |
-| P2 Parser + B0 | Oct 12-25 | Ninad | `parse/`, `signals/`, `baselines/` | PnL and signals library done. Deny-list v1 and template filter v2 drafted by Walker + agent, awaiting Ninad's review. B0 not started. |
-| P3 Null model + B1 | Oct 19-Nov 1 | Ninad | `baselines/` | Not started (an exploratory KOL-anchored statistic exists, `baselines/kol_stats.py`; the agreed null model is W2-03). |
-| P4 Validation: RQ-a, held-out protocol, locked test for H1 | Oct 26-Nov 8 | Walker | `eval/` | Not started as the confirmatory run. Early exploratory reads of configuration C (behaviour only) exist: `results/pseudopair_*.md`, `results/feature_ablation.md`. |
+| P2 Parser + B0 | Oct 12-25 | Ninad | `parse/`, `signals/`, `baselines/` | PnL and signals library done; G1 passes on real data (dev, val). Deny-list v1 and template filter v2 drafted by Walker + agent, awaiting Ninad's review; the deny-list for the locked test was built once (D35). B0 not started. |
+| P3 Null model + B1 | Oct 19-Nov 1 | Ninad | `baselines/` | RQ-b stage 1 is done on its own design (matched placebo anchors, placebo-fitted size-adjusted statistic; `scripts/threshold_sweep.py`, D28, D29). The per-candidate null model W2-03 and baseline B1 are not started and need reconciling with that design (see `docs/STATUS.md` section 5). |
+| P4 Validation: RQ-a, held-out protocol, locked test for H1 | Oct 26-Nov 8 | Walker | `eval/` | H1 stage 1 confirmatory validation run DONE (D34: primary cell deficit -0.193, tier none, robust; `results/validation_run.md`). Locked-test preparation done (D35); locked-test run protocol drafted, not run (D36). RQ-a: only exploratory proxy reads exist (`results/pseudopair_*.md`, `results/feature_ablation.md`); held-out protocol and baselines not started. |
 | P5 WalletLM (stretch) | Nov 2-22 | Ninad | `llm/` | Stretch work, only if weeks 1 to 6 are on time (D22). Not started. Compute gate G5 only if it runs. |
 
 ## Weeks and phases

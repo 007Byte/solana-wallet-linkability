@@ -7,6 +7,7 @@ the outcome of hypothesis H1 (RQ-b: do the same wallets or groups enter before d
 `docs/TEAM_BRIEF.pdf`.
 
 ## Start of every session (do this before writing anything)
+0. **Read `docs/STATUS.md`** (where we are, what was done, results and their status, what is next) and skim `results/README.md` (index of every result file).
 1. `git pull --rebase`, then `pytest` (must pass before you change anything).
 2. `python -m wallet_linking.ledger recent 5` (what others did and what to do next) and `python -m wallet_linking.ledger claims`
    (who is working on what right now). Read `docs/TASKS.md` for your task.
@@ -16,6 +17,7 @@ the outcome of hypothesis H1 (RQ-b: do the same wallets or groups enter before d
    no commits, ask the human before taking over.
 
 ## End of every session
+0. **Update `docs/STATUS.md`** (sections 2, 3, 5, 6: what was done, the results register, what is next, open decisions) and `results/README.md` if a result file was added or changed. A reader who was not in the session must be able to continue from these two files and the ledger entry.
 1. Remove your claim; write a ledger entry (`python -m wallet_linking.ledger new --who "<person> + <agent>" --task <ID> --title "..."`)
    and fill every section honestly: what changed, how it was verified (commands and numbers), what was NOT verified, next steps.
 2. Update the task status in `docs/TASKS.md`; log decisions in `docs/PHASES.md` (next is D37).
