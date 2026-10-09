@@ -188,7 +188,14 @@ rho_min = the smallest ratio margin such that the 95% interval of the mean log-r
 | 20 | crowd | 5 | -0.159 (-0.236, -0.084) | 1.266 | fail | fail | fail | fail | pass | pass | pass |
 | 20 | crowd | 6 | -0.181 (-0.260, -0.101) | 1.297 | fail | fail | fail | fail | pass | pass | pass |
 
-**Exploration log:** `results/exploration_log.csv` holds 924 tests in total (the correction family for any exploratory finding on the development window).
+## Protocol classification (`docs/VALIDATION_RUN_PROTOCOL.md` section 3; mechanical)
+
+- Primary cell (e = 15, m = 5, events arm, size-adjusted residual): **deficit**.
+- H1 outcome tier (D21): **none** (strong = primary and all 18 events-arm and crowd-arm cells of the declared grid are excess; partial = primary excess only).
+- Grid agreement over the 18 cells: robust (all in one class); classes {'deficit': 18}.
+- Secondaries (per-slot, raw count), the loose arm and any divergence are read from the tables above and reported next to this classification; they never change it.
+
+**Exploration log:** `results/exploration_log.csv` holds 939 tests in total (the correction family for any exploratory finding on the development window).
 
 ## How to read this
 

@@ -16,10 +16,10 @@ docs/PREREGISTRATION.md (pre-run rules 1 to 5), WITHOUT reading the sweep's SQL 
      saved tables with an independent bootstrap and compared with results/exploration_log.csv.
 Boundary of what is verified: anchors that are not sampled are covered through (1), (3) and (4), which trust the SQL histogram for them; the PnL table is
 verified by scripts/verify_pnl.py; the design choices themselves are not checked here.
-Inputs are the git-ignored intermediates written by the sweep. Produce them without touching the log or the results file with:
-    python scripts/threshold_sweep.py --no-log --out <tmpfile>
+Inputs are the git-ignored intermediates written by the sweep (`--window val` reads the `_val` files and the validation run log). Produce them without touching the log or the results file with:
+    python scripts/threshold_sweep.py --no-log --out <tmpfile>   (for the validation window this is a deterministic replay of the single run and also needs --go)
 
-Usage: python scripts/verify_sweep.py [--sample 12]
+Usage: python scripts/verify_sweep.py [--window dev|val] [--sample 12]
 """
 import argparse
 import csv
@@ -70,7 +70,11 @@ def lowest_bin(values, bins, q, v):
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sample", type=int, default=12)
+    ap.add_argument("--window", choices=["dev", "val"], default="dev")
     args = ap.parse_args()
+    WINDOW = args.window
+    SUF = "" if WINDOW == "dev" else "_val"
+    LOGP = explog.LOG_PATH if WINDOW == "dev" else explog.VAL_RUN_LOG_PATH
     D = config.REPO_ROOT / "data" / "derived"
     ids = registry.load(config.REPO_ROOT / "private")
     seeds = set(ids)
@@ -79,7 +83,7 @@ def main() -> None:
     pnl = (D / "wallet_token_pnl_pre.parquet").as_posix()
     load = lambda n: con.execute(f"select * from read_parquet('{(D / n).as_posix()}')").df()
     deny = set(con.execute(f"select wallet from read_parquet('{(D / f'denylist_{WINDOW}.parquet').as_posix()}')").df()["wallet"])
-    hist, plc, A = load("verify_sweep_hist.parquet"), load("verify_sweep_plc.parquet"), load("verify_sweep_anchors.parquet")
+    hist, plc, A = load(f"verify_sweep{SUF}_hist.parquet"), load(f"verify_sweep{SUF}_plc.parquet"), load(f"verify_sweep{SUF}_anchors.parquet")
     M_GRID = sorted(int(c[1:]) for c in A.columns if c.startswith("R") and c[1:].isdigit())
     E_GRID = sorted(plc["e"].unique())
     A = A.sort_values("wallet").reset_index(drop=True)
@@ -165,7 +169,7 @@ def main() -> None:
 
     # ---- 4. logged cells and balance rows ------------------------------------------------------------------------------------------------
     last = {}
-    with open(explog.LOG_PATH, newline="", encoding="utf-8") as f:
+    with open(LOGP, newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             if row["script"] == "threshold_sweep.py":
                 pr = json.loads(row["params"])
@@ -173,7 +177,10 @@ def main() -> None:
                     last[(row["test"], pr["e"], pr["arm"], pr.get("stat"), pr.get("m"))] = json.loads(row["result"])
                 elif row["test"] == "adj_fit":
                     last[("adj_fit", pr["e"], None, None, pr["m"])] = json.loads(row["result"])
+                elif row["test"] == "protocol_classification":
+                    last[("protocol_classification", None, None, None, None)] = json.loads(row["result"])
     ncell = nbad = 0
+    adj_cells = {}
     for e in E_GRID:
         sub = A[A["events"] >= e].reset_index(drop=True)
         pool = sub[~sub["is_kol"]].set_index("wallet").copy()
@@ -210,10 +217,30 @@ def main() -> None:
                     ok = (lg is not None and lg["anchors"] == len(ratios) and abs(mean - lg["mean_logratio"]) < 6e-5 and abs(lo - lg["ci_lo"]) < 6e-5
                           and abs(hi - lg["ci_hi"]) < 6e-5 and abs(float(np.mean(np.array(ratios) > 0)) - lg["share_gt0"]) < 6e-4 and lg["seed"] == seed_of("sweep", e, arm, st, m))
                     ncell += 1
+                    if st == "adj":
+                        adj_cells[(e, arm, m)] = (lo, hi)
                     if not ok:
                         nbad += 1
                         print(f"     mismatch e={e} arm={arm} {st} m={m}: recomputed {mean:+.4f} ({lo:+.4f}, {hi:+.4f}) vs logged {lg}")
     check(ncell > 0 and nbad == 0, f"{ncell} logged fits, cells and balance rows recomputed with an independent bootstrap (recorded seeds), {nbad} mismatches")
+
+    # protocol classification (docs/VALIDATION_RUN_PROTOCOL.md section 3), recomputed independently from the recomputed intervals
+    LIM = np.log(1.25)
+    cls = {}
+    for k, (lo, hi) in adj_cells.items():
+        cls[k] = ("excess", lo > LIM) if lo > 0 else (("deficit", hi < -LIM) if hi < 0 else (("equivalent" if (lo > -LIM and hi < LIM) else "inconclusive"), False))
+    if (15, "events", 5) in cls:
+        grid18 = [cls[(e, arm, m)][0] for arm in ("events", "crowd") for e in E_GRID for m in M_GRID if (e, arm, m) in cls]
+        prim = cls[(15, "events", 5)][0]
+        tier = ("strong" if all(c == "excess" for c in grid18) else "partial") if prim == "excess" else "none"
+        mine = {"primary_class": prim, "beyond_25pct": bool(cls[(15, "events", 5)][1]), "tier": tier, "robust_18_cells": len(set(grid18)) == 1, "class_counts_18_cells": {c: grid18.count(c) for c in sorted(set(grid18))}}
+        lg = last.get(("protocol_classification", None, None, None, None))
+        if lg is not None:
+            check(lg == mine, f"protocol classification recomputed from the independently recomputed intervals matches the logged one: {mine}")
+        elif WINDOW == "val":
+            check(False, "no protocol_classification row in the validation run log")
+        else:
+            print(f"     (dev log has no classification row; recomputed for information: {mine})")
 
     print(f"\n{'ALL CHECKS PASSED' if not FAILS else str(len(FAILS)) + ' CHECK(S) FAILED'}")
     sys.exit(1 if FAILS else 0)
