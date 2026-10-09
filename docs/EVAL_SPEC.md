@@ -42,7 +42,7 @@ leaves correlated evidence. That is why section 5 has three held-out configurati
 
 ## 4. Population, positives and negatives
 
-- **Eligible wallet in a window:** at least `MIN_ACTIVITY` = 5 trades in that window (sensitivity: 3 and 10), **and not removed by the two
+- **Eligible wallet in a window:** at least `MIN_WALLET_ACTIVITY` = 5 trades in that window (sensitivity: 3 and 10; was `MIN_ACTIVITY`, split from the RQ-b anchor rules by D28), **and not removed by the two
   filters below**.
 - **Filter 1, deny-list (decision D17, draft):** exchange accounts (MELT's list) and hubs, meaning accounts paired with more than 100 distinct
   wallets in that window's swap, transfer or bundle edge table (100 is the existing tight-cluster limit, not tuned). Built per window,
@@ -111,7 +111,7 @@ No time threshold (such as 30 seconds) defines a group. Lead time is an outcome 
 - **Size-only baseline for B2 (open decision 4).** B2's pair features include trade size; the ablation shows spend alone gives transfer AUC 0.83 (`results/feature_ablation.md`). B2 must therefore be reported against a baseline that scores pairs by trade size (SOL spent per token) alone, with the same deny-list and template filter; a gain over the baseline is the evidence that behaviour beyond size carries the signal. Definition only; the baseline is built with B2 (Ninad, weeks 3-4).
 
 ### 8.2 Definitions
-- **Anchor:** a seed wallet that first bought 20+ tokens in the window. **Event:** (anchor, token) where the anchor first bought in the window, was not the first buyer, and spent at least 1 SOL; anchors need 5+ events.
+- **Anchor:** a seed wallet that first bought 20+ tokens in the window. **Event:** (anchor, token) where the anchor first bought in the window, was not the first buyer, and spent at least 1 SOL; anchors need `MIN_ANCHOR_EVENTS` events (value and grid set by the D28 rule in `PREREGISTRATION.md`; applied identically to KOL and placebo anchors before matching). A recurrer needs `MIN_RECURRER_EVENTS` events (m).
 - **Before:** a candidate's first buy comes strictly earlier than the anchor's in (block_slot, block_index) order. Same-transaction ties are dropped, not counted either way.
 - **Early-entry rate of candidate c against anchor a:** r = k / n, where n is the number of events in which c also bought (ties dropped) and k the number in which c was before.
 - **Lead time:** anchor first-buy time minus candidate first-buy time, in seconds (timestamps have one-second resolution).
@@ -165,8 +165,8 @@ All on development and validation windows only; the locked test has not been tou
 | Feature ablation | `feature_ablation.py` | Trade size carries most of it (without it transfer AUC falls 0.105; alone it gives 0.88 funder) | same |
 | KOL-anchored test (old H3, now H1) | `kol_anchored_test.py` | No support for the old H3 | 20+ tokens per window |
 
-These used a stricter population (40+ tokens) than `MIN_ACTIVITY` = 5 because each half needs 20 tokens. They are config-C proxies and do not replace the
-confirmatory B2 runs, which use `MIN_ACTIVITY` unless changed at G0.
+These used a stricter population (40+ tokens) than `MIN_WALLET_ACTIVITY` = 5 because each half needs 20 tokens. They are config-C proxies and do not replace the
+confirmatory B2 runs, which use `MIN_WALLET_ACTIVITY` unless changed at G0.
 
 ## 10. Governance
 

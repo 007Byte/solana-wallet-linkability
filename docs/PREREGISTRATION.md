@@ -61,19 +61,40 @@ not beating B2. Cost per attribution is reported either way. Run only if weeks 1
 - At the end of Week 2, if measured weekly hours imply the stretch work cannot run, say so in the report.
 - If G-KOL fails, RQ-b is exploratory.
 
+## Pre-run rules for the H1 parameters (decision D28, 9 Oct; written BEFORE the placebo diagnostics were run; tag `pre-minactivity` marks the state before)
+
+**What is and is not blind.** The development-window KOL versus placebo contrast was already seen (`results/threshold_sweep.md`, `results/specificity_2b.md`). So the choices below are *procedurally* blind: made from placebo-only and size-only diagnostics, never from the contrast, and written here before they are computed. What stays genuinely untouched is the validation window and the locked test; the confirmatory result is judged there.
+
+**1. `MIN_ACTIVITY` is split because it did two jobs.**
+- `MIN_WALLET_ACTIVITY` = 5 trades per window: the RQ-a population floor (pairs, B2, pseudo-pair tests). Unchanged by this section; whether RQ-a needs a stricter floor stays an open item (2 below), decided separately and not from any H1 result.
+- `MIN_ANCHOR_TOKENS` = 20: tokens first bought in the window for a seed wallet to be an anchor (as in the proposal). Fixed.
+- `MIN_ANCHOR_EVENTS` (was 5 in the sweep and 10 in stage 2b): events an anchor needs to be eligible. Chosen below.
+- `MIN_RECURRER_EVENTS` (m in the sweep): events before the anchor for a candidate to count as a recurrer. Chosen below.
+All of them are applied identically to KOL and placebo anchors and BEFORE matching (bin edges are computed on the eligible pool).
+
+**2. Selection rule (from placebo-only diagnostics, `scripts/placebo_diagnostics.py`).** Pool = eligible non-seed, non-deny-listed wallets (no KOL information used). Grid for `MIN_ANCHOR_EVENTS` e in {5, 10, 15, 20, 30}; for m in {3, 4, 5, 6, 8, 10}. Primary m = 5 (the spec default for a recurrer) unless it fails the well-behaved test below, then the next value toward 3. Primary e = the smallest grid value for which all of: (a) at primary m, at most 5% of pool anchors have zero recurrers (estimator not degenerate); (b) the standard deviation of log(R per earlier-buyer slot) across pool anchors changes by at most 10% (relative) when moving to the next larger e (variance has stabilised); (c) at least 50 KOL anchors are eligible at e (a power floor from counts only, no outcomes). **Declared grid for the confirmatory run: the primary value, one grid step down and one step up, for both e and m. The H1 conclusion must hold across the grid; if it holds only at one setting, that is the finding and is reported as such.**
+
+**3. Statistic and crowd.** Primary statistic: recurrers per earlier-buyer slot, R(m) / (events x crowd), where crowd = mean number of earlier buyers per event (robust to crowd by construction). Secondary: raw recurrer count R(m). Matching: primary = tokens decile x events decile x entry-rank quintile; robustness arm = the same plus a crowd quintile. Rule: the crowd arm is run if the blind size diagnostic (KOL versus matched placebos, mean log crowd ratio) has a 95% interval that excludes 0; it is also reported, whatever the diagnostic says, as a robustness arm if at least 80% of KOL anchors still get 4 placebos. Both are reported; if they diverge, the divergence is a finding (the raw count was crowd-driven).
+
+**4. Bins.** One canonical rule: sort the pool by (value, wallet address), rank 0..n-1, bin = rank x q // n (q = 10 for tokens and events, 5 for entry rank). A KOL anchor takes the lowest bin whose maximum value is at least its own. Ties are therefore broken by wallet address, not by chance. (`pd.qcut` is no longer used.)
+
+**5. Bootstrap.** Percentile bootstrap over anchors, 2,000 repetitions, a seed derived from the cell's name and parameters (CRC32) and recorded in the results file, so intervals are reproducible and verifiable.
+
+**6. How a null is stated (H1 equivalence form).** The claim is not "no excess found" but "excess recurrence above Delta is ruled out", where Delta = log(1.25) (25% more recurrers per earlier-buyer slot than matched placebos), declared now. It is claimed only if (i) the minimum detectable effect, computed from the placebo-versus-placebo null contrast (`scripts/placebo_diagnostics.py`) and the real anchor counts, is at most Delta, and (ii) the 95% interval of the mean log-ratio lies entirely below Delta (and, for the two-sided statement, above -Delta). If the minimum detectable effect exceeds Delta the result is reported as inconclusive, not as a null. Scope of any statement: this bin definition, these anchor rules, this statistic, this window; never "KOLs do not coordinate".
+
 ## Fixed parameters (starting points)
 
-Hub limit 100 distinct partners; template filter K = 10 and densest 10%; KOL anchor: 20+ tokens first bought per window; `MIN_ACTIVITY` 5 trades per window; co-trader window 30 s; negatives 10:1 and 100:1; funder cluster size 2-100; swap and
+Hub limit 100 distinct partners; template filter K = 10 and densest 10%; KOL anchor: 20+ tokens first bought per window; `MIN_WALLET_ACTIVITY` 5 trades per window (RQ-a population; was `MIN_ACTIVITY`); `MIN_ANCHOR_EVENTS` and `MIN_RECURRER_EVENTS` set by the rule above (D28); co-trader window 30 s; negatives 10:1 and 100:1; funder cluster size 2-100; swap and
 transfer rows 2-20 wallets; bundles at most 20 wallets; bootstrap 1,000 repetitions, 95% intervals; BH alpha 0.05.
 
 ## To settle together at G0 (open decisions)
 
 1. The swap tier's role (task W2-12): **decided by Walker, 9 Oct (D24): keep as a labelled case.** Write it into `EVAL_SPEC.md`.
-2. Whether the confirmatory runs use `MIN_ACTIVITY` = 5 or a stricter activity floor (the exploratory tests needed 40+ tokens). *Walker will raise this; the threshold sweep (D25) would show the curve.*
+2. Whether the RQ-a confirmatory runs use `MIN_WALLET_ACTIVITY` = 5 or a stricter floor (the exploratory pseudo-pair tests needed 40+ tokens). *Walker will raise this; separate from the RQ-b parameters, which D28 sets by rule.*
 3. Whether the template filter applies to every confirmatory run or only to behaviour-only (configuration C) runs. *Suggested, not agreed: every confirmatory run, plus the unfiltered result as a sensitivity row.*
 4. Whether B2 must beat a trade-size-only baseline to count as using more than size. *Suggested, not agreed: yes, add the size-only baseline.*
 5. The terms-of-use review of the leaderboard source (W2-10) and the human-subjects confirmation with Prof. Singhal, both before any further collection.
-6. The numeric margin for H1 and the minimum events per candidate: chosen on the development window, written here before the validation run. *Suggested rule, not agreed: minimum events = the smallest count at which placebo anchors show a false-positive rate of 5% or less; margin = the smallest excess that stays above placebo across the neighbouring thresholds of the sweep (D25), so it is not a knife-edge.*
+6. The numeric margin for H1 and the minimum events per candidate: **now set by the pre-run rules section above (D28)**; the older suggestion below is superseded for the aggregate test and kept only for the wallet-level step. *Suggested rule, not agreed: minimum events = the smallest count at which placebo anchors show a false-positive rate of 5% or less; margin = the smallest excess that stays above placebo across the neighbouring thresholds of the sweep (D25), so it is not a knife-edge.*
 
 *Decided on 9 Oct:* snapshot policy (D23); the hierarchical test reduction and the form of the support rule (D21); hypothesis numbering and priority, with the H1 outcome primary and the stretch work cut first (D22).
 
