@@ -50,7 +50,7 @@ per-tier precision and recall of recovering held-out linked-wallet signals. Full
   point-in-time (`wallet_dictionary`, `first_seen`, `swap_edges`, `transfer_edges`, `bundle_edges`, `funder_edges`).
 - `eval/splits.py`: `WINDOWS`, `bounds`, `split_of`, `as_builder_args`. `eval/lookahead_audit.py`: `audit`.
 - `seeds/`: `kol_import.extract_wallets` (addresses from a saved page), `registry` (stable `KOL_nnn` ids, in `private/`).
-- `baselines/pseudopair.py` + `scripts/pseudopair_linkability.py`: behaviour-only same-wallet matching (proxy test) and `scripts/pseudopair_transfer.py` (does it score cross-wallet linked pairs); `baselines/kol_stats.py`: H3 statistics.
+- `baselines/pseudopair.py` + `scripts/pseudopair_linkability.py`: behaviour-only same-wallet matching (proxy test) and `scripts/pseudopair_transfer.py` (does it score cross-wallet linked pairs); `scripts/feature_ablation.py` (which feature groups carry it); `baselines/kol_stats.py`: H3 statistics.
 - `ledger.py`: the ledger helper. Scripts: `validate_data`, `verify_pnl`, `verify_edges`, `reproduce_melt_features`, `signal_gate`,
   `whale_case_studies`, `kol_overlap` (all documented in their docstrings and in `docs/GETTING_STARTED.md`).
 - `parse/denylist.py` (hubs and exchange accounts; `scripts/build_denylist.py`, per window); `parse/templates.py` (template-bot filter; v2 density rule is the default, v1 failed, see ledger; `scripts/build_template_filter.py`). Planned, not built yet: `baselines/` (B0, B1, B2, null model), `eval/heldout.py`, `eval/metrics.py`, `llm/`.
