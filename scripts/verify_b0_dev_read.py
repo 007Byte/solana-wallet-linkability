@@ -11,7 +11,8 @@ Recomputes, in plain Python/pandas from the definitions in docs/EVAL_SPEC.md 6.1
   4. The primary-variant metrics (AUC by the rank formula, average precision, recall at 1% false-positive rate, coverage) are recomputed from the saved pair table and compared with
      the logged rows (10:1; the 100:1 negatives are not saved).
 Boundary: the PnL table is verified by scripts/verify_pnl.py and the edge builders by scripts/verify_edges.py and the lookahead audit; only sampled pairs are recomputed pair by
-pair; the 100:1 and sensitivity rows are covered by the same code path but not recomputed here. Produce the intermediates with:  python scripts/b0_dev_read.py --no-log --out <tmp>
+pair; the 100:1 and sensitivity rows are covered by the same code path but not recomputed here.   5. The coverage diagnostic of scripts/b0_covered_only.py (the bare 'score defined' AUC, the AUC among defined pairs, medians, early-early shares) is recomputed the same way.
+Produce the intermediates with:  python scripts/b0_dev_read.py --no-log --out <tmp>
 
 Usage: python scripts/verify_b0_dev_read.py [--sample 150]
 """
@@ -214,6 +215,31 @@ def main() -> None:
                 nbad += 1
                 print(f"     coverage mismatch {sig}")
     check(ncmp > 0 and nbad == 0, f"{ncmp} logged primary rows (10:1) recomputed from the saved pair table with an independent AUC, average precision and recall ({nbad} mismatches)")
+
+    # ---- 5. the coverage diagnostic (scripts/b0_covered_only.py): bare 'defined' indicator, AUC among defined pairs, shared-token medians, early-early shares ----------
+    cov = {}
+    with open(explog.LOG_PATH, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["script"] == "b0_covered_only.py":
+                cov[json.loads(row["params"])["signal"]] = json.loads(row["result"])
+    nbad5 = n5 = 0
+    for sig in SIGNALS:
+        sg = saved[saved["signal"] == sig]
+        pos, neg = sg[sg["label"] == 1], sg[sg["label"] == 0]
+        okp = ((pos["s"].to_numpy() >= S_MIN) & (pos["v"].to_numpy() > 0))
+        okn = ((neg["s"].to_numpy() >= S_MIN) & (neg["v"].to_numpy() > 0))
+        zp = np.round((pos["c"].to_numpy()[okp] - pos["e"].to_numpy()[okp]) / np.sqrt(pos["v"].to_numpy()[okp]), 9)
+        zn = np.round((neg["c"].to_numpy()[okn] - neg["e"].to_numpy()[okn]) / np.sqrt(neg["v"].to_numpy()[okn]), 9)
+        mine = {"defined_pos": int(okp.sum()), "defined_neg": int(okn.sum()), "auc_defined_indicator": auc(np.where(okp, 1.0, 0.0), np.where(okn, 1.0, 0.0)),
+                "auc_b0_defined_only": auc(zp, zn), "auc_naive_defined_only": auc(pos["s"].to_numpy(float)[okp], neg["s"].to_numpy(float)[okn]),
+                "median_shared_pos": float(pos["s"].median()), "median_shared_neg": float(neg["s"].median()),
+                "early_early_pos": float((pos["c"] > 0).mean()), "early_early_neg": float((neg["c"] > 0).mean())}
+        lg = cov.get(sig)
+        n5 += 1
+        if lg is None or any(abs(mine[k] - lg[k]) > 6e-5 for k in mine):
+            nbad5 += 1
+            print(f"     coverage diagnostic mismatch {sig}: {mine} vs {lg}")
+    check(n5 > 0 and nbad5 == 0, f"the coverage diagnostic of {n5} signals recomputed from the saved pair table ({nbad5} mismatches)")
 
     print(f"\n{'ALL CHECKS PASSED' if not FAILS else str(len(FAILS)) + ' CHECK(S) FAILED'}")
     sys.exit(1 if FAILS else 0)
