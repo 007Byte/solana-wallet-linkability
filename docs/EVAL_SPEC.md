@@ -138,6 +138,8 @@ Development window: 71 anchors, 8,405 events; 217,657 candidate wallets were bef
 median 148 s (quartiles 30 s and 850 s); over recurrers median 81 s. Only 3% of recurrers are first-ten buyers in half their own tokens, so recurrence is not mostly sniping. But "97% of an anchor's events have a recurrer before it"
 is expected by chance with about 156 recurrers per anchor, which is why the null model comes first.
 
+Overlap finding (9 Oct): the 21,323 (anchor, wallet) pairs on 5+ events involve only 4,716 distinct wallets (`results/early_entry_profile.md`), so on average a recurring wallet is before about 4.5 different KOLs. The same wallets recur before many anchors, which suggests general early-buyer or copy-trading bots; stage 1 must therefore test specificity to an anchor, not only recurrence.
+
 ### 8.5a Collector-view sufficiency (experiment E1, added 9 Oct)
 The live collector will not see the whole market. It follows the leaderboards, collects the tokens KOLs bought, backfills candidate wallets, and keeps a control sample (`docs/LIVE_ARCHITECTURE.md` section 3).
 On MELT, which has the full market, recompute stages 1 to 3 using only that restricted view and compare with the full-market results. Pass: the conclusions agree within their intervals; otherwise report the coverage the collector needs.
