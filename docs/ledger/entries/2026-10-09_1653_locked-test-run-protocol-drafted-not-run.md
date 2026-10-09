@@ -17,10 +17,10 @@
 
 ## NOT verified / boundaries
 - The test code path has not been run on test data (by design); it shares the code with dev and validation apart from the window, suffix, log path, guards, the rule-(a) lookup and the stability table, which the rehearsal exercised on dev data. A fault would be a technical fault under section 7.
-- Section 5 (reporting rule and precedence) is my proposal; the classification and wording (sections 3 and 4) restate D35 and the validation protocol. Walker must approve sections 3, 4 and 5 before the tag.
+- Section 5 (reporting rule and precedence) is my proposal; the classification and wording (sections 3 and 4) restate D35 and the validation protocol. Walker approved sections 3, 4 and 5 as written (by the instruction to push and tag), 9 Oct, before the tag.
 
 ## State left behind
-- Draft protocol committed locally. The locked test has not been run.
+- Protocol approved by Walker (sections 3, 4 and 5 as written), pushed and tagged `locked-test-protocol`. The locked test has not been run; it needs Walker's explicit go.
 
 ## Handoff
 - Walker: read sections 3, 4 and 5 of `docs/LOCKED_TEST_RUN_PROTOCOL.md` (section 5 is the one that needs a decision: whether the validation window is the project's H1 outcome and the locked test a stress test); say push and tag `locked-test-protocol`; say go.

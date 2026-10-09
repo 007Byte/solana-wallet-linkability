@@ -1,4 +1,6 @@
-# Locked-test run protocol (H1 stage 1; DRAFT until Walker approves sections 3, 4 and 5 and it is tagged `locked-test-protocol`)
+# Locked-test run protocol (H1 stage 1; frozen at the tag `locked-test-protocol`)
+
+**Status:** approved by Walker as written (sections 3, 4 and 5, including the proposed reporting rule and precedence of section 5), 9 Oct 2026, by the instruction to push and tag it, before any locked-test KOL-versus-placebo number exists. After the tag, any change is a dated deviation, not an edit.
 
 Written 9 Oct 2026 BEFORE any locked-test KOL-versus-placebo number exists. It follows the frozen design (`prereg-frozen`; `docs/PREREGISTRATION.md`: D28, Amendment A D29, D32, D33, D34, D35) and the validation protocol (`docs/VALIDATION_RUN_PROTOCOL.md`). It changes nothing in the design; it fixes what the locked test is run on, what its weak power implies, and how it is worded. The run is made once, on Walker's explicit go.
 
@@ -25,7 +27,7 @@ Identical to the validation run (`VALIDATION_RUN_PROTOCOL.md` section 2): anchor
 - **No difference, not powered for equivalence:** "The locked test window could not distinguish seed anchors from matched placebos (interval [..]); with 49 seed anchors and a minimum detectable effect of 1.325 it cannot rule out an effect of 25% in either direction and does not support equivalence." Never "no effect".
 - Always: the scope sentence; the fit-instability finding; the right-censoring and regime caveats; never a claim about coordination or unlinkability.
 
-## 5. How the windows are reported together (PROPOSED; Walker to approve)
+## 5. How the windows are reported together (approved by Walker with the tag)
 - **No pooled inference.** The design has no combined estimate or combined p-value across windows. A side-by-side table of the primary cell on dev (exploratory), validation (confirmatory) and the locked test (confirmatory stress test) is reported descriptively, with each window's seed-anchor count and minimum detectable effect.
 - **Precedence.** The project's H1 outcome is the **validation window** (adequately powered: 83 seed anchors, MDE 1.154), tier none (deficit, robust). The locked test is a pre-declared single run in a different, short, underpowered regime; it can corroborate (same class), be uninformative (no difference), or contradict (excess), and in no case replaces or upgrades the validation outcome; a contradiction would be reported as regime dependence with the stability flags. (This departs from the earlier plan wording that the locked test carries G-H1; the departure is stated here, before the run, because the preparation showed the window cannot support an equivalence claim.)
 
