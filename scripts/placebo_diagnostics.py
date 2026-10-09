@@ -164,16 +164,27 @@ def main() -> None:
     L += ["", f"## 3. Null contrast and minimum detectable effect ({args.draws} draws; each draw = pseudo-KOLs from the real KOL bins vs {N_PLACEBO} bin-matched placebos)", "",
           "SE = sd over draws of the mean log-ratio of S*; MDE = 2.80 x SE (80% power, two-sided 5%); FPR = share of draws whose bootstrap interval excludes 0 "
           f"(computed on the first {args.sample_for_fpr} draws; 5% expected).", "",
-          "| e | m | KOL-like anchors per draw | mean over draws | SE | MDE (log) | MDE as ratio | bootstrap FPR |", "|---|---|---|---|---|---|---|---|"]
+          "| e | m | KOL-like anchors per draw | per-slot: mean | SE | MDE ratio | FPR | adjusted (primary): mean | SE | MDE (log) | MDE ratio | FPR |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     kol_cells = [(k.tbin, k.ebin, k.rbin, k.events) for k in kols.itertuples()]
+    resid = {}   # Amendment A: size-adjusted residual, OLS fitted on the pool anchors at that e (placebo universe only)
+    for e in E_GRID:
+        selp = ev_arr >= e
+        Xp = np.column_stack([np.ones(selp.sum()), np.log(ev_arr[selp]), np.log(crowd.to_numpy()[selp])])
+        for m in M_GRID:
+            yy = np.log(Rm[m][selp] + 0.5)
+            bb = np.linalg.lstsq(Xp, yy, rcond=None)[0]
+            r_all = np.full(len(pool), np.nan)
+            r_all[selp] = yy - Xp @ bb
+            resid[(e, m)] = r_all
     mde = {}
     for e in E_GRID:
         usable = [c for c in kol_cells if c[3] >= e]
         for m in M_GRID:
             rngm = np.random.default_rng(matching.cell_seed("null", e, m))
             means, fp, nfp = [], 0, 0
+            ameans, afp = [], 0
             for d in range(args.draws):
-                ratios = []
+                ratios, aratios = [], []
                 used: set[int] = set()
                 for (tb, eb, rb, _) in usable:
                     idx = cells.get((tb, eb, rb))
@@ -189,19 +200,25 @@ def main() -> None:
                     ps = rngm.choice(rest, size=N_PLACEBO, replace=False)
                     used.update(int(x) for x in ps)
                     ratios.append(float(np.log(slot[m][pk]) - np.log(slot[m][ps]).mean()))
+                    aratios.append(float(resid[(e, m)][pk] - resid[(e, m)][ps].mean()))
                 if not ratios:
                     continue
                 means.append(float(np.mean(ratios)))
+                ameans.append(float(np.mean(aratios)))
                 if d < args.sample_for_fpr:
                     _, lo, hi = matching.boot_ci(ratios, args.boot, matching.cell_seed("null_boot", e, m, d))
                     nfp += 1
                     fp += (lo > 0) or (hi < 0)
-            means = np.array(means)
-            se = float(means.std(ddof=1))
-            mde[(e, m)] = 2.8 * se
+                    _, alo, ahi = matching.boot_ci(aratios, args.boot, matching.cell_seed("null_boot_adj", e, m, d))
+                    afp += (alo > 0) or (ahi < 0)
+            means, ameans = np.array(means), np.array(ameans)
+            se, ase = float(means.std(ddof=1)), float(ameans.std(ddof=1))
+            mde[(e, m)] = 2.8 * ase
             res = {"draws": len(means), "kol_like_per_draw": len(ratios), "mean": round(float(means.mean()), 4), "se": round(se, 4), "mde_log": round(2.8 * se, 4), "fpr": round(fp / max(nfp, 1), 3)}
+            ares = {"draws": len(ameans), "mean": round(float(ameans.mean()), 4), "se": round(ase, 4), "mde_log": round(2.8 * ase, 4), "fpr": round(afp / max(nfp, 1), 3)}
             record("placebo_diagnostics.py", WINDOW, "null_contrast", {"e": e, "m": m}, res)
-            L.append(f"| {e} | {m} | {len(ratios)} | {means.mean():+.4f} | {se:.4f} | {2.8 * se:.4f} | {np.exp(2.8 * se):.3f} | {fp / max(nfp, 1):.0%} |")
+            record("placebo_diagnostics.py", WINDOW, "null_contrast_adjusted", {"e": e, "m": m}, ares)
+            L.append(f"| {e} | {m} | {len(ratios)} | {means.mean():+.4f} | {se:.4f} | {np.exp(2.8 * se):.3f} | {fp / max(nfp, 1):.0%} | {ameans.mean():+.4f} | {ase:.4f} | {2.8 * ase:.4f} | {np.exp(2.8 * ase):.3f} | {afp / max(nfp, 1):.0%} |")
         log(f"null contrast e = {e} done")
     L += ["", f"**Exploration log:** `results/exploration_log.csv` holds {explog.count()} tests.", "",
           "## How to read this", "",

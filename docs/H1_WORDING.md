@@ -5,7 +5,7 @@ Status: wording for the report, the slides and `PREREGISTRATION.md`, written bef
 
 ## 1. What the project may claim, by outcome (all on the validation window, then the locked test once)
 
-Delta = log 1.25 (declared in advance): "25% more recurrers than matched placebos". Statistic = per-slot rate (primary) and raw count (secondary); matching = events arm
+Delta = log 1.25 (declared in advance): "25% more recurrers than matched placebos". Statistic = size-adjusted residual (sole primary, Amendment A) with per-slot rate and raw count as secondaries reported regardless; matching = events arm
 (primary) and crowd arm (robustness); grid = e in {10, 15, 20}, m in {4, 5, 6}. A claim needs the grid and both arms to agree; if they disagree, the disagreement is reported as the finding.
 
 - **Supported (strong or partial, by the D21 tiers).** "For the KOL anchors in this window, entering before the KOL occurs more often than for matched placebos: the recurrer
@@ -26,16 +26,16 @@ If behavioural early-entry co-movement does not separate documented KOLs from ma
 suggest, and what an observer can infer from public behaviour alone is correspondingly limited at this granularity. State it as a bound on this signal, with the interval, not as safety: other signals (funding, transfers,
 bundles, size and timing fingerprints; RQ-a) are measured separately and some are strong (`results/pseudopair_transfer*.md`). A null on H1 is a statement about one signal.
 
-## 4. Development-window dry run (exploratory; not a claim; `results/threshold_sweep.md`)
-- Primary cell (e = 15, m = 5, events arm): per-slot -0.187 (-0.267, -0.116); raw count -0.010 (-0.125, +0.112). Across the grid, per-slot is -0.14 to -0.25 with every interval below 0; raw is -0.11 to +0.04 with
-  every interval including 0 (the lowest upper end is +0.009 at e = 20, m = 6). Crowd arm agrees in sign and size (per-slot -0.176 at the primary cell).
-- The two statistics diverge, which rule 3 says is itself a finding. Placebo-only scaling (`results/placebo_scaling.md`) shows why they can: recurrers scale superlinearly with events (slope 1.38) and sublinearly with crowd (0.76), so the
-  per-slot rate does not remove size in proportion and responds differently from the raw count to the small residual size excess of KOL anchors (events +0.06, crowd +0.12 within their cells). A size-adjusted statistic fitted on
-  placebos only would separate these; it is not pre-registered and would be a decision for Walker before the validation run.
-- Calibration: the placebo-vs-placebo null contrast is centred on 0 and its bootstrap interval excludes 0 in 4% to 8% of draws; the minimum detectable effect is 1.14 (largest in the grid 1.16), below Delta = 1.25.
-- What the dry run does support saying (as a development-window observation only): no cell shows KOL anchors with MORE recurrers than matched placebos; the upper ends of the intervals are below +Delta in every events-arm cell.
+## 4. Development-window dry run (exploratory; the dev window can no longer support a confirmatory claim; `results/threshold_sweep.md`)
+- Primary statistic since Amendment A (D29): the size-adjusted residual (placebo-fitted log-log regression on events and crowd, refit per window). Primary cell (e = 15, m = 5, events arm): -0.181 (-0.251, -0.113); crowd arm -0.182 (-0.241, -0.126);
+  across the grid -0.115 to -0.218, every interval below 0. Secondaries: per-slot -0.187 (-0.267, -0.116); raw count -0.010 (-0.125, +0.112).
+- **This is not a normalisation artefact.** The adjusted statistic gives the same sign and size as per-slot. Raw -0.010 = adjusted -0.181 + 1.38 x (events excess +0.059) + 0.76 x (crowd excess +0.12): KOL anchors are slightly larger than their bin-matched placebos
+  and do not have more recurrers, so at equal size they have fewer. Why is not established (a real property of KOL entry, log-linear misspecification, or coarse matching, for example on entry time). Do not write "KOLs recur significantly less" until validation confirms it and a cause is examined.
+- Calibration (adjusted statistic): null contrast centred on 0, bootstrap false-positive rate 3% to 9%, minimum detectable effect 1.125 (largest in the grid 1.148), below Delta = 1.25.
+- Equivalence curve at the primary cell: the interval lies below +log 1.25 ("excess above 25% ruled out" would hold) but rho_min = 1.285, so it does not lie inside the two-sided band at 25% (it does at 30%).
+- Convergence: the sweep (no cell with more recurrers for KOL anchors) and stage 2b (the recurring group is no earlier before its own anchor than before placebo anchors: own minus placebo -0.001 to +0.007) point the same way. They use the same dev placebo data, so they are two views of one window, not independent replications; the report should say so and rest the claim on validation.
 
 ## 5. Open points for the reviewer
-1. Is Delta = 25% the right margin? (Declared before MDE was computed; changing it now would be post hoc and must be logged as a deviation.)
-2. Pre-register a placebo-fitted size-adjusted statistic as primary, secondary, or not at all?
+1. Delta = log 1.25 is kept; its basis is conventional and the equivalence curve is reported alongside (Amendment A). A different margin now would be post hoc and logged as a deviation.
+2. (Done: size-adjusted statistic is the sole primary, Amendment A.) Is a negative result (fewer recurrers than size-matched placebos) to be reported as such if validation confirms it, with the cause left open?
 3. Should the two-sided equivalence band be reported alongside the one-sided "above Delta ruled out" claim?

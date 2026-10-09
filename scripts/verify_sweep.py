@@ -10,7 +10,9 @@ docs/PREREGISTRATION.md (pre-run rules 1 to 5), WITHOUT reading the sweep's SQL 
   3. Matching: for every (e, arm) the pool is rebuilt AFTER the floors (non-seed, non-deny-listed, tokens >= 20, events >= e), bins are recomputed with the plain
      rank rule (sort by value then wallet address, bin = rank * q // n; a seed anchor takes the lowest bin whose maximum is at least its value), and every placebo
      must sit in its KOL's cell, be used once per (e, arm), and be at most 4 per KOL. No tolerance.
-  4. Every logged cell (mean log-ratio, 95% bootstrap interval with the recorded seed, share above 0, anchors) and the size-balance rows are recomputed from the
+  4. The size-adjusted statistic (Amendment A): per (e, m), the OLS fit of log(R + 0.5) on log events and log crowd over the pool anchors is recomputed with
+     numpy and compared with the logged coefficients; the residual columns follow from it.
+  5. Every logged cell (mean log-ratio, 95% bootstrap interval with the recorded seed, share above 0, anchors) and the size-balance rows are recomputed from the
      saved tables with an independent bootstrap and compared with results/exploration_log.csv.
 Boundary of what is verified: anchors that are not sampled are covered through (1), (3) and (4), which trust the SQL histogram for them; the PnL table is
 verified by scripts/verify_pnl.py; the design choices themselves are not checked here.
@@ -169,11 +171,25 @@ def main() -> None:
                 pr = json.loads(row["params"])
                 if "arm" in pr:
                     last[(row["test"], pr["e"], pr["arm"], pr.get("stat"), pr.get("m"))] = json.loads(row["result"])
+                elif row["test"] == "adj_fit":
+                    last[("adj_fit", pr["e"], None, None, pr["m"])] = json.loads(row["result"])
     ncell = nbad = 0
     for e in E_GRID:
         sub = A[A["events"] >= e].reset_index(drop=True)
-        pool = sub[~sub["is_kol"]].set_index("wallet")
-        kidx = sub[sub["is_kol"]].set_index("wallet")
+        pool = sub[~sub["is_kol"]].set_index("wallet").copy()
+        kidx = sub[sub["is_kol"]].set_index("wallet").copy()
+        Xp = np.column_stack([np.ones(len(pool)), np.log(pool["events"].to_numpy(float)), np.log(pool["crowd"].to_numpy(float))])
+        for m in M_GRID:
+            yy = np.log(pool[f"R{m}"].to_numpy(float) + 0.5)
+            beta = np.linalg.lstsq(Xp, yy, rcond=None)[0]
+            lg = last.get(("adj_fit", e, None, None, m))
+            ncell += 1
+            ok = lg is not None and lg["n_pool"] == len(pool) and abs(beta[0] - lg["a"]) < 6e-6 and abs(beta[1] - lg["b_events"]) < 6e-6 and abs(beta[2] - lg["b_crowd"]) < 6e-6
+            nbad += not ok
+            if not ok:
+                print(f"     fit mismatch e={e} m={m}: recomputed {beta} vs logged {lg}")
+            pool[f"adj{m}"] = yy - Xp @ beta
+            kidx[f"adj{m}"] = np.log(kidx[f"R{m}"].to_numpy(float) + 0.5) - (beta[0] + beta[1] * np.log(kidx["events"].to_numpy(float)) + beta[2] * np.log(kidx["crowd"].to_numpy(float)))
         for arm in arms:
             p = plc[(plc["e"] == e) & (plc["arm"] == arm)]
             of = {k: list(h["placebo"]) for k, h in p.groupby("kol")}
@@ -185,7 +201,7 @@ def main() -> None:
                 ok = lg is not None and abs(mean - lg["mean_logratio"]) < 6e-5 and abs(lo - lg["ci_lo"]) < 6e-5 and abs(hi - lg["ci_hi"]) < 6e-5 and lg["seed"] == seed_of("balance", e, arm, nm)
                 ncell += 1
                 nbad += not ok
-            for st in ("slot", "raw"):
+            for st in ("adj", "slot", "raw"):
                 for m in M_GRID:
                     col = f"{st}{m}"
                     ratios = [kidx.loc[k, col] - pool.loc[of[k], col].mean() for k in incl]
@@ -197,7 +213,7 @@ def main() -> None:
                     if not ok:
                         nbad += 1
                         print(f"     mismatch e={e} arm={arm} {st} m={m}: recomputed {mean:+.4f} ({lo:+.4f}, {hi:+.4f}) vs logged {lg}")
-    check(ncell > 0 and nbad == 0, f"{ncell} logged cells and balance rows recomputed with an independent bootstrap (recorded seeds), {nbad} mismatches")
+    check(ncell > 0 and nbad == 0, f"{ncell} logged fits, cells and balance rows recomputed with an independent bootstrap (recorded seeds), {nbad} mismatches")
 
     print(f"\n{'ALL CHECKS PASSED' if not FAILS else str(len(FAILS)) + ' CHECK(S) FAILED'}")
     sys.exit(1 if FAILS else 0)
