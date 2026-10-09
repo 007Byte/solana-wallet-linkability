@@ -51,3 +51,44 @@ def flag_templated(z: np.ndarray, radius: float, linked: set[tuple[int, int]] | 
     """(flag, counts): flag is True where the wallet has at least `min_neighbours` unlinked near-duplicates."""
     counts = neighbour_counts(z, radius, linked)
     return counts >= min_neighbours, counts
+
+
+# ---- Rule v2 (v1 above flagged 95% of wallets and is kept only to reproduce that failure) ----------------------------------
+# Density rule: no absolute radius. Each wallet gets the distance to its K-th nearest UNLINKED neighbour (smaller = its style is
+# shared by many unrelated wallets). The two half-profiles are averaged. The densest `share` of wallets are flagged.
+# Fixed in advance: K = 10, share = 10%; 5% and 20% are reported as sensitivities only.
+K_NEIGHBOUR = 10
+FLAG_SHARE = 0.10
+
+
+def kth_unlinked_distance(z: np.ndarray, k: int = K_NEIGHBOUR, linked: set[tuple[int, int]] | None = None, chunk: int = 500) -> np.ndarray:
+    """Euclidean distance from each row to its k-th nearest other row, ignoring rows linked to it (inf if fewer than k remain)."""
+    n = len(z)
+    if n <= k:
+        return np.full(n, np.inf)
+    li = lj = np.array([], dtype=np.int64)
+    if linked:
+        pairs = np.array([(a, b) for a, b in linked if a != b], dtype=np.int64)
+        if len(pairs):
+            li = np.r_[pairs[:, 0], pairs[:, 1]]
+            lj = np.r_[pairs[:, 1], pairs[:, 0]]
+    sq = (z ** 2).sum(1)
+    out = np.empty(n)
+    for s in range(0, n, chunk):
+        e = min(s + chunk, n)
+        d2 = np.maximum(sq[s:e, None] + sq[None, :] - 2 * z[s:e] @ z.T, 0.0)
+        d2[np.arange(e - s), np.arange(s, e)] = np.inf
+        m = (li >= s) & (li < e)
+        d2[li[m] - s, lj[m]] = np.inf
+        out[s:e] = np.sqrt(np.partition(d2, k - 1, axis=1)[:, k - 1])
+    return out
+
+
+def density_flag(score: np.ndarray, share: float = FLAG_SHARE) -> np.ndarray:
+    """Flag the `share` of rows with the SMALLEST score (densest). Exactly ceil(share * n) rows, ties broken by position."""
+    n = len(score)
+    m = int(np.ceil(share * n))
+    order = np.argsort(score, kind="stable")
+    flag = np.zeros(n, bool)
+    flag[order[:m]] = True
+    return flag

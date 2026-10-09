@@ -43,3 +43,28 @@ def test_a_wallet_is_never_its_own_neighbour_and_threshold_is_inclusive():
     assert counts.tolist() == [10] * 11 and flag.all()
     flag9, _ = tp.flag_templated(z[:10], radius=0.1)                                    # 10 rows: 9 neighbours each
     assert not flag9.any()
+
+
+def test_kth_unlinked_distance_by_hand_on_a_line():
+    z = np.array([[0.0], [1.0], [3.0], [6.0], [10.0]])
+    assert tp.kth_unlinked_distance(z, k=2).tolist() == [3.0, 2.0, 3.0, 4.0, 7.0]       # 2nd nearest other point for each (point 3.0: distances 2, 3, 3, 7)
+
+
+def test_linked_neighbours_are_skipped_in_the_kth_distance():
+    z = np.array([[0.0], [1.0], [3.0], [6.0], [10.0]])
+    d = tp.kth_unlinked_distance(z, k=1, linked={(0, 1)})
+    assert d[0] == 3.0 and d[1] == 2.0 and d[2] == 2.0                                   # point 0 now sees 3.0 as its nearest; point 1 sees 3.0
+
+
+def test_density_flag_marks_exactly_the_densest_share_and_finds_clones():
+    z, n = _world(n_distinct=180, n_clones=20)
+    score = tp.kth_unlinked_distance(z, k=10)
+    flag = tp.density_flag(score, 0.10)
+    assert flag.sum() == 20 and flag[n:].all()                                           # 10% of 200 = the 20 clones
+
+
+def test_density_flag_share_and_ties():
+    s = np.array([1.0, 1.0, 1.0, 5.0, 9.0])
+    f = tp.density_flag(s, 0.4)
+    assert f.tolist() == [True, True, False, False, False]                               # ceil(0.4*5)=2, ties by position
+    assert tp.density_flag(s, 0.0).sum() == 0

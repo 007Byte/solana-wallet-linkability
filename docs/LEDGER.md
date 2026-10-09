@@ -51,13 +51,13 @@ A pilot on nine top-gain wallets (three of them KOL wallets) found no group of i
 A pseudo-pair test (same wallet split into two halves, behaviour only, development train, validation evaluation) matches a wallet's later half among 3,000 candidates at 27.9% top-1 (chance 0.03%), rising with activity (23% for 40-79 tokens, 48% for 200+); it is a proxy for the behavioural fingerprint, not cross-wallet linking (`results/pseudopair_linkability.md`).
 Transfer test (validation window): the same-wallet model ranks cross-wallet linked pairs above co-trader pairs with AUC 0.94 (funder), 0.79 (transfer), 0.68 (swap), 0.66 (bundle) against activity-only 0.69, 0.53, 0.37, 0.39 (chance 0.5); wide intervals for swap and bundle, no bot filter yet (`results/pseudopair_transfer.md`).
 Deny-list v1 (exchange accounts and hubs with more than 100 partners; 518 accounts in validation) built and verified; it removes 30% of validation swap pairs, 20% of transfer and 5% of bundle. With it, the transfer result holds (AUC funder 0.94, transfer 0.81, bundle 0.77), but the swap tier almost vanishes (748 pairs to 10), so its role in the evaluation needs deciding (`results/denylist_summary.md`, `results/pseudopair_transfer_denylist.md`).
-Template-bot filter v1 (10+ unlinked near-duplicates within the own-half radius) failed: it flags 95% of wallets, so it was not used; v2 (densest 10%) is proposed (`results/template_filter_summary.md`).
+Template-bot filter: v1 (10+ unlinked near-duplicates within the own-half radius) failed, flagging 95% of wallets; v2 (densest 10% by distance to the 10th unlinked neighbour) works. With deny-list and v2 both applied the transfer result holds: AUC funder 0.92, transfer 0.80, bundle 0.78 against co-trader pairs (`results/template_filter_v2_summary.md`, `results/pseudopair_transfer_templates.md`).
 An exploratory KOL-anchored test (development and validation windows only; locked test not run) found no support for H3: wallets linked to KOL anchors do not enter before them more often than matched controls, and KOL anchors look no different from placebo anchors (`results/kol_anchored_test.md`).
 KOL seeds: 175 distinct wallets from four public leaderboard lists (one current page, three archived pages from Feb-Mar 2025); 142 are in
 MELT; 80 meet the per-wallet activity rule (gate G-KOL needs 30). KOL anchor counts at the 20+ tokens-per-window rule: 71 development,
 84 validation, 50 locked test. Detail: `results/kol_overlap.md`, `docs/KOL_SEEDS.md`.
 
-**Not built yet:** a working template-bot filter (v1 failed), B0, null model and matched controls, B1, B2 (a pair-feature gradient-boosting model exists only inside the pseudo-pair script), held-out-signal protocol code, metrics, WalletLM,
+**Not built yet:** B0, null model and matched controls, B1, B2 (a pair-feature gradient-boosting model exists only inside the pseudo-pair script), held-out-signal protocol code, metrics, WalletLM,
 RQ-c simulation, a one-command pipeline, a lookahead audit on real data.
 
 **Pending decisions:** evaluation spec and pre-registration agreed by both of us (G0); confirm the G-KOL "go"; weekly sync slot;
