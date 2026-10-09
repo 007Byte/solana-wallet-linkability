@@ -33,7 +33,7 @@ Read recent entries with `python -m wallet_linking.ledger recent 5`; see the cla
 <!-- CLAIMS START -->
 | Task | Who (person + agent) | Branch | Since | Notes |
 |---|---|---|---|---|
-| W2-22 | Walker + agent | main | 2026-10-09 | stage 2b specificity test, placebos matched on events, size-only baseline definition |
+| (none) | | | | |
 <!-- CLAIMS END -->
 
 ## State snapshot (9 Oct 2026; keep current)
@@ -59,6 +59,8 @@ MELT; 80 meet the per-wallet activity rule (gate G-KOL needs 30). KOL anchor cou
 84 validation, 50 locked test. Detail: `results/kol_overlap.md`, `docs/KOL_SEEDS.md`.
 
 Threshold sweep (dev window, W2-19): KOL anchors show about 1.5x the recurrers of tokens-matched placebos (mean log-ratio +0.3 to +0.6, most of 64 cells), but KOL anchors also have more events (median 77 vs 43); per earlier-buyer slot the excess shrinks to about +0.1 and disappears from m = 5 up. The raw curve is a size effect, not support for H1 (`results/threshold_sweep.md`). Exploration log (W2-20): `results/exploration_log.csv`, 286 tests so far = the dev-window correction family.
+
+Event-matched sweep and stage 2b (dev window, W2-22): with placebos matched on events, KOL anchors have no more recurrers than placebos (log-ratio -0.04 at m = 3 falling to -0.45 at m = 20, T = 20) and fewer per earlier-buyer slot. Stage 2b: a KOL's recurrer group is about as early on other KOLs' later events (before-share 0.62 to 0.74) as on its own (+0.015 to +0.04, one interval just above 0), and placebos behave alike: a general early-buyer pool, not KOL-specific (`results/threshold_sweep.md`, `results/specificity_2b.md`). Log now 363 tests.
 
 **Not built yet:** B0, null model and matched controls, B1, B2 (a pair-feature gradient-boosting model exists only inside the pseudo-pair script), held-out-signal protocol code, metrics, WalletLM,
 RQ-c simulation, a one-command pipeline, a lookahead audit on real data.

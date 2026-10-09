@@ -11,7 +11,7 @@ Cell result: anchors included, median R for KOL and for placebo, mean log-ratio 
 anchors with ratio above 1. A curve that is flat near zero means no excess recurrence at any setting; a slope is what a single cutoff would hide.
 
 Swept: m (minimum events for a recurrer) in M_GRID; anchor activity T (tokens first bought in the window) in T_GRID;
-control strictness: "loose" = placebos matched on tokens decile only; "strict" = tokens decile x usual entry-rank quintile.
+control strictness: "loose" = placebos matched on tokens decile only; "events" = tokens decile x events decile x usual entry-rank quintile (D27: placebos matched on events, so size is controlled by design).
 Fixed (as EVAL_SPEC 8.2): event = anchor not the first buyer and spent 1+ SOL; anchor needs EVENTS_MIN events; candidates exclude deny-listed
 accounts, token creators and seed wallets; ties are dropped (strictly earlier only).
 
@@ -34,7 +34,7 @@ from wallet_linking.seeds import registry
 
 M_GRID = [3, 4, 5, 6, 8, 10, 15, 20]
 T_GRID = [5, 10, 20, 40]
-STRICTNESS = ["loose", "strict"]
+STRICTNESS = ["loose", "events"]
 EVENTS_MIN, MIN_SPENT, WINDOW = 5, 1.0, "dev"
 T0 = time.time()
 
@@ -82,16 +82,19 @@ def main() -> None:
     pool = anchors[~is_kol & ~anchors["wallet"].isin(denied)].reset_index(drop=True)
     pool["tbin"] = pd.qcut(pool["tokens"].rank(method="first"), 10, labels=False)
     pool["rbin"] = pd.qcut(pool["med_rank"].rank(method="first"), 5, labels=False)
+    pool["ebin"] = pd.qcut(pool["events"].rank(method="first"), 10, labels=False)
     t_edges = [pool.loc[pool["tbin"] == i, "tokens"].max() for i in range(10)]
     r_edges = [pool.loc[pool["rbin"] == i, "med_rank"].max() for i in range(5)]
+    e_edges = [pool.loc[pool["ebin"] == i, "events"].max() for i in range(10)]
     kols["tbin"] = np.minimum(np.searchsorted(t_edges, kols["tokens"], side="left"), 9)
     kols["rbin"] = np.minimum(np.searchsorted(r_edges, kols["med_rank"], side="left"), 4)
+    kols["ebin"] = np.minimum(np.searchsorted(e_edges, kols["events"], side="left"), 9)
     log(f"{len(kols)} KOL anchors and {len(pool):,} placebo candidates eligible (tokens >= {min(T_GRID)}, events >= {EVENTS_MIN})")
 
     used: set[str] = set()
     rows = []   # (kol wallet, placebo wallet, strictness)
     for _, k in kols.iterrows():
-        for level, keys in (("loose", ["tbin"]), ("strict", ["tbin", "rbin"])):
+        for level, keys in (("loose", ["tbin"]), ("events", ["tbin", "ebin", "rbin"])):
             m = np.ones(len(pool), bool)
             for key in keys:
                 m &= (pool[key] == k[key]).to_numpy()
@@ -131,7 +134,7 @@ def main() -> None:
              "R = number of recurrers of an anchor (candidate wallets before the anchor on at least m of its events). Ratio = log((R_KOL + 1) / (R_placebo + 1)) "
              "against the mean of the KOL's matched placebo anchors; a mean near 0 means no excess recurrence. CI = bootstrap over anchors, not corrected for the "
              "number of cells.", "",
-             f"Anchor eligibility floor: {EVENTS_MIN}+ events and T+ tokens first bought in the window. Strictness: loose = matched on tokens decile; strict = tokens decile x entry-rank quintile.", "",
+             f"Anchor eligibility floor: {EVENTS_MIN}+ events and T+ tokens first bought in the window. Strictness: loose = matched on tokens decile; events = tokens decile x events decile x entry-rank quintile.", "",
              "| strictness | anchor tokens T | min events m | KOL anchors | median R KOL | median R placebo | mean log-ratio (95% CI) | share of anchors > 1 |",
              "|---|---|---|---|---|---|---|---|"]
     results = []
@@ -163,14 +166,14 @@ def main() -> None:
                              f"{mean:+.3f} ({lo:+.3f}, {hi:+.3f}) | {share:.0%} |")
         log(f"finished strictness '{level}'")
     # diagnostics at T = 20 (the spec's anchor rule): are KOL anchors simply bigger or in more crowded tokens than their placebos?
-    lines += ["", "## Size diagnostics (T = 20, strict placebos)", "",
-              "Matching is on tokens traded, not on events or on how many wallets were before the anchor, so a recurrer excess could be a crowd effect. "
+    lines += ["", "## Size diagnostics (T = 20, event-matched placebos)", "",
+              "Placebos are matched on tokens, events and entry rank (D27); crowd (how many wallets were before the anchor) is not matched, so a recurrer excess could still be a crowd effect. "
               "Crowd = mean number of earlier buyers per event. The second table recomputes the sweep statistic on R divided by (events x crowd): recurrers per earlier-buyer slot.", "",
               "| quantity | KOL median | placebo median | mean log-ratio (95% CI) |", "|---|---|---|---|"]
     kk = kols[kols["tokens"] >= 20]["wallet"].tolist()
     pairs = []
     for w in kk:
-        ps = [p for p in plc[(plc["kol"] == w) & (plc["level"] == "strict")]["placebo"] if tokens_of[p] >= 20]
+        ps = [p for p in plc[(plc["kol"] == w) & (plc["level"] == "events")]["placebo"] if tokens_of[p] >= 20]
         if ps:
             pairs.append((w, ps))
     for name, ser in (("events", ev_n), ("crowd (earlier buyers per event)", crowd)):
@@ -178,7 +181,7 @@ def main() -> None:
         lr = np.log((k_ + 1e-9) / (p_ + 1e-9)); mean, lo, hi = boot_ci(lr, args.boot, rng)
         res = {"anchors": len(pairs), "median_kol": float(np.median(k_)), "median_placebo": float(np.median(p_)), "mean_logratio": round(float(mean), 4),
                "ci_lo": round(float(lo), 4), "ci_hi": round(float(hi), 4)}
-        explog.log_test("threshold_sweep.py", WINDOW, f"diagnostic_{name.split()[0]}", {"T": 20, "strictness": "strict"}, res)
+        explog.log_test("threshold_sweep.py", WINDOW, f"diagnostic_{name.split()[0]}", {"T": 20, "strictness": "events"}, res)
         lines.append(f"| {name} | {res['median_kol']:.1f} | {res['median_placebo']:.1f} | {mean:+.3f} ({lo:+.3f}, {hi:+.3f}) |")
     lines += ["", "Recurrers per earlier-buyer slot, R(m) / (events x crowd):", "", "| min events m | KOL median | placebo median | mean log-ratio (95% CI) |", "|---|---|---|---|"]
     for m in M_GRID:
@@ -191,7 +194,7 @@ def main() -> None:
         lr = np.log((k_ + 1e-3) / (p_ + 1e-3)); mean, lo, hi = boot_ci(lr, args.boot, rng)
         res = {"anchors": len(pairs), "median_kol": float(np.median(k_)), "median_placebo": float(np.median(p_)), "mean_logratio": round(float(mean), 4),
                "ci_lo": round(float(lo), 4), "ci_hi": round(float(hi), 4)}
-        explog.log_test("threshold_sweep.py", WINDOW, "diagnostic_recurrers_per_slot", {"T": 20, "strictness": "strict", "m": m}, res)
+        explog.log_test("threshold_sweep.py", WINDOW, "diagnostic_recurrers_per_slot", {"T": 20, "strictness": "events", "m": m}, res)
         lines.append(f"| {m} | {res['median_kol']:.4f} | {res['median_placebo']:.4f} | {mean:+.3f} ({lo:+.3f}, {hi:+.3f}) |")
     n_log = explog.count()
     df = pd.DataFrame(results)
@@ -204,8 +207,8 @@ def main() -> None:
               "## How to read this", "",
               "- Read the curve, not a cell: a consistent sign across neighbouring m and T is a slope worth following up; one isolated cell is noise.",
               "- The sweep does not pick the thresholds for validation. They are chosen from it by the rule in `PREREGISTRATION.md` item 6, written down, and only then run on validation.",
-              "- Placebo anchors are matched only on activity (and entry rank in 'strict'); a gap versus placebo is not yet specific to KOLs rather than to any wallet that trades similar tokens at similar times.",
-              "- **The raw curve is mostly a size effect:** KOL anchors have more events than their tokens-matched placebos, and R grows with events. Use the size diagnostics above; the sweep statistic on its own is not evidence for H1.",
+              "- Placebo anchors are matched only on activity (and events and entry rank in 'events'); a gap versus placebo is not yet specific to KOLs rather than to any wallet that trades similar tokens at similar times.",
+              "- Loose placebos (tokens only) show a size effect: KOL anchors have more events and R grows with events. Compare the 'events' rows, where placebos are matched on events.",
               "- Recurrers are not tested individually here and no base-rate null per candidate is applied; that is W2-03."]
     args.out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
