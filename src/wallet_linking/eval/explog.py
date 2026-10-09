@@ -14,13 +14,15 @@ from pathlib import Path
 from wallet_linking import config
 
 LOG_PATH = config.REPO_ROOT / "results" / "exploration_log.csv"
+VAL_LOG_PATH = config.REPO_ROOT / "results" / "validation_prep_log.csv"   # placebo-only and size-only preparation on the validation window (D32)
 FIELDS = ["when_utc", "script", "window", "test", "params", "result"]
 
 
 def log_test(script: str, window: str, test: str, params: dict, result: dict, path: Path = LOG_PATH) -> None:
-    """Append one test. Refuses any window except 'dev'."""
-    if window != "dev":
-        raise ValueError(f"exploration is development-window only, got {window!r}")
+    """Append one test. The exploration log takes the development window only; the validation-preparation log (VAL_LOG_PATH) also takes 'val'. Never 'test'."""
+    allowed = {"dev", "val"} if Path(path) == VAL_LOG_PATH else {"dev"}
+    if window not in allowed:
+        raise ValueError(f"window {window!r} is not allowed in {Path(path).name} (allowed: {sorted(allowed)})")
     path.parent.mkdir(parents=True, exist_ok=True)
     new = not path.exists()
     with path.open("a", newline="", encoding="utf-8") as f:

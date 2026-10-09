@@ -19,3 +19,12 @@ def test_only_dev_window_is_allowed(tmp_path, window):
     with pytest.raises(ValueError):
         explog.log_test("s", window, "t", {}, {}, path=p)
     assert not p.exists()
+
+
+def test_validation_prep_log_takes_val_but_never_test(tmp_path, monkeypatch):
+    p = tmp_path / "validation_prep_log.csv"
+    monkeypatch.setattr(explog, "VAL_LOG_PATH", p)
+    explog.log_test("s", "val", "t", {}, {"x": 1}, path=p)
+    assert explog.count(p) == 1
+    with pytest.raises(ValueError):
+        explog.log_test("s", "test", "t", {}, {}, path=p)
