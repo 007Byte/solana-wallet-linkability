@@ -18,7 +18,7 @@ per-tier precision and recall of recovering held-out linked-wallet signals. Full
 ## End of every session
 1. Remove your claim; write a ledger entry (`python -m wallet_linking.ledger new --who "<person> + <agent>" --task <ID> --title "..."`)
    and fill every section honestly: what changed, how it was verified (commands and numbers), what was NOT verified, next steps.
-2. Update the task status in `docs/TASKS.md`; log decisions in `docs/PHASES.md` (next is D16).
+2. Update the task status in `docs/TASKS.md`; log decisions in `docs/PHASES.md` (next is D18).
 3. Commit under the human's own git identity. **Do not add Claude or Co-Authored-By lines to commits** (owner's instruction).
    **Push only when the human says so.** Never force-push, never change the remote, repo settings or collaborators unasked.
 
@@ -53,7 +53,7 @@ per-tier precision and recall of recovering held-out linked-wallet signals. Full
 - `baselines/pseudopair.py` + `scripts/pseudopair_linkability.py`: behaviour-only same-wallet matching (proxy test) and `scripts/pseudopair_transfer.py` (does it score cross-wallet linked pairs); `baselines/kol_stats.py`: H3 statistics.
 - `ledger.py`: the ledger helper. Scripts: `validate_data`, `verify_pnl`, `verify_edges`, `reproduce_melt_features`, `signal_gate`,
   `whale_case_studies`, `kol_overlap` (all documented in their docstrings and in `docs/GETTING_STARTED.md`).
-- Planned, not built yet: `parse/denylist.py`, `baselines/` (B0, B1, B2, null model), `eval/heldout.py`, `eval/metrics.py`, `llm/`.
+- `parse/denylist.py` (hubs and exchange accounts; `scripts/build_denylist.py`, per window). Planned, not built yet: `baselines/` (B0, B1, B2, null model), `eval/heldout.py`, `eval/metrics.py`, `llm/`.
 - Docs: `docs/TASKS.md` (plan), `docs/LEDGER.md` + `docs/ledger/entries/` (what happened and handoffs), `docs/PHASES.md` (gates,
   decisions, weekly log), `docs/EVAL_SPEC.md` and `docs/PREREGISTRATION.md` (evaluation design), `docs/KOL_SEEDS.md`,
   `docs/plan-documents/` (Word plan, one editor at a time; read its README).

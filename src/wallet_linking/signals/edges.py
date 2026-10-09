@@ -106,3 +106,14 @@ def funder_edges(con, first_sig_signer_path: str, exchange_signers: list[str], u
             least(a.id, b.id) * {SHIFT} + greatest(a.id, b.id) k
         from fw a join fw b on a.signer = b.signer and a.id < b.id
         where a.signer in (select signer from fsize where n between 2 and {max_tight} and not is_exchange)""")
+
+
+def build_window_edges(con, pre: str, bundle2sig: pd.DataFrame, exchange_signers: list[str], first_sig_signer_path: str,
+                       after_ts, until_ts, max_row: int = 20, max_tight: int = 100) -> None:
+    """Dictionary plus all four edge tables (e_swap, e_transfer, e_bundle, e_funder) for one window, point-in-time, pre-migration rows only."""
+    wallet_dictionary(con, [pre])
+    first_seen(con, [pre])
+    swap_edges(con, pre, None, after_ts, until_ts, max_row)
+    transfer_edges(con, pre, after_ts, until_ts, max_row)
+    bundle_edges(con, bundle2sig, pre, None, after_ts, until_ts, max_row)
+    funder_edges(con, first_sig_signer_path, exchange_signers, until_ts, max_tight)

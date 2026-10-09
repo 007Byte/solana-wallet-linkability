@@ -11,8 +11,8 @@ Linked pairs: 987 in 277 clusters.
 | Score | AUC vs co-trader pairs | 95% CI | AUC vs random pairs | 95% CI |
 |---|---|---|---|---|
 | gradient boosting (trained on same-wallet halves) | 0.940 | 0.913 to 0.957 | 0.955 | 0.936 to 0.969 |
-| untrained distance | 0.828 | 0.778 to 0.860 | 0.861 | 0.827 to 0.894 |
-| activity level only (token-count similarity) | 0.688 | 0.652 to 0.723 | 0.577 | 0.539 to 0.620 |
+| untrained distance | 0.828 | 0.777 to 0.861 | 0.861 | 0.827 to 0.894 |
+| activity level only (token-count similarity) | 0.689 | 0.651 to 0.723 | 0.577 | 0.539 to 0.620 |
 
 ## swap (T1)
 
@@ -20,8 +20,8 @@ Linked pairs: 748 in 19 clusters.
 
 | Score | AUC vs co-trader pairs | 95% CI | AUC vs random pairs | 95% CI |
 |---|---|---|---|---|
-| gradient boosting (trained on same-wallet halves) | 0.681 | 0.531 to 0.999 | 0.732 | 0.582 to 0.999 |
-| untrained distance | 0.426 | 0.303 to 0.900 | 0.476 | 0.345 to 0.876 |
+| gradient boosting (trained on same-wallet halves) | 0.681 | 0.530 to 0.999 | 0.732 | 0.582 to 0.999 |
+| untrained distance | 0.427 | 0.302 to 0.900 | 0.476 | 0.345 to 0.876 |
 | activity level only (token-count similarity) | 0.372 | 0.176 to 0.986 | 0.363 | 0.149 to 0.980 |
 
 ## transfer (T1)
@@ -31,8 +31,8 @@ Linked pairs: 2,596 in 102 clusters.
 | Score | AUC vs co-trader pairs | 95% CI | AUC vs random pairs | 95% CI |
 |---|---|---|---|---|
 | gradient boosting (trained on same-wallet halves) | 0.790 | 0.770 to 0.922 | 0.840 | 0.825 to 0.940 |
-| untrained distance | 0.497 | 0.451 to 0.856 | 0.558 | 0.512 to 0.887 |
-| activity level only (token-count similarity) | 0.534 | 0.497 to 0.837 | 0.416 | 0.370 to 0.785 |
+| untrained distance | 0.497 | 0.451 to 0.857 | 0.558 | 0.512 to 0.887 |
+| activity level only (token-count similarity) | 0.535 | 0.498 to 0.837 | 0.416 | 0.370 to 0.785 |
 
 ## bundle (T2)
 
@@ -40,7 +40,7 @@ Linked pairs: 3,978 in 154 clusters.
 
 | Score | AUC vs co-trader pairs | 95% CI | AUC vs random pairs | 95% CI |
 |---|---|---|---|---|
-| gradient boosting (trained on same-wallet halves) | 0.660 | 0.585 to 0.952 | 0.722 | 0.664 to 0.961 |
+| gradient boosting (trained on same-wallet halves) | 0.659 | 0.585 to 0.952 | 0.722 | 0.664 to 0.961 |
 | untrained distance | 0.361 | 0.345 to 0.493 | 0.427 | 0.398 to 0.513 |
 | activity level only (token-count similarity) | 0.389 | 0.248 to 0.932 | 0.339 | 0.198 to 0.907 |
 
