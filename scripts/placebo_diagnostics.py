@@ -93,6 +93,10 @@ def main() -> None:
     hh = {x: h for x, h in hist.groupby("wallet")}
     n_before = pd.Series({x: float((h["k"] * h["c"]).sum()) for x, h in hh.items()}).reindex(ev_n.index, fill_value=0.0)
     crowd = n_before / ev_n
+    keep = crowd > 0   # per-slot rate undefined without earlier buyers: such wallets are not eligible anchors (pre-run rule 1, applied before matching)
+    log(f"dropping {int((~keep).sum())} pool anchors with no earlier buyer (per-slot rate undefined)")
+    ev_n, crowd = ev_n[keep], crowd[keep]
+    pool = pool[pool["wallet"].isin(ev_n.index)].reset_index(drop=True)
     Rm = {m: pd.Series({x: int(h.loc[h["k"] >= m, "c"].sum()) for x, h in hh.items()}).reindex(ev_n.index, fill_value=0).to_numpy() for m in M_GRID}
     slot = {m: (Rm[m] + 0.5) / (ev_n.to_numpy() * np.maximum(crowd.to_numpy(), 1e-9)) for m in M_GRID}
     ev_arr = pool["events"].to_numpy()
@@ -142,9 +146,9 @@ def main() -> None:
         pick = rng.choice(cand, size=min(N_PLACEBO, len(cand)), replace=False)
         for nm in bal:
             kv = getattr(k, nm)
-            pv = float(pool.loc[pick, nm].mean())
-            if kv > 0 and pv > 0:
-                bal[nm].append(np.log(kv / pv))
+            pv = pool.loc[pick, nm].to_numpy(float)
+            if kv > 0 and (pv > 0).all():
+                bal[nm].append(float(np.log(kv) - np.log(pv).mean()))   # geometric: the arithmetic placebo mean biases the log-ratio negative
     L += ["", "## 2. Size balance: seed anchors versus bin-matched placebos (tokens, events, crowd; no recurrence outcome)", "",
           f"{len(kols)} seed anchors (>= {min(E_GRID)} events); {n_with4} of them have at least {N_PLACEBO} placebos in their (tokens, events, entry-rank) cell. "
           "Crowd is not a matching dimension here, so its imbalance shows what the crowd arm would remove.", "",
@@ -152,7 +156,7 @@ def main() -> None:
     for nm, vals in bal.items():
         seed = matching.cell_seed("balance", nm)
         mean, lo, hi = matching.boot_ci(vals, args.boot, seed)
-        record("placebo_diagnostics.py", WINDOW, f"balance_{nm}", {"e": min(E_GRID)}, {"n": len(vals), "mean_logratio": round(mean, 4), "ci_lo": round(lo, 4), "ci_hi": round(hi, 4), "seed": seed})
+        explog.log_test("placebo_diagnostics.py", WINDOW, f"balance_{nm}", {"e": min(E_GRID), "form": "geometric"}, {"n": len(vals), "mean_logratio": round(mean, 4), "ci_lo": round(lo, 4), "ci_hi": round(hi, 4), "seed": seed})
         L.append(f"| {nm} | {len(vals)} | {mean:+.3f} ({lo:+.3f}, {hi:+.3f}) | {seed} |")
     log("size balance done")
 

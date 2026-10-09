@@ -1,24 +1,18 @@
-"""Threshold sweep for RQ-b stage 1 (task W2-19, decision D25). DEVELOPMENT WINDOW ONLY; EXPLORATORY.
+"""RQ-b stage 1 on the declared grid (tasks W2-19 and W2-22; decision D28, rules in docs/PREREGISTRATION.md "Pre-run rules"). DEVELOPMENT WINDOW ONLY.
 
-Why: one fixed cutoff can hide a real effect (a steady 4 events against a cutoff of 5). So instead of choosing minimum events,
-anchor activity and control strictness by hand, this reports the whole curve, and the thresholds for validation are then chosen
-from it and written in docs/PREREGISTRATION.md before validation runs (rule in that file, item 6).
+Version 2 (9 Oct, after the D28 rules). It replaces the first sweep, whose raw statistic divided by the ARITHMETIC mean of the placebos and was therefore
+biased negative under the null (seen in the null-contrast calibration of scripts/placebo_diagnostics.py); results/threshold_sweep.md before this version are
+superseded. What changed: geometric log-ratios; the declared grid (e, m); placebos matched on tokens x events x entry rank (primary) and also on crowd;
+canonical rank bins (eval/matching.py); seeded bootstrap intervals; the anchor floors applied to KOL and placebo anchors BEFORE the bins are built.
 
-Statistic (aggregate, one number per anchor; hierarchical design D21): a "recurrer" of an anchor is a candidate wallet that entered
-strictly before the anchor in at least m of the anchor's events. R(a, m) = number of recurrers. For each KOL anchor we compare R with
-the mean R of its matched placebo anchors (ordinary wallets with the same eligibility, matched on activity), as log((R + 1) / (R_placebo + 1)).
-Cell result: anchors included, median R for KOL and for placebo, mean log-ratio with a bootstrap 95% interval over anchors, share of
-anchors with ratio above 1. A curve that is flat near zero means no excess recurrence at any setting; a slope is what a single cutoff would hide.
+For each KOL anchor (>= MIN_ANCHOR_TOKENS tokens, >= e events) and each of its matched placebos: R(m) = number of recurrers (candidates before the anchor on at least m
+events; creators, deny-listed accounts and seed wallets excluded; strictly earlier). Statistics, as log-ratios of the anchor against the MEAN OF LOGS of its placebos:
+  per-slot (primary): S*(m) = (R + 0.5) / (events x crowd), crowd = mean earlier buyers per event;   raw count (secondary): log(R + 1).
+Matching arms: "loose" (tokens decile only; sensitivity), "events" (tokens x events x entry-rank; primary), "crowd" (events arm plus crowd quintile; robustness).
+Cell result: KOL anchors included, mean log-ratio with a 95% percentile bootstrap interval over anchors (seed recorded), share of anchors above 0.
+Every cell is a test and is appended to results/exploration_log.csv. The intervals are not corrected for the number of cells.
 
-Swept: m (minimum events for a recurrer) in M_GRID; anchor activity T (tokens first bought in the window) in T_GRID;
-control strictness: "loose" = placebos matched on tokens decile only; "events" = tokens decile x events decile x usual entry-rank quintile (D27: placebos matched on events, so size is controlled by design).
-Fixed (as EVAL_SPEC 8.2): event = anchor not the first buyer and spent 1+ SOL; anchor needs EVENTS_MIN events; candidates exclude deny-listed
-accounts, token creators and seed wallets; ties are dropped (strictly earlier only).
-
-Every cell is one test and is appended to results/exploration_log.csv (src/wallet_linking/eval/explog.py); the log count is the correction family.
-The 'p' column is NOT multiplicity-corrected and must not be quoted as confirmatory.
-
-    python scripts/threshold_sweep.py [--placebos 4] [--boot 2000]
+    python scripts/threshold_sweep.py [--e-grid 10 15 20] [--m-grid 4 5 6] [--no-log] [--out FILE]
 """
 import argparse
 import time
@@ -29,13 +23,13 @@ import numpy as np
 import pandas as pd
 
 from wallet_linking import config
-from wallet_linking.eval import explog, splits
+from wallet_linking.eval import explog, matching, splits
 from wallet_linking.seeds import registry
 
-M_GRID = [3, 4, 5, 6, 8, 10, 15, 20]
-T_GRID = [5, 10, 20, 40]
-STRICTNESS = ["loose", "events"]
-EVENTS_MIN, MIN_SPENT, WINDOW = 5, 1.0, "dev"
+T_MIN, MIN_SPENT, WINDOW, N_PLACEBO = 20, 1.0, "dev", 4
+ARMS = {"loose": ["tbin"], "events": ["tbin", "ebin", "rbin"], "crowd": ["tbin", "ebin", "rbin", "cbin"]}
+BINS = {"tbin": ("tokens", 10), "ebin": ("events", 10), "rbin": ("med_rank", 5), "cbin": ("crowd", 5)}
+STATS = {"slot": "per-slot rate S* (primary)", "raw": "raw count log(R + 1) (secondary)"}
 T0 = time.time()
 
 
@@ -43,181 +37,122 @@ def log(msg: str) -> None:
     print(f"  [{time.time() - T0:5.0f}s] {msg}", flush=True)
 
 
-def boot_ci(x: np.ndarray, n: int, rng: np.random.Generator) -> tuple[float, float, float]:
-    x = np.asarray(x, float)
-    m = x.mean()
-    if len(x) < 2:
-        return m, float("nan"), float("nan")
-    means = rng.choice(x, size=(n, len(x)), replace=True).mean(axis=1)
-    return m, *np.quantile(means, [0.025, 0.975])
-
-
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--placebos", type=int, default=4, help="placebo anchors per KOL anchor and per strictness level")
+    ap.add_argument("--e-grid", nargs="+", type=int, default=[10, 15, 20])
+    ap.add_argument("--m-grid", nargs="+", type=int, default=[4, 5, 6])
     ap.add_argument("--boot", type=int, default=2000)
-    ap.add_argument("--no-log", action="store_true", help="deterministic replay for scripts/verify_*: do not append to the exploration log (use --out to avoid overwriting the results file)")
+    ap.add_argument("--no-log", action="store_true", help="deterministic replay for scripts/verify_sweep.py: do not append to the exploration log (use --out too)")
     ap.add_argument("--out", type=Path, default=config.REPO_ROOT / "results" / "threshold_sweep.md")
     args = ap.parse_args()
     record = (lambda *a, **k: None) if args.no_log else explog.log_test
+    E_GRID, M_GRID = sorted(args.e_grid), sorted(args.m_grid)
     D = config.REPO_ROOT / "data" / "derived"
     ids = registry.load(config.REPO_ROOT / "private")
-    rng = np.random.default_rng(11)
     a, b = splits.bounds(WINDOW)
 
     con = duckdb.connect()
     con.execute(f"set memory_limit='10GB'; set temp_directory='{(config.REPO_ROOT / 'data' / 'tmp').as_posix()}'; set threads=4; set preserve_insertion_order=false")
     con.execute(f"create view pnl as select * from read_parquet('{(D / 'wallet_token_pnl_pre.parquet').as_posix()}')")
     con.execute(f"create table deny as select wallet from read_parquet('{(D / f'denylist_{WINDOW}.parquet').as_posix()}')")
-    con.register("kol_df", pd.DataFrame({"wallet": list(ids), "kid": [ids[w] for w in ids]}))
+    con.register("kol_df", pd.DataFrame({"wallet": list(ids)}))
     con.execute("create table kol as select * from kol_df")
     con.execute(f"""create table cw as select wallet, mint, first_buy_key ak, entry_rank, sol_spent from pnl
                     where first_buy_ts >= {a} and first_buy_ts < {b} and n_swaps > 0 and not is_dev""")
     anchors = con.execute(f"""select wallet, count(*) tokens, median(entry_rank) med_rank,
                               count(*) filter (where entry_rank >= 2 and sol_spent >= {MIN_SPENT} and ak is not null) events
-                              from cw group by wallet having count(*) >= {min(T_GRID)}""").df()
-    anchors = anchors[anchors["events"] >= EVENTS_MIN].sort_values("wallet").reset_index(drop=True)   # fixed order so the placebo draw is reproducible
-    is_kol = anchors["wallet"].isin(ids)
+                              from cw group by wallet having count(*) >= {T_MIN}""").df()
+    anchors = anchors[anchors["events"] >= min(E_GRID)].sort_values("wallet").reset_index(drop=True)
+    anchors["is_kol"] = anchors["wallet"].isin(ids)
     denied = set(con.execute("select wallet from deny").df()["wallet"])
-    kols = anchors[is_kol].copy()
-    kols["kid"] = kols["wallet"].map(ids)
-    pool = anchors[~is_kol & ~anchors["wallet"].isin(denied)].reset_index(drop=True)
-    pool["tbin"] = pd.qcut(pool["tokens"].rank(method="first"), 10, labels=False)
-    pool["rbin"] = pd.qcut(pool["med_rank"].rank(method="first"), 5, labels=False)
-    pool["ebin"] = pd.qcut(pool["events"].rank(method="first"), 10, labels=False)
-    t_edges = [pool.loc[pool["tbin"] == i, "tokens"].max() for i in range(10)]
-    r_edges = [pool.loc[pool["rbin"] == i, "med_rank"].max() for i in range(5)]
-    e_edges = [pool.loc[pool["ebin"] == i, "events"].max() for i in range(10)]
-    kols["tbin"] = np.minimum(np.searchsorted(t_edges, kols["tokens"], side="left"), 9)
-    kols["rbin"] = np.minimum(np.searchsorted(r_edges, kols["med_rank"], side="left"), 4)
-    kols["ebin"] = np.minimum(np.searchsorted(e_edges, kols["events"], side="left"), 9)
-    log(f"{len(kols)} KOL anchors and {len(pool):,} placebo candidates eligible (tokens >= {min(T_GRID)}, events >= {EVENTS_MIN})")
+    anchors = anchors[anchors["is_kol"] | ~anchors["wallet"].isin(denied)].reset_index(drop=True)
+    log(f"{int(anchors['is_kol'].sum())} KOL anchors and {int((~anchors['is_kol']).sum()):,} pool anchors at the lowest floor (tokens >= {T_MIN}, events >= {min(E_GRID)})")
 
-    used: set[str] = set()
-    rows = []   # (kol wallet, placebo wallet, strictness)
-    for _, k in kols.iterrows():
-        for level, keys in (("loose", ["tbin"]), ("events", ["tbin", "ebin", "rbin"])):
-            m = np.ones(len(pool), bool)
-            for key in keys:
-                m &= (pool[key] == k[key]).to_numpy()
-            cand = pool[m & ~pool["wallet"].isin(used)]
-            pick = cand.sample(n=min(len(cand), args.placebos), random_state=int(rng.integers(1e9)))
-            used.update(pick["wallet"])   # a placebo serves one KOL and one level
-            rows += [(k["wallet"], w, level) for w in pick["wallet"]]
-    plc = pd.DataFrame(rows, columns=["kol", "placebo", "level"])
-    log(f"{plc['placebo'].nunique():,} placebo anchors chosen")
-
-    all_anchors = pd.concat([pd.DataFrame({"wallet": kols["wallet"], "grp": "KOL"}),
-                             pd.DataFrame({"wallet": plc["placebo"].unique(), "grp": "placebo"})])
-    con.register("anch_df", all_anchors)
-    con.execute("create table anch as select * from anch_df")
-    con.execute(f"""create table ev as select c.wallet aw, c.mint, c.ak from cw c join anch using (wallet)
-                    where c.entry_rank >= 2 and c.sol_spent >= {MIN_SPENT} and c.ak is not null""")
+    con.register("anch_df", anchors[["wallet"]])
+    con.execute("""create table ev as select c.wallet aw, c.mint, c.ak from cw c join anch_df using (wallet)
+                   where c.entry_rank >= 2 and c.sol_spent >= 1 and c.ak is not null""")
     con.execute("""create table pc as select p.mint, p.wallet, p.first_buy_key bk from pnl p
                    where p.first_buy_key is not null and not p.is_dev and p.mint in (select distinct mint from ev)
                      and p.wallet not in (select wallet from deny) and p.wallet not in (select wallet from kol)""")
     hist = con.execute("""select aw wallet, k, count(*) c from (
                             select e.aw, p.wallet, count(*) k from ev e join pc p on p.mint = e.mint and p.wallet <> e.aw and p.bk < e.ak group by 1, 2)
                           group by 1, 2""").df()
-    for name, df_ in (("verify_sweep_hist", hist), ("verify_sweep_plc", plc)):   # intermediates for scripts/verify_sweep.py (git-ignored)
+    log(f"recurrence histogram built: {len(hist):,} rows")
+    hh = {x: h for x, h in hist.groupby("wallet")}
+    anchors["crowd"] = [float((hh[x]["k"] * hh[x]["c"]).sum()) / ev if x in hh else 0.0 for x, ev in zip(anchors["wallet"], anchors["events"])]
+    n0 = len(anchors)
+    anchors = anchors[anchors["crowd"] > 0].reset_index(drop=True)   # per-slot rate undefined without earlier buyers: not an eligible anchor (pre-run rule 1)
+    log(f"dropped {n0 - len(anchors)} anchors with no earlier buyer (per-slot rate undefined)")
+    for m in M_GRID:
+        anchors[f"R{m}"] = [int(hh[x].loc[hh[x]["k"] >= m, "c"].sum()) if x in hh else 0 for x in anchors["wallet"]]
+        anchors[f"slot{m}"] = np.log((anchors[f"R{m}"] + 0.5) / (anchors["events"] * np.maximum(anchors["crowd"], 1e-9)))
+        anchors[f"raw{m}"] = np.log(anchors[f"R{m}"] + 1.0)
+    for name, df_ in (("verify_sweep_hist", hist), ("verify_sweep_anchors", anchors)):   # intermediates for scripts/verify_sweep.py (git-ignored)
         con.register("tmp_df", df_)
         con.execute(f"copy tmp_df to '{(D / f'{name}.parquet').as_posix()}' (format parquet)")
         con.unregister("tmp_df")
-    log(f"recurrence histogram built: {len(hist):,} rows over {con.execute('select count(*) from ev').fetchone()[0]:,} events")
 
-    def recurrers(wallets: list[str], m: int) -> pd.Series:
-        h = hist[hist["wallet"].isin(wallets) & (hist["k"] >= m)]
-        return h.groupby("wallet")["c"].sum().reindex(wallets, fill_value=0)
-
-    tokens_of = dict(zip(anchors["wallet"], anchors["tokens"]))
-    # size diagnostics: recurrer counts grow with the number of events and with how crowded the anchor's tokens are, and matching is on tokens only
-    ev_n = con.execute("select aw wallet, count(*) events from ev group by 1").df().set_index("wallet")["events"]
-    crowd = con.execute("""select e.aw wallet, count(*) n_before from ev e join pc p on p.mint = e.mint and p.wallet <> e.aw and p.bk < e.ak group by 1""").df().set_index("wallet")["n_before"]
-    crowd = (crowd / ev_n).reindex(ev_n.index, fill_value=0.0)   # mean number of earlier buyers per event
-    lines = ["# Threshold sweep for RQ-b stage 1 (development window; EXPLORATORY)", "",
-             "Generated by `scripts/threshold_sweep.py`. **Development window only; validation and the locked test were not touched.** Counts and pseudonymous "
-             "statistics only. Design and statistic are in the script header (task W2-19, decision D25).", "",
-             "R = number of recurrers of an anchor (candidate wallets before the anchor on at least m of its events). Ratio = log((R_KOL + 1) / (R_placebo + 1)) "
-             "against the mean of the KOL's matched placebo anchors; a mean near 0 means no excess recurrence. CI = bootstrap over anchors, not corrected for the "
-             "number of cells.", "",
-             f"Anchor eligibility floor: {EVENTS_MIN}+ events and T+ tokens first bought in the window. Strictness: loose = matched on tokens decile; events = tokens decile x events decile x entry-rank quintile.", "",
-             "| strictness | anchor tokens T | min events m | KOL anchors | median R KOL | median R placebo | mean log-ratio (95% CI) | share of anchors > 1 |",
-             "|---|---|---|---|---|---|---|---|"]
-    results = []
-    for level in STRICTNESS:
-        for T in T_GRID:
-            kk = kols[kols["tokens"] >= T]["wallet"].tolist()
-            for m in M_GRID:
-                rk = recurrers(kk, m)
-                ratios, rp_med, rk_used = [], [], []
-                for w in kk:
-                    ps = plc[(plc["kol"] == w) & (plc["level"] == level)]["placebo"].tolist()
-                    ps = [p for p in ps if tokens_of[p] >= T]
-                    if not ps:
-                        continue
-                    rp = recurrers(ps, m).mean()
-                    ratios.append(np.log((rk[w] + 1) / (rp + 1)))
-                    rp_med.append(rp)
-                    rk_used.append(rk[w])
-                if not ratios:
-                    lines.append(f"| {level} | {T} | {m} | 0 | | | | |")
-                    continue
-                mean, lo, hi = boot_ci(np.array(ratios), args.boot, rng)
-                share = float(np.mean(np.array(ratios) > 0))
-                res = {"anchors": len(ratios), "median_R_kol": float(np.median(rk_used)), "median_R_placebo": float(np.median(rp_med)),
-                       "mean_logratio": round(float(mean), 4), "ci_lo": round(float(lo), 4), "ci_hi": round(float(hi), 4), "share_gt1": round(share, 3)}
-                record("threshold_sweep.py", WINDOW, "stage1_recurrence_vs_placebo", {"strictness": level, "T": T, "m": m, "events_min": EVENTS_MIN}, res)
-                results.append({"strictness": level, "T": T, "m": m, **res})
-                lines.append(f"| {level} | {T} | {m} | {len(ratios)} | {res['median_R_kol']:.0f} | {res['median_R_placebo']:.1f} | "
-                             f"{mean:+.3f} ({lo:+.3f}, {hi:+.3f}) | {share:.0%} |")
-        log(f"finished strictness '{level}'")
-    # diagnostics at T = 20 (the spec's anchor rule): are KOL anchors simply bigger or in more crowded tokens than their placebos?
-    lines += ["", "## Size diagnostics (T = 20, event-matched placebos)", "",
-              "Placebos are matched on tokens, events and entry rank (D27); crowd (how many wallets were before the anchor) is not matched, so a recurrer excess could still be a crowd effect. "
-              "Crowd = mean number of earlier buyers per event. The second table recomputes the sweep statistic on R divided by (events x crowd): recurrers per earlier-buyer slot.", "",
-              "| quantity | KOL median | placebo median | mean log-ratio (95% CI) |", "|---|---|---|---|"]
-    kk = kols[kols["tokens"] >= 20]["wallet"].tolist()
-    pairs = []
-    for w in kk:
-        ps = [p for p in plc[(plc["kol"] == w) & (plc["level"] == "events")]["placebo"] if tokens_of[p] >= 20]
-        if ps:
-            pairs.append((w, ps))
-    for name, ser in (("events", ev_n), ("crowd (earlier buyers per event)", crowd)):
-        k_ = np.array([ser[w] for w, _ in pairs]); p_ = np.array([ser[ps].mean() for _, ps in pairs])
-        lr = np.log((k_ + 1e-9) / (p_ + 1e-9)); mean, lo, hi = boot_ci(lr, args.boot, rng)
-        res = {"anchors": len(pairs), "median_kol": float(np.median(k_)), "median_placebo": float(np.median(p_)), "mean_logratio": round(float(mean), 4),
-               "ci_lo": round(float(lo), 4), "ci_hi": round(float(hi), 4)}
-        record("threshold_sweep.py", WINDOW, f"diagnostic_{name.split()[0]}", {"T": 20, "strictness": "events"}, res)
-        lines.append(f"| {name} | {res['median_kol']:.1f} | {res['median_placebo']:.1f} | {mean:+.3f} ({lo:+.3f}, {hi:+.3f}) |")
-    lines += ["", "Recurrers per earlier-buyer slot, R(m) / (events x crowd):", "", "| min events m | KOL median | placebo median | mean log-ratio (95% CI) |", "|---|---|---|---|"]
-    for m in M_GRID:
-        rk = recurrers([w for w, _ in pairs], m)
-        k_, p_ = [], []
-        for w, ps in pairs:
-            den = lambda x: max(ev_n[x] * crowd[x], 1e-9)
-            k_.append(rk[w] / den(w)); p_.append(np.mean([recurrers([p], m)[p] / den(p) for p in ps]))
-        k_, p_ = np.array(k_), np.array(p_)
-        lr = np.log((k_ + 1e-3) / (p_ + 1e-3)); mean, lo, hi = boot_ci(lr, args.boot, rng)
-        res = {"anchors": len(pairs), "median_kol": float(np.median(k_)), "median_placebo": float(np.median(p_)), "mean_logratio": round(float(mean), 4),
-               "ci_lo": round(float(lo), 4), "ci_hi": round(float(hi), 4)}
-        record("threshold_sweep.py", WINDOW, "diagnostic_recurrers_per_slot", {"T": 20, "strictness": "events", "m": m}, res)
-        lines.append(f"| {m} | {res['median_kol']:.4f} | {res['median_placebo']:.4f} | {mean:+.3f} ({lo:+.3f}, {hi:+.3f}) |")
-    n_log = explog.count()
-    df = pd.DataFrame(results)
-    clear = df[(df["ci_lo"] > 0) | (df["ci_hi"] < 0)]
-    lines += ["", f"**Exploration log:** this run added {len(results)} tests; `results/exploration_log.csv` now holds {n_log} tests in total. That total, not the "
-              "number of cells shown here, is the correction family for any exploratory finding from the development window.", "",
-              f"**Cells whose interval excludes zero:** {len(clear)} of {len(df)}"
-              + (" (" + "; ".join(f"{r.strictness} T={r.T} m={r.m}: {r.mean_logratio:+.2f}" for r in clear.itertuples()) + ")" if len(clear) else "")
-              + f". With {len(df)} cells and no correction, about {0.05 * len(df):.0f} would be expected by chance alone, and neighbouring cells are strongly correlated.", "",
-              "## How to read this", "",
-              "- Read the curve, not a cell: a consistent sign across neighbouring m and T is a slope worth following up; one isolated cell is noise.",
-              "- The sweep does not pick the thresholds for validation. They are chosen from it by the rule in `PREREGISTRATION.md` item 6, written down, and only then run on validation.",
-              "- Placebo anchors are matched only on activity (and events and entry rank in 'events'); a gap versus placebo is not yet specific to KOLs rather than to any wallet that trades similar tokens at similar times.",
-              "- Loose placebos (tokens only) show a size effect: KOL anchors have more events and R grows with events. Compare the 'events' rows, where placebos are matched on events.",
-              "- Recurrers are not tested individually here and no base-rate null per candidate is applied; that is W2-03."]
-    args.out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("\n".join(lines))
+    L = ["# RQ-b stage 1 on the declared grid (development window; EXPLORATORY)", "",
+         "Generated by `scripts/threshold_sweep.py` (version 2, decision D28; rules in `docs/PREREGISTRATION.md`). **Development window only; validation and the locked test were not touched.** "
+         "Counts and pseudonymous statistics only. This version supersedes the first sweep, whose arithmetic-mean placebo ratio was biased negative under the null.", "",
+         f"Anchors: >= {T_MIN} tokens first bought and >= e events, applied to KOL and placebo anchors before the bins are built. Grid: e in {E_GRID}, m in {M_GRID}; primary e = 15, m = 5 "
+         "(selected by the pre-registered placebo-only rule, `results/placebo_diagnostics.md`). Log-ratio = anchor statistic minus the mean over its up-to-4 matched placebos of the same statistic "
+         "(per-slot: log of (R + 0.5) / (events x crowd); raw: log(R + 1)); 0 = no excess. Arms: loose = tokens decile; events = tokens x events x entry rank (primary); crowd = events arm + crowd quintile (robustness). "
+         f"Bootstrap: {args.boot} resamples over anchors, seed per cell (shown). Not corrected for the number of cells.", ""]
+    all_plc = []
+    for e in E_GRID:
+        sub = anchors[anchors["events"] >= e].reset_index(drop=True)   # floors applied BEFORE bins
+        kols = sub[sub["is_kol"]].reset_index(drop=True)
+        pool = sub[~sub["is_kol"]].reset_index(drop=True)
+        for key, (col, q) in BINS.items():
+            pool[key] = matching.rank_bins(pool[col].to_numpy(), q)
+            kols[key] = [matching.bin_of(pool[col].to_numpy(), pool[key].to_numpy(), q, v) for v in kols[col]]
+        kidx = kols.set_index("wallet")
+        for arm, keys in ARMS.items():
+            cells = {k: g.index.to_numpy() for k, g in pool.groupby(keys if len(keys) > 1 else keys[0])}
+            used: set[int] = set()
+            plc_of: dict[str, np.ndarray] = {}
+            for _, k in kols.iterrows():
+                cell = tuple(k[x] for x in keys) if len(keys) > 1 else k[keys[0]]
+                idx = np.array([j for j in cells.get(cell, []) if j not in used], int)
+                pick = (np.random.default_rng(matching.cell_seed("placebo", e, arm, k["wallet"])).choice(idx, size=min(N_PLACEBO, len(idx)), replace=False)
+                        if len(idx) else idx)
+                used.update(int(j) for j in pick)
+                plc_of[k["wallet"]] = pick
+                all_plc += [(e, arm, k["wallet"], pool.loc[j, "wallet"]) for j in pick]
+            n_full = sum(len(v) >= N_PLACEBO for v in plc_of.values())
+            incl = [w for w, v in plc_of.items() if len(v) >= 1]
+            bal = []   # size balance for this arm (tokens, events, crowd; no recurrence)
+            for nm in ("tokens", "events", "crowd"):
+                vals = [float(np.log(kidx.loc[w, nm]) - np.log(pool.loc[plc_of[w], nm]).mean()) for w in incl]   # geometric placebo mean
+                seed = matching.cell_seed("balance", e, arm, nm)
+                mean, lo, hi = matching.boot_ci(vals, args.boot, seed)
+                bal.append(f"{nm} {mean:+.3f} ({lo:+.3f}, {hi:+.3f})")
+                explog.log_test("threshold_sweep.py", WINDOW, f"balance_{nm}", {"e": e, "arm": arm, "form": "geometric"}, {"n": len(vals), "mean_logratio": round(mean, 4), "ci_lo": round(lo, 4), "ci_hi": round(hi, 4), "seed": seed})
+            L += [f"## e = {e}, arm = {arm}: {len(kols)} KOL anchors, {len(incl)} with placebos, {n_full} with the full {N_PLACEBO}", "",
+                  f"Size balance, KOL vs placebos (mean log-ratio, 95% CI): {'; '.join(bal)}.", "",
+                  "| statistic | m | KOL anchors | mean log-ratio (95% CI) | share > 0 | bootstrap seed |", "|---|---|---|---|---|---|"]
+            for st in STATS:
+                for m in M_GRID:
+                    col = f"{st}{m}"
+                    ratios = [float(kidx.loc[w, col] - pool.loc[plc_of[w], col].mean()) for w in incl]
+                    seed = matching.cell_seed("sweep", e, arm, st, m)
+                    mean, lo, hi = matching.boot_ci(ratios, args.boot, seed)
+                    share = float(np.mean(np.array(ratios) > 0))
+                    record("threshold_sweep.py", WINDOW, "stage1_recurrence_vs_placebo", {"e": e, "arm": arm, "stat": st, "m": m},
+                           {"anchors": len(ratios), "mean_logratio": round(mean, 4), "ci_lo": round(lo, 4), "ci_hi": round(hi, 4), "share_gt0": round(share, 3), "seed": seed})
+                    L.append(f"| {STATS[st].split(' (')[0]} | {m} | {len(ratios)} | {mean:+.3f} ({lo:+.3f}, {hi:+.3f}) | {share:.0%} | {seed} |")
+            L.append("")
+        log(f"e = {e} done")
+    con.register("tmp_df", pd.DataFrame(all_plc, columns=["e", "arm", "kol", "placebo"]))
+    con.execute(f"copy tmp_df to '{(D / 'verify_sweep_plc.parquet').as_posix()}' (format parquet)")
+    L += [f"**Exploration log:** `results/exploration_log.csv` holds {explog.count()} tests in total (the correction family for any exploratory finding on the development window).", "",
+          "## How to read this", "",
+          "- The primary cell is e = 15, m = 5, arm = events, statistic = per-slot. Conclusions must hold across the declared grid (e in {10, 15, 20}, m in {4, 5, 6}) and the crowd arm; if they diverge, the divergence is the finding.",
+          "- Under the null the mean log-ratio is about 0 (calibrated in `results/placebo_diagnostics.md`, section 3); an interval that includes 0 is not evidence of equivalence: for that the interval must lie inside +-log(1.25) and the minimum detectable effect must be at most that (pre-run rule 6).",
+          "- Placebos are matched on activity, events and entry rank (and crowd in the crowd arm), not on anything else; this is a development-window result."]
+    args.out.write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
 
 
 if __name__ == "__main__":
