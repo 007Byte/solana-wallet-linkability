@@ -1,0 +1,1028 @@
+{
+ "figures": 29,
+ "tables": 66,
+ "pages": 105,
+ "commit": "117acf5",
+ "sources": [
+  [
+   "Table",
+   1,
+   "Document control.",
+   [
+    "git log (commit 117acf5)",
+    "docs/CONTRIBUTIONS.md"
+   ]
+  ],
+  [
+   "Table",
+   2,
+   "Milestone dashboard, M0 to M11 and MX.",
+   [
+    "docs/ROADMAP.md"
+   ]
+  ],
+  [
+   "Table",
+   3,
+   "Hypotheses, test statistics, decision rules, evidence class, windows and status.",
+   [
+    "docs/RESEARCH_PLAN.md"
+   ]
+  ],
+  [
+   "Table",
+   4,
+   "Dataset counts: MELT volume, wallet activity and token size.",
+   [
+    "results/dataset_summary.md"
+   ]
+  ],
+  [
+   "Figure",
+   1,
+   "Evaluation windows and their exposure. Top: the three windows on event time with the dates of the leaderboard snapshots (all post-date the development and validation windows, X-18). Bottom: the exposure table, text as in the research plan.",
+   [
+    "src/wallet_linking/eval/splits.py",
+    "docs/RESEARCH_PLAN.md section 6",
+    "docs/DATA_SOURCES.md",
+    "docs/DEVIATIONS.md (X-01, X-02, X-18, X-28)"
+   ]
+  ],
+  [
+   "Table",
+   5,
+   "Tokens, wallets, seed anchors and placebo pool per evaluation window.",
+   [
+    "results/dataset_summary.md",
+    "results/placebo_diagnostics.md",
+    "results/validation_prep.md",
+    "results/test_prep.md"
+   ]
+  ],
+  [
+   "Table",
+   6,
+   "Size of each linking signal on the full data (signal gate, E-002; status E).",
+   [
+    "results/signal_gate.md"
+   ]
+  ],
+  [
+   "Table",
+   7,
+   "Public leaderboard lists used for the seed wallets (pseudonymised; counts only).",
+   [
+    "results/kol_overlap.md"
+   ]
+  ],
+  [
+   "Table",
+   8,
+   "Deny-list v1 per window: exchange accounts and hubs (accounts paired with more than 100 distinct wallets in the window's swap, transfer or bundle edges) and the share of pairs they touch.",
+   [
+    "results/denylist_summary.md",
+    "results/denylist_summary_test.md"
+   ]
+  ],
+  [
+   "Table",
+   9,
+   "Repository structure and size of the code (lines per file summed).",
+   [
+    "src/wallet_linking/",
+    "scripts/",
+    "tests/",
+    "CLAUDE.md"
+   ]
+  ],
+  [
+   "Figure",
+   2,
+   "End-to-end data and analysis pipeline, as built in the repository (planned modules such as the per-candidate null model, eval/metrics.py, llm/ and a one-command pipeline are not drawn because they do not exist).",
+   [
+    "CLAUDE.md (repo map)",
+    "src/wallet_linking/",
+    "scripts/",
+    "results/dataset_summary.md",
+    "results/*_log.csv"
+   ]
+  ],
+  [
+   "Table",
+   10,
+   "Lookahead audit on real data: identical output with and without the future data; the peeking control differs for every signal (PASS on development and validation).",
+   [
+    "results/lookahead_audit_real.md"
+   ]
+  ],
+  [
+   "Figure",
+   3,
+   "Record-keeping and governance loop that every test follows (adopted D43; the after-every-task rule was added on 10 Oct, D49).",
+   [
+    "docs/RECORD_KEEPING_STANDARD.md section 2",
+    "CLAUDE.md",
+    "docs/STATUS.md section 4",
+    "tests/"
+   ]
+  ],
+  [
+   "Table",
+   11,
+   "What is recorded, where, and when it is written.",
+   [
+    "docs/RECORD_KEEPING_STANDARD.md"
+   ]
+  ],
+  [
+   "Figure",
+   4,
+   "H1 (RQ-b) stage 1 design: anchors, placebos, size-adjusted statistic, null calibration, classification and the conditional stages.",
+   [
+    "docs/METHODS_AND_STATISTICS.md section 2",
+    "docs/PREREGISTRATION.md",
+    "docs/VALIDATION_RUN_PROTOCOL.md",
+    "results/validation_run.md",
+    "docs/DEVIATIONS.md (X-22)"
+   ]
+  ],
+  [
+   "Table",
+   12,
+   "H1 classification rules.",
+   [
+    "docs/VALIDATION_RUN_PROTOCOL.md",
+    "docs/LOCKED_TEST_RUN_PROTOCOL.md",
+    "docs/METHODS_AND_STATISTICS.md"
+   ]
+  ],
+  [
+   "Figure",
+   5,
+   "RQ-a pipeline: pair sets, features and leakage matrix, configurations, models, development read out of fold, ablation, validation hold-out; the locked test has not been used.",
+   [
+    "docs/PAIR_FEATURES_SPEC.md",
+    "docs/METHODS_AND_STATISTICS.md section 4",
+    "results/model_dev_read.md",
+    "results/model_val_read.md",
+    "docs/DEVIATIONS.md (X-25 to X-28)"
+   ]
+  ],
+  [
+   "Table",
+   13,
+   "Behaviour pair features P01 to P30.",
+   [
+    "docs/PAIR_FEATURES_SPEC.md"
+   ]
+  ],
+  [
+   "Table",
+   14,
+   "Edge features G01 to G06.",
+   [
+    "docs/PAIR_FEATURES_SPEC.md"
+   ]
+  ],
+  [
+   "Figure",
+   6,
+   "Leakage matrix: which behaviour feature group is contaminated by which label signal (specification, section 5), with the swap caveat found by the ablation. The matrix was not changed after X-27 (swap is not a primary cell): swap stays the labelled small case, never pooled and never a headline. Edge features G01 to G06 are used only in configurations A and B, never from the label signal, and are inflated by the negative sampler (X-26).",
+   [
+    "docs/PAIR_FEATURES_SPEC.md section 5",
+    "docs/DEVIATIONS.md (X-26, X-27)",
+    "results/ablation_dev_read.md (C:swap, one-group-only rows)"
+   ]
+  ],
+  [
+   "Table",
+   15,
+   "Features available per held-out configuration: A leave-one-signal-out, B leave-tier-out, C behaviour only (ten modelling cells).",
+   [
+    "results/pair_features_dev.md"
+   ]
+  ],
+  [
+   "Table",
+   16,
+   "Phases of the project in order, with their decisions, experiments, deviations and milestones.",
+   [
+    "docs/ledger/entries/",
+    "docs/PHASES.md",
+    "docs/EXPERIMENT_REGISTER.md",
+    "docs/DEVIATIONS.md",
+    "git log"
+   ]
+  ],
+  [
+   "Figure",
+   7,
+   "Project timeline from the real dates of the record. Top: commits and ledger entries per day with the phases as bands. Bottom: 9 October by the hour, when the H1 design was frozen, both confirmatory runs were made and the RQ-a work started (times of commits, tags and ledger entries).",
+   [
+    "git log and git tags (commit 117acf5)",
+    "docs/ledger/entries/",
+    "docs/PHASES.md"
+   ]
+  ],
+  [
+   "Figure",
+   8,
+   "Gates and their status on 10 Oct 2026 (green: passed; amber: partly met or informal; white: not reached).",
+   [
+    "docs/PHASES.md (Gates; D24, D37, D38)",
+    "docs/ROADMAP.md"
+   ]
+  ],
+  [
+   "Table",
+   17,
+   "Gates and their recorded status.",
+   [
+    "docs/PHASES.md"
+   ]
+  ],
+  [
+   "Figure",
+   9,
+   "Milestone status on 10 Oct 2026: M0 to M4 done; M5 and M7 in progress; M6 open; M8 to M11 not started; MX (optional and stretch) on hold.",
+   [
+    "docs/ROADMAP.md (Overview)"
+   ]
+  ],
+  [
+   "Figure",
+   10,
+   "Forward plan: milestone due dates and status on 10 Oct 2026 against the code freeze (20 Nov), the presentation (1 Dec) and the report (15 Dec). The roadmap gives due dates only, so no start dates are drawn; MX (optional and stretch, on hold, 'only if on time') has no date and is not drawn.",
+   [
+    "docs/ROADMAP.md (Overview)",
+    "docs/STATUS.md section 1"
+   ]
+  ],
+  [
+   "Table",
+   18,
+   "Milestones in detail.",
+   [
+    "docs/ROADMAP.md"
+   ]
+  ],
+  [
+   "Figure",
+   11,
+   "Decision timeline: number of decisions recorded per date, with the ranges of decision numbers and their themes. D1 to D11 are in the Word plan v2 of 2 Oct; D12 to D49 in docs/PHASES.md.",
+   [
+    "docs/PHASES.md (Decisions added since plan v2)",
+    "docs/plan-documents/Transparency_Shadow_Detailed_Plan_v2.docx (section 10)"
+   ]
+  ],
+  [
+   "Figure",
+   12,
+   "H1 (RQ-b) primary cell by window: estimate and 95% percentile-bootstrap interval, number of seed anchors, class, tier and the placebo-only minimum detectable effect (bar of half-width MDE (log) around 0). Shaded band: the declared margin log 1.25. Windows are shown side by side; no pooled estimate exists by design.",
+   [
+    "results/threshold_sweep.md",
+    "results/validation_run.md",
+    "results/locked_test_run.md",
+    "results/placebo_diagnostics.md",
+    "results/validation_prep.md",
+    "results/test_prep.md"
+   ]
+  ],
+  [
+   "Table",
+   19,
+   "The three windows side by side, as fixed in the wording document. No pooled estimate or combined test is computed (design).",
+   [
+    "docs/H1_WORDING.md",
+    "results/threshold_sweep.md",
+    "results/validation_run.md",
+    "results/locked_test_run.md"
+   ]
+  ],
+  [
+   "Figure",
+   13,
+   "The 18 events-arm and crowd-arm cells of the declared grid, one panel per window: mean log-ratio with its 95% interval. Black frame: primary cell. Dashed orange frame: interval includes 0 (on the locked test these four m = 4 cells are classed 'no difference detected, not powered for equivalence').",
+   [
+    "results/threshold_sweep.md",
+    "results/validation_run.md",
+    "results/locked_test_run.md"
+   ]
+  ],
+  [
+   "Table",
+   20,
+   "H1 stage 1, development window [E]: every cell of the grid (27 cells: 3 e x 3 arms x 3 m; the 18 events-arm and crowd-arm cells decide the tier; the loose arm is a sensitivity). n = seed anchors with placebos. Primary cell in bold.",
+   [
+    "results/threshold_sweep.md"
+   ]
+  ],
+  [
+   "Table",
+   21,
+   "H1 stage 1, validation window [C]: every cell of the grid (27 cells: 3 e x 3 arms x 3 m; the 18 events-arm and crowd-arm cells decide the tier; the loose arm is a sensitivity). n = seed anchors with placebos. Primary cell in bold.",
+   [
+    "results/validation_run.md"
+   ]
+  ],
+  [
+   "Table",
+   22,
+   "H1 stage 1, locked test window [C]: every cell of the grid (27 cells: 3 e x 3 arms x 3 m; the 18 events-arm and crowd-arm cells decide the tier; the loose arm is a sensitivity). n = seed anchors with placebos. Primary cell in bold.",
+   [
+    "results/locked_test_run.md"
+   ]
+  ],
+  [
+   "Figure",
+   14,
+   "Equivalence sensitivity curve summarised as rho_min per grid cell and window. A cell meets two-sided equivalence at 25% only if rho_min is at most 1.25; the primary cell supports 1.285 (development), 1.304 (validation) and 1.523 (locked test, where no equivalence statement is allowed because the MDE exceeds the margin).",
+   [
+    "results/threshold_sweep.md",
+    "results/validation_run.md",
+    "results/locked_test_run.md (Equivalence sensitivity curve)"
+   ]
+  ],
+  [
+   "Table",
+   23,
+   "Equivalence sensitivity at the primary cell: does the 95% interval lie inside (-log rho, +log rho)? On the locked test no equivalence statement is allowed whatever the row shows (MDE above the margin).",
+   [
+    "results/threshold_sweep.md",
+    "results/validation_run.md",
+    "results/locked_test_run.md"
+   ]
+  ],
+  [
+   "Figure",
+   15,
+   "Null-contrast calibration of the adjusted statistic (placebo-only; pseudo-seed anchors against matched placebos) in the nine (e, m) cells of the declared grid, per window: mean over draws, standard error and bootstrap false-positive rate. The grey bar marks the primary cell (15/5). The locked-test SE is about twice that of the other windows.",
+   [
+    "results/placebo_diagnostics.md",
+    "results/validation_prep.md",
+    "results/test_prep.md (section 3)"
+   ]
+  ],
+  [
+   "Table",
+   24,
+   "Null contrast and minimum detectable effect in the declared grid, per window (300 draws; false-positive rate on the first 100 draws; 5% expected). Status A for development, P for validation and the locked test. Primary cell in bold.",
+   [
+    "results/placebo_diagnostics.md",
+    "results/validation_prep.md",
+    "results/test_prep.md"
+   ]
+  ],
+  [
+   "Figure",
+   16,
+   "Pool-fit coefficients of the size-adjusted statistic (log recurrers on log events and log crowd), refit in each window. Validation is within 0.08 of development everywhere; the locked test differs by more than 0.15 in every cell (flagged; reported as a finding, cause not established).",
+   [
+    "results/locked_test_run.md (Pool-fit stability table)",
+    "results/validation_prep.md (section 4)",
+    "results/test_prep.md (section 4)"
+   ]
+  ],
+  [
+   "Table",
+   25,
+   "Pool-fit coefficients per window (status P). Validation is stable against development (largest change 0.080); the locked test is flagged in every cell. The claim of each window uses that window's own fit.",
+   [
+    "results/locked_test_run.md",
+    "results/validation_prep.md",
+    "results/test_prep.md"
+   ]
+  ],
+  [
+   "Figure",
+   17,
+   "Why the locked test is underpowered: seed anchors eligible at the primary cell and size of the placebo pool at e = 15, by window (the locked-test window is 16 days long).",
+   [
+    "results/threshold_sweep.md",
+    "results/validation_run.md",
+    "results/locked_test_run.md (section headers and fitted-coefficient lines)"
+   ]
+  ],
+  [
+   "Figure",
+   18,
+   "Primary statistic and the two secondaries at the primary cell, by window. The secondaries are reported regardless and never change the classification; the raw count alone would classify as equivalent within 25% on validation (-0.029, interval -0.148 to +0.082), a divergence that is reported, not used.",
+   [
+    "results/threshold_sweep.md",
+    "results/validation_run.md",
+    "results/locked_test_run.md"
+   ]
+  ],
+  [
+   "Table",
+   26,
+   "Size balance of seed anchors against their matched placebos at e = 15 (mean log-ratio, 95% CI). A residual crowd imbalance remains in the events arm, which is why the crowd arm is informative and why the statistic adjusts for size.",
+   [
+    "results/threshold_sweep.md",
+    "results/validation_run.md",
+    "results/locked_test_run.md"
+   ]
+  ],
+  [
+   "Table",
+   27,
+   "Well-behavedness at m = 5 by minimum anchor events e (the input of the pre-registered selection rule: zero share at most 5%, sd change at most 10%, at least 50 seed anchors). Development selected e = 15; on validation and the locked test the rule would pick e = 10, which is reported and not acted on (no re-selection).",
+   [
+    "results/placebo_diagnostics.md",
+    "results/validation_prep.md",
+    "results/test_prep.md"
+   ]
+  ],
+  [
+   "Table",
+   28,
+   "Placebo-only scaling check on development (pool anchors with at least 15 events; status P): proportional scaling would mean b1 = b2 = 1. Basis of Amendment A. No separate verify script.",
+   [
+    "results/placebo_scaling.md"
+   ]
+  ],
+  [
+   "Table",
+   29,
+   "Entry timing of seed anchors against their matched placebos (development, E).",
+   [
+    "results/gap_diagnostics.md"
+   ]
+  ],
+  [
+   "Figure",
+   19,
+   "Stage 2b specificity on the development window (E, exploratory; 70 seed anchors, halves design): the recurring group is as early before placebo anchors as before its own anchor, and every specificity interval includes 0. Not run on the confirmatory windows (X-22).",
+   [
+    "results/specificity_2b.md"
+   ]
+  ],
+  [
+   "Table",
+   30,
+   "Stage 2b specificity (development, E; 70 seed anchors, 280 event-matched placebo anchors): a general early-buyer pool, no KOL-specific group.",
+   [
+    "results/specificity_2b.md"
+   ]
+  ],
+  [
+   "Table",
+   31,
+   "Same-wallet matching (E-006, E): a wallet's later half matched among candidates from behaviour only (trained on development, evaluated on validation; wallets with 40+ tokens). A proxy for the behavioural fingerprint, not cross-wallet linking; chance for top-1 is 0.0003 among 3,000 candidates.",
+   [
+    "results/pseudopair_linkability.md"
+   ]
+  ],
+  [
+   "Figure",
+   20,
+   "Exploratory proxy test (E-007): a behaviour-only model trained on same-wallet halves of the development window, scored on signal-linked pairs of the validation window (wallets with 40+ tokens) against co-trader pairs, without filter, with the deny-list and with deny-list and template filter. The swap tier collapses after the deny-list (748 pairs to 10). This test is part of the validation window's exposure (X-01).",
+   [
+    "results/pseudopair_transfer.md",
+    "results/pseudopair_transfer_denylist.md",
+    "results/pseudopair_transfer_templates.md"
+   ]
+  ],
+  [
+   "Table",
+   32,
+   "Feature ablation of the proxy model (E-010, E; deny-list and template filter applied): trade size (SOL spent per token) carries most of the behaviour-only signal. Whether similar spend is just similar funding amounts is untested. This finding led to the size-only baseline.",
+   [
+    "results/feature_ablation.md"
+   ]
+  ],
+  [
+   "Figure",
+   21,
+   "RQ-a baselines, first development read (E, exploratory): AUC with bootstrap interval over positive components, and recall at 1% false-positive rate, per signal for the naive shared-token count, B0, A0, S0 and AS0. Positives are pairs linked by a public signal (a proxy for common control, not proven same-owner); swap is the labelled small case.",
+   [
+    "results/baselines_dev_read.md (Primary results, 10:1)"
+   ]
+  ],
+  [
+   "Table",
+   33,
+   "Baselines, primary variant (floor 5, deny-list, template filter off, 10:1; 10,000 positives and 100,000 negatives per signal), development, E. Differences are paired (best of A0, S0, AS0 minus the other score). 260,599 eligible wallets; positives available before the cap: funder 151,224, transfer 23,881, bundle 47,003, swap 11,800.",
+   [
+    "results/baselines_dev_read.md",
+    "results/b0_dev_read.md"
+   ]
+  ],
+  [
+   "Table",
+   34,
+   "AS0 AUC across the declared sensitivities (activity floors 1, 3, 5, 10 and the template filter), development, E.",
+   [
+    "results/baselines_dev_read.md"
+   ]
+  ],
+  [
+   "Figure",
+   22,
+   "B0 coverage diagnostic (E, development): the bare indicator that a B0 score exists (at least 3 shared tokens) separates the classes about as well as B0 itself, while among covered pairs B0 is at or below chance. Co-trader negatives are co-early by construction.",
+   [
+    "results/b0_covered_only.md"
+   ]
+  ],
+  [
+   "Table",
+   35,
+   "B0 coverage diagnostic (E-025, E). The first summary of B0 (\"a small signal about linkage\") was too generous and was corrected (X-15).",
+   [
+    "results/b0_covered_only.md"
+   ]
+  ],
+  [
+   "Figure",
+   23,
+   "Construction artefact of the pair sets (P, preparation; counts only): the qualifying token is excluded for 100% of the hard negatives (they are co-traders by construction) but only for part of the positives, and timing features are defined far more often for positives. This is why the co-trading-restricted evaluation is mandatory.",
+   [
+    "results/pair_features_dev.md (section 1)",
+    "results/pair_features_val.md (section 1)"
+   ]
+  ],
+  [
+   "Figure",
+   24,
+   "Share of pairs with an undefined value per pair feature (P, preparation): features that need at least 3 shared tokens are undefined for most pairs and more often for negatives; P16 is undefined for 25.6% of development positives (wallets whose only token was the qualifying token, X-24). The models handle missing values natively; nothing is imputed.",
+   [
+    "results/pair_features_dev.md (section 2)",
+    "results/pair_features_val.md (section 2)"
+   ]
+  ],
+  [
+   "Figure",
+   25,
+   "AUC of B2 (configuration C, behaviour only) and of the best label-free baseline AS0 on the same pairs, full evaluation, development and validation. Swap is shown faded: its positives share one transaction, so it is not a test of behavioural linkability (X-27).",
+   [
+    "results/model_dev_read.md",
+    "results/model_val_read.md (Full evaluation)"
+   ]
+  ],
+  [
+   "Figure",
+   26,
+   "B2 minus the best label-free baseline (always AS0) in configuration C, with paired component-bootstrap 95% intervals: development out of fold (ratio about 3:1, optimistic by grid selection, X-25) and validation hold-out (10:1; one of 3 configurations chosen on validation, X-28), full, co-trading-restricted and wallet-disjoint. Exploratory; nothing here is confirmatory; the locked test has not been used. AUPRC levels are not comparable between the windows, differences are.",
+   [
+    "results/model_dev_read.md",
+    "results/model_val_read.md"
+   ]
+  ],
+  [
+   "Table",
+   36,
+   "B1 and B2, development window, out of fold, full evaluation [E]. Optimistic (grid chosen on the reported folds); evaluated ratio about 3:1 (X-25); configurations A and B inflated (X-26); swap is construction (X-27).",
+   [
+    "results/model_dev_read.md"
+   ]
+  ],
+  [
+   "Table",
+   37,
+   "B1 and B2, development window, out of fold, co-trading-restricted evaluation [E] (positives that co-trade within 30 s on some token against all negatives).",
+   [
+    "results/model_dev_read.md"
+   ]
+  ],
+  [
+   "Table",
+   38,
+   "B1 and B2, validation hold-out, full evaluation at 10:1 [E]. One of the 3 best configurations chosen on these pairs (X-28): not a clean confirmation.",
+   [
+    "results/model_val_read.md"
+   ]
+  ],
+  [
+   "Table",
+   39,
+   "B1 and B2, validation hold-out, co-trading-restricted evaluation [E].",
+   [
+    "results/model_val_read.md"
+   ]
+  ],
+  [
+   "Table",
+   40,
+   "B1 and B2, validation hold-out, wallet-disjoint rows [E] (validation pairs with no wallet among the cell's development training wallets).",
+   [
+    "results/model_val_read.md"
+   ]
+  ],
+  [
+   "Table",
+   41,
+   "B2 hyperparameter grid: mean per-fold AUPRC of the best configurations on development, and the choice among the 3 best on validation. The three candidates differ by at most 0.01 AUPRC on validation.",
+   [
+    "results/model_dev_read.md",
+    "results/model_val_read.md"
+   ]
+  ],
+  [
+   "Figure",
+   27,
+   "B2 group ablation on the development window (E, exploratory; out of fold, hyperparameters of the best E-028 configuration fixed), configuration C, full evaluation: AUC with one feature group alone and with one group left out, next to the AS0 baseline and the full model. TIMING, LEADLAG, SLOT and EARLY are removed by the leakage matrix where the label is swap or bundle.",
+   [
+    "results/ablation_dev_read.md (Full evaluation; cells C:funder, C:transfer, C:bundle, C:swap)"
+   ]
+  ],
+  [
+   "Figure",
+   28,
+   "Near-identical behaviour by signal and class (E-029 follow-up; development; counts from the saved pair table, 10,000 positives and 100,000 negatives per signal; no verify script). 96.4% of swap positives have a near-identical hour-of-day profile against 1.5% of negatives.",
+   [
+    "results/ablation_mechanism.md"
+   ]
+  ],
+  [
+   "Table",
+   42,
+   "Near-identical behaviour by signal and class (development; counts only; no verify script).",
+   [
+    "results/ablation_mechanism.md"
+   ]
+  ],
+  [
+   "Table",
+   43,
+   "Exposure of the windows: what has been looked at, so which results can be called confirmatory.",
+   [
+    "docs/RESEARCH_PLAN.md",
+    "docs/DEVIATIONS.md"
+   ]
+  ],
+  [
+   "Table",
+   44,
+   "All deviations, corrections and disclosures (5 of type E, 8 of type L, 11 of type P, 1 of type R, 4 of type S).",
+   [
+    "docs/DEVIATIONS.md"
+   ]
+  ],
+  [
+   "Table",
+   45,
+   "Threats to validity and what is done about each.",
+   [
+    "docs/RESEARCH_PLAN.md",
+    "docs/DEVIATIONS.md",
+    "docs/ROADMAP.md"
+   ]
+  ],
+  [
+   "Table",
+   46,
+   "What each result does not show.",
+   [
+    "docs/EXPERIMENT_REGISTER.md",
+    "docs/H1_WORDING.md",
+    "docs/RQA_WORDING.md",
+    "docs/DEVIATIONS.md"
+   ]
+  ],
+  [
+   "Table",
+   47,
+   "Verify scripts: what each does and does not cover.",
+   [
+    "scripts/ (docstrings of the verify_* scripts)",
+    "results/README.md",
+    "docs/EXPERIMENT_REGISTER.md"
+   ]
+  ],
+  [
+   "Figure",
+   29,
+   "Number of logged tests: rows per log file (left) and the composition of the development exploration log by producing script (right). The development count (1,921) is the correction family for any exploratory finding; exploratory tests of 4 to 8 Oct predate the log (X-20); the first, non-reproducible B0 run left 120 rows in it (X-14).",
+   [
+    "results/exploration_log.csv",
+    "results/validation_prep_log.csv",
+    "results/validation_run_log.csv",
+    "results/test_prep_log.csv",
+    "results/test_run_log.csv",
+    "results/rqa_validation_log.csv"
+   ]
+  ],
+  [
+   "Table",
+   48,
+   "The six test logs and their row counts (one row per test; never delete rows).",
+   [
+    "results/*_log.csv"
+   ]
+  ],
+  [
+   "Table",
+   49,
+   "Provenance snapshot: code state, software versions and raw inputs.",
+   [
+    "results/provenance.md",
+    "requirements.lock.txt"
+   ]
+  ],
+  [
+   "Table",
+   50,
+   "Checksums of the derived tables (git-ignored) and of the seed registry.",
+   [
+    "results/provenance.md"
+   ]
+  ],
+  [
+   "Table",
+   51,
+   "Current state on 10 Oct 2026.",
+   [
+    "docs/STATUS.md",
+    "docs/ROADMAP.md",
+    "docs/TASKS.md"
+   ]
+  ],
+  [
+   "Table",
+   52,
+   "Tasks on the board that are not done (text of the task board).",
+   [
+    "docs/TASKS.md"
+   ]
+  ],
+  [
+   "Table",
+   53,
+   "Schedule from the roadmap.",
+   [
+    "docs/ROADMAP.md",
+    "docs/STATUS.md"
+   ]
+  ],
+  [
+   "Table",
+   54,
+   "Claim-to-evidence map.",
+   [
+    "docs/PAPER_OUTLINE.md"
+   ]
+  ],
+  [
+   "Table",
+   55,
+   "Experiment register (compact).",
+   [
+    "docs/EXPERIMENT_REGISTER.md"
+   ]
+  ],
+  [
+   "Table",
+   56,
+   "Deviations, corrections and disclosures log, full text.",
+   [
+    "docs/DEVIATIONS.md"
+   ]
+  ],
+  [
+   "Table",
+   57,
+   "Decisions D1 to D11 (plan v2, 2 Oct 2026). Several were later superseded: D5 by D14 (compute), the floor-first idea of D9 by D22.",
+   [
+    "docs/plan-documents/Transparency_Shadow_Detailed_Plan_v2.docx"
+   ]
+  ],
+  [
+   "Table",
+   58,
+   "Decisions D12 to D49 (decisions added since plan v2). Go strings are masked.",
+   [
+    "docs/PHASES.md"
+   ]
+  ],
+  [
+   "Table",
+   59,
+   "Index of result files.",
+   [
+    "results/README.md"
+   ]
+  ],
+  [
+   "Table",
+   60,
+   "Glossary.",
+   [
+    "docs/STATUS.md section 7",
+    "docs/METHODS_AND_STATISTICS.md",
+    "docs/PAIR_FEATURES_SPEC.md"
+   ]
+  ],
+  [
+   "Table",
+   61,
+   "Figure and table source list.",
+   [
+    "docs/technical_document/numbers.json"
+   ]
+  ],
+  [
+   "Table",
+   62,
+   "Discrepancies between documents and results.",
+   [
+    "see the Where column"
+   ]
+  ],
+  [
+   "Table",
+   63,
+   "Reading guide.",
+   []
+  ],
+  [
+   "Table",
+   64,
+   "Ledger entries.",
+   [
+    "docs/ledger/entries/"
+   ]
+  ],
+  [
+   "Table",
+   65,
+   "Group ablation, full evaluation: AUC (AUPRC) per variant and cell.",
+   [
+    "results/ablation_dev_read.md"
+   ]
+  ],
+  [
+   "Table",
+   66,
+   "Group ablation, restricted evaluation: AUC (AUPRC) per variant and cell.",
+   [
+    "results/ablation_dev_read.md"
+   ]
+  ]
+ ],
+ "headings": [
+  "Contents",
+  "List of figures",
+  "List of tables",
+  "Executive summary",
+  "Research questions and hypotheses",
+  "The questions and what they are not",
+  "Adversary model",
+  "Ethics position",
+  "Hypothesis register",
+  "Data and population",
+  "The MELT dataset",
+  "Evaluation windows",
+  "The linkable population and the four signals",
+  "KOL seed wallets",
+  "Deny-list and template filter",
+  "Properties of the source data that parsers must respect",
+  "Architecture and pipeline",
+  "Repository structure",
+  "Data flow",
+  "Point-in-time discipline and the lookahead audit",
+  "The record-keeping system",
+  "Methods",
+  "H1 stage 1 (RQ-b): recurrence of wallets before KOL anchors",
+  "Objects",
+  "Matching",
+  "Primary statistic (Amendment A, D29) and secondaries",
+  "Uncertainty, calibration, minimum detectable effect, equivalence",
+  "Classification, tiers and the declared grid",
+  "RQ-a: pair linking",
+  "Pairs, labels and negatives",
+  "Metrics and intervals",
+  "Baselines",
+  "Pair features and the leakage matrix",
+  "Models, folds and evaluation",
+  "Stage 2b (specificity; exploratory, development only)",
+  "Phases, milestones, decisions and timeline",
+  "Phases of the work in order",
+  "Gates",
+  "Milestones",
+  "Decisions",
+  "Results: H1 (RQ-b)",
+  "Primary cell by window",
+  "The declared grid",
+  "Equivalence and the minimum detectable effect",
+  "Calibration: the null contrast",
+  "Pool-fit stability",
+  "Secondaries and size balance",
+  "Parameter selection (placebo-only)",
+  "Diagnostics of the deficit (development, exploratory)",
+  "Earlier exploratory H1 probes (superseded or descriptive)",
+  "Results: RQ-a",
+  "Exploratory proxy tests (7 to 9 Oct)",
+  "Baselines: naive, B0, A0, S0, AS0 (development, exploratory)",
+  "B0 is a coverage effect",
+  "Pair-feature descriptives and construction artefacts (preparation)",
+  "B1 and B2 against the best label-free baseline",
+  "The grid choice",
+  "Group ablation and the near-identical-behaviour mechanism check",
+  "Artefacts, deviations, limitations and exposure",
+  "Exposure of each window",
+  "Deviations, errors and process lapses",
+  "Threats to validity",
+  "What each result does not show",
+  "Verification and reproducibility",
+  "Verify scripts and their coverage",
+  "Negative controls, replays, seeds and guards",
+  "Logs",
+  "Provenance",
+  "Clean-checkout status",
+  "Current state and next steps",
+  "Done, in progress, to do",
+  "Open decisions for Walker, one by one",
+  "Review status (Ninad)",
+  "Open tasks",
+  "Schedule to the presentation and the report",
+  "Risks and what would change the plan",
+  "Claim-to-evidence map",
+  "Appendix A. Experiment register",
+  "Appendix B. Deviations (full)",
+  "Appendix C. Decisions (full)",
+  "Appendix D. Results-file index",
+  "Appendix E. Glossary",
+  "Appendix F. Figure and table source list",
+  "Appendix G. Discrepancies found",
+  "Appendix H. Gaps",
+  "Appendix I. Reading guide",
+  "Appendix J. Ledger entries",
+  "Appendix K. Group ablation, all cells"
+ ],
+ "heading_numbers": [
+  "1",
+  "2",
+  "2.1",
+  "2.2",
+  "2.3",
+  "2.4",
+  "3",
+  "3.1",
+  "3.2",
+  "3.3",
+  "3.4",
+  "3.5",
+  "3.6",
+  "4",
+  "4.1",
+  "4.2",
+  "4.3",
+  "4.4",
+  "5",
+  "5.1",
+  "5.1.1",
+  "5.1.2",
+  "5.1.3",
+  "5.1.4",
+  "5.1.5",
+  "5.2",
+  "5.2.1",
+  "5.2.2",
+  "5.2.3",
+  "5.2.4",
+  "5.2.5",
+  "5.3",
+  "6",
+  "6.1",
+  "6.2",
+  "6.3",
+  "6.4",
+  "7",
+  "7.1",
+  "7.2",
+  "7.3",
+  "7.4",
+  "7.5",
+  "7.6",
+  "7.7",
+  "7.8",
+  "7.9",
+  "8",
+  "8.1",
+  "8.2",
+  "8.2.1",
+  "8.3",
+  "8.4",
+  "8.5",
+  "8.6",
+  "9",
+  "9.1",
+  "9.2",
+  "9.3",
+  "9.4",
+  "10",
+  "10.1",
+  "10.2",
+  "10.3",
+  "10.4",
+  "10.5",
+  "11",
+  "11.1",
+  "11.2",
+  "11.3",
+  "11.4",
+  "11.5",
+  "11.6",
+  "12"
+ ]
+}

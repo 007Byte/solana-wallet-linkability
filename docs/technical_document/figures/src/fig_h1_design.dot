@@ -1,0 +1,18 @@
+digraph G {
+rankdir=TB;
+graph [fontname="Helvetica", fontsize=11, nodesep=0.22, ranksep=0.32, bgcolor="white", pad=0.1];
+node [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f1f0ec", color="#52514e", penwidth=0.8, margin="0.10,0.06"];
+edge [fontname="Helvetica", fontsize=9, color="#52514e", arrowsize=0.7, penwidth=0.8];
+
+a [label="Seed anchors\nseed (KOL) wallets with >= 20 tokens first bought in the window,\n>= e events, crowd > 0"];
+p [label="Placebo pool and matching\nnon-seed, non-deny-listed wallets with the same floors;\nup to 4 placebos per anchor from its bin cell\n(tokens decile x events decile x entry-rank quintile; crowd quintile as robustness arm)"];
+r [label="Outcome: recurrers R(m)\ncandidates whose first buy is strictly before the anchor on >= m events"];
+s [label="Primary statistic (Amendment A, D29)\nresidual of log(R + 0.5) on log events and log crowd, fitted on the pool only,\nrefit in every window; d = anchor residual - mean placebo residual; D = mean d", fillcolor="#cfe0f5"];
+n [label="Null calibration (placebo-only)\npseudo-seed draws -> mean (bias), SE, false-positive rate,\nMDE = 2.8 x SE; equivalence allowed only if MDE <= log 1.25"];
+b [label="Percentile bootstrap over seed anchors\n2,000 resamples, seed = CRC32 of the cell name"];
+c [label="Cell class: excess | deficit | equivalent within 25% | inconclusive\n(locked test: 'no difference detected, not powered for equivalence')"];
+t [label="Tier over the declared grid (e in 10/15/20, m in 4/5/6; events and crowd arms: 18 cells)\nstrong | partial | none; robust or grid-dependent\none primary test per window: e = 15, m = 5, events arm", fillcolor="#cfe0f5"];
+o [label="Observed on validation (C): -0.193 (-0.265, -0.125), n = 83 seed anchors\nclass deficit, tier none, robust"];
+st [label="Stages 2 (group consistency), 3 (lead time), 2b (specificity)\nrun only if the tier is strong or partial: NOT RUN on confirmatory windows (X-22)", style="rounded,filled,dashed", fillcolor="#ffffff"];
+a -> p -> r -> s -> b -> c -> t -> o; n -> c [label="rule 6 (i)"]; s -> n [style=dashed]; t -> st [label="only if strong / partial", style=dashed];
+}

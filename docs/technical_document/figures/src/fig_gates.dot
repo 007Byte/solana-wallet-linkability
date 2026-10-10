@@ -1,0 +1,16 @@
+digraph G {
+rankdir=TB;
+graph [fontname="Helvetica", fontsize=11, nodesep=0.22, ranksep=0.32, bgcolor="white", pad=0.1];
+node [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f1f0ec", color="#52514e", penwidth=0.8, margin="0.10,0.06"];
+edge [fontname="Helvetica", fontsize=9, color="#52514e", arrowsize=0.7, penwidth=0.8];
+
+node [width=1.9];
+g0 [label="G0\nspec and pre-registration\nagreed by both\n\nTreated as agreed informally\n(D24); initials blank", fillcolor="#fff3d6"];
+g1 [label="G1\nlookahead audit passes\n\nPASSES on synthetic and on\nreal data (dev, val); builders only", fillcolor="#d7f0e5"];
+gk [label="G-KOL\n>= 30 seed wallets with\n100+ swaps and 50+ tokens\n\nGO recorded (D38)", fillcolor="#d7f0e5"];
+gh [label="G-H1\nlocked test once; H1 outcome and\nRQ-a numbers reported\n\nH1 part DONE (D37);\nRQ-a part NOT done", fillcolor="#fff3d6"];
+g5 [label="G5 (stretch only)\ncompute budget for the\nlanguage-model work\n\nNot reached", fillcolor="#ffffff", style="rounded,filled,dashed"];
+gf [label="G-FREEZE (20 Nov)\nevery reported number regenerates\nfrom a clean checkout\n\nNot started (M10)", fillcolor="#ffffff"];
+{rank=same; g0; g1; gk;} {rank=same; gh; g5; gf;}
+g0 -> g1 -> gk; gk -> gh; gh -> g5 [style=dashed]; g5 -> gf [style=dashed]; gh -> gf [constraint=false];
+}

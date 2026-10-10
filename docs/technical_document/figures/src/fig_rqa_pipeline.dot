@@ -1,0 +1,19 @@
+digraph G {
+rankdir=TB;
+graph [fontname="Helvetica", fontsize=11, nodesep=0.22, ranksep=0.32, bgcolor="white", pad=0.1];
+node [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f1f0ec", color="#52514e", penwidth=0.8, margin="0.10,0.06"];
+edge [fontname="Helvetica", fontsize=9, color="#52514e", arrowsize=0.7, penwidth=0.8];
+
+pos [label="Positives: pairs linked by a public signal\nfunder, transfer, bundle; swap = labelled small case\n(a PROXY for common control; capped at 10,000 per signal)"];
+neg [label="Hard negatives: co-trader pairs\nsame token, first buys within 30 s, linked by no signal\n10:1 (and 100:1), stratified by activity decile of the less active wallet"];
+ft [label="Pair features (PAIR_FEATURES_SPEC.md, written first)\n30 behaviour features P01-P30 in 9 groups + 6 edge features G01-G06\nqualifying token excluded by one symmetric rule", fillcolor="#cfe0f5"];
+lk [label="Leakage matrix and held-out configurations\nA leave-one-signal-out | B leave-tier-out | C behaviour only\n(10 modelling cells; edge features inflated in A and B, X-26)"];
+bl [label="Label-free bar: best of A0, S0, AS0\n(plus naive count and B0)"];
+m [label="B1 graph heuristic; B2 histogram gradient boosting\ndeclared grid of 16 configurations", fillcolor="#cfe0f5"];
+dv [label="Development read (E, out of fold)\n3 wallet-disjoint folds, straddling pairs dropped (ratio about 3:1, X-25)\nbest 3 configurations by mean AUPRC (optimistic)"];
+ab [label="Group ablation (E, development)\nleave-one-group-out and one-group-only\nswap contaminated by construction (X-27)"];
+vl [label="Validation hold-out (E)\ntrained on all development pairs; one of the 3 chosen on validation (X-28)\nfull, co-trading-restricted and wallet-disjoint rows at 10:1"];
+lt [label="Locked test for RQ-a: NOT YET RUN\nneeds its own tagged, go-guarded protocol (milestone M8)\nand Walker's open decisions", style="rounded,filled,dashed", fillcolor="#ffffff"];
+pos -> ft; neg -> ft; ft -> lk -> m; bl -> dv [style=dashed, label="compared on the same pairs"]; m -> dv -> ab -> vl -> lt [style=dashed];
+dv -> vl;
+}

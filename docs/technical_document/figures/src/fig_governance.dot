@@ -1,0 +1,18 @@
+digraph G {
+rankdir=TB;
+graph [fontname="Helvetica", fontsize=11, nodesep=0.22, ranksep=0.32, bgcolor="white", pad=0.1];
+node [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f1f0ec", color="#52514e", penwidth=0.8, margin="0.10,0.06"];
+edge [fontname="Helvetica", fontsize=9, color="#52514e", arrowsize=0.7, penwidth=0.8];
+
+p [label="1 Propose\nregister entry opened (status proposed): question,\nwhy, what each outcome would mean, class C / E / A / P"];
+q [label="2 Pre-register (confirmatory) or label exploratory\ndesign committed, pushed and tagged before the run"];
+i [label="3 Implement and test\nunit tests, deterministic seeds, verify script written"];
+r [label="4 Run\nevery test appended to a CSV log;\nconfirmatory runs need a go string, refuse a second logged run\nand refuse to overwrite", fillcolor="#cfe0f5"];
+v [label="5 Verify\nindependent verify_* script passes and was shown to fail on corrupted input;\nits boundary is written down"];
+d [label="6 Record, same day\nregister entry completed; DEVIATIONS (X-nn); PHASES (D-nn);\nledger entry; results/README; STATUS; ROADMAP; PAPER_OUTLINE", fillcolor="#cfe0f5"];
+w [label="7 Review by the second reader\n(pending for all entries, X-21)", style="rounded,filled,dashed", fillcolor="#ffffff"];
+t [label="tests/test_docs_in_sync.py, test_record_keeping.py,\ntest_results_index.py, test_validation_guard.py\nfail when the documents and the records disagree"];
+g [label="Git tags freeze a design:\npre-minactivity, prereg-frozen,\nvalidation-protocol, locked-test-protocol"];
+p -> q -> i -> r -> v -> d -> w; d -> p [label="next experiment", style=dashed, constraint=false];
+g -> q [style=dashed]; t -> d [style=dashed];
+}

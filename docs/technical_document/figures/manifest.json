@@ -1,0 +1,403 @@
+{
+ "fig_pipeline": {
+  "file": "figures/fig_pipeline.png",
+  "caption": "End-to-end data and analysis pipeline, as built in the repository (planned modules such as the per-candidate null model, eval/metrics.py, llm/ and a one-command pipeline are not drawn because they do not exist).",
+  "sources": [
+   "CLAUDE.md (repo map)",
+   "src/wallet_linking/",
+   "scripts/",
+   "results/dataset_summary.md",
+   "results/*_log.csv"
+  ],
+  "alt": "Flow chart: MELT raw data to Parquet, PnL and edge tables, deny-list and template filter and the private seed registry feed the evaluation windows; an H1 branch and an RQ-a branch produce result files and logs, which the verify scripts check before the record documents are updated.",
+  "landscape": false,
+  "width_in": 6.3,
+  "kind": "diagram",
+  "generator": "figures/src/fig_pipeline.dot (written by make_figures.py)"
+ },
+ "fig_windows_exposure": {
+  "file": "figures/fig_windows_exposure.png",
+  "caption": "Evaluation windows and their exposure. Top: the three windows on event time with the dates of the leaderboard snapshots (all post-date the development and validation windows, X-18). Bottom: the exposure table, text as in the research plan.",
+  "sources": [
+   "src/wallet_linking/eval/splits.py",
+   "docs/RESEARCH_PLAN.md section 6",
+   "docs/DATA_SOURCES.md",
+   "docs/DEVIATIONS.md (X-01, X-02, X-18, X-28)"
+  ],
+  "alt": "Timeline of the development, validation and locked-test windows from December 2024 to March 2025 with snapshot dates, above a table stating what was inspected in each window before and after the design was frozen.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_h1_design": {
+  "file": "figures/fig_h1_design.png",
+  "caption": "H1 (RQ-b) stage 1 design: anchors, placebos, size-adjusted statistic, null calibration, classification and the conditional stages.",
+  "sources": [
+   "docs/METHODS_AND_STATISTICS.md section 2",
+   "docs/PREREGISTRATION.md",
+   "docs/VALIDATION_RUN_PROTOCOL.md",
+   "results/validation_run.md",
+   "docs/DEVIATIONS.md (X-22)"
+  ],
+  "alt": "Flow chart of the H1 design from seed anchors and matched placebos through the recurrer count, the placebo-fitted size-adjusted residual, the bootstrap, the cell class and the tier, with the null calibration feeding the equivalence rule and the conditional stages not run.",
+  "landscape": false,
+  "width_in": 6.0,
+  "kind": "diagram",
+  "generator": "figures/src/fig_h1_design.dot (written by make_figures.py)"
+ },
+ "fig_rqa_pipeline": {
+  "file": "figures/fig_rqa_pipeline.png",
+  "caption": "RQ-a pipeline: pair sets, features and leakage matrix, configurations, models, development read out of fold, ablation, validation hold-out; the locked test has not been used.",
+  "sources": [
+   "docs/PAIR_FEATURES_SPEC.md",
+   "docs/METHODS_AND_STATISTICS.md section 4",
+   "results/model_dev_read.md",
+   "results/model_val_read.md",
+   "docs/DEVIATIONS.md (X-25 to X-28)"
+  ],
+  "alt": "Flow chart of the RQ-a pipeline from positives and hard negatives to pair features, the leakage matrix and configurations A, B, C, the models B1 and B2, the development read, the ablation and the validation hold-out, ending in a dashed box for the locked test that has not been run.",
+  "landscape": false,
+  "width_in": 6.0,
+  "kind": "diagram",
+  "generator": "figures/src/fig_rqa_pipeline.dot (written by make_figures.py)"
+ },
+ "fig_governance": {
+  "file": "figures/fig_governance.png",
+  "caption": "Record-keeping and governance loop that every test follows (adopted D43; the after-every-task rule was added on 10 Oct, D49).",
+  "sources": [
+   "docs/RECORD_KEEPING_STANDARD.md section 2",
+   "CLAUDE.md",
+   "docs/STATUS.md section 4",
+   "tests/"
+  ],
+  "alt": "Loop diagram of the experiment lifecycle: propose, pre-register or label exploratory, implement, run with logs and guards, verify, record the same day, review; git tags and consistency tests support the loop.",
+  "landscape": false,
+  "width_in": 5.6,
+  "kind": "diagram",
+  "generator": "figures/src/fig_governance.dot (written by make_figures.py)"
+ },
+ "fig_leakage_matrix": {
+  "file": "figures/fig_leakage_matrix.png",
+  "caption": "Leakage matrix: which behaviour feature group is contaminated by which label signal (specification, section 5), with the swap caveat found by the ablation. The matrix was not changed after X-27 (swap is not a primary cell): swap stays the labelled small case, never pooled and never a headline. Edge features G01 to G06 are used only in configurations A and B, never from the label signal, and are inflated by the negative sampler (X-26).",
+  "sources": [
+   "docs/PAIR_FEATURES_SPEC.md section 5",
+   "docs/DEVIATIONS.md (X-26, X-27)",
+   "results/ablation_dev_read.md (C:swap, one-group-only rows)"
+  ],
+  "alt": "Coloured grid of nine feature groups by four label signals. Timing, lead-lag, same-slot and early-entry groups are contaminated by swap and bundle and removed; all groups are clean for transfer and funder; the five groups listed clean for swap are hatched because each alone separates swap positives with AUC of at least 0.985.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_gates": {
+  "file": "figures/fig_gates.png",
+  "caption": "Gates and their status on 10 Oct 2026 (green: passed; amber: partly met or informal; white: not reached).",
+  "sources": [
+   "docs/PHASES.md (Gates; D24, D37, D38)",
+   "docs/ROADMAP.md"
+  ],
+  "alt": "Flow of the project gates G0, G1, G-KOL, G-H1, G5 and G-FREEZE with their status: G1 and G-KOL passed, G0 informal, G-H1 done for H1 only, G5 and G-FREEZE not reached.",
+  "landscape": false,
+  "width_in": 6.3,
+  "kind": "diagram",
+  "generator": "figures/src/fig_gates.dot (written by make_figures.py)"
+ },
+ "fig_timeline_project": {
+  "file": "figures/fig_timeline_project.png",
+  "caption": "Project timeline from the real dates of the record. Top: commits and ledger entries per day with the phases as bands. Bottom: 9 October by the hour, when the H1 design was frozen, both confirmatory runs were made and the RQ-a work started (times of commits, tags and ledger entries).",
+  "sources": [
+   "git log and git tags (commit 117acf5)",
+   "docs/ledger/entries/",
+   "docs/PHASES.md"
+  ],
+  "alt": "Two-panel timeline. The upper panel shows counts of commits and ledger entries per day from 2 to 10 October 2026, most of them on 9 October. The lower panel lists the events of 9 October in time order, including four git tags, the validation run and the locked-test run.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_forward_plan": {
+  "file": "figures/fig_forward_plan.png",
+  "caption": "Forward plan: milestone due dates and status on 10 Oct 2026 against the code freeze (20 Nov), the presentation (1 Dec) and the report (15 Dec). The roadmap gives due dates only, so no start dates are drawn; MX (optional and stretch, on hold, 'only if on time') has no date and is not drawn.",
+  "sources": [
+   "docs/ROADMAP.md (Overview)",
+   "docs/STATUS.md section 1"
+  ],
+  "alt": "Chart of milestones M0 to M11 as markers at their due dates between 9 October and 15 December 2026, coloured by status: M0 to M4 done, M5 and M7 in progress, M6 open, M8 to M11 not started.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_decisions_timeline": {
+  "file": "figures/fig_decisions_timeline.png",
+  "caption": "Decision timeline: number of decisions recorded per date, with the ranges of decision numbers and their themes. D1 to D11 are in the Word plan v2 of 2 Oct; D12 to D49 in docs/PHASES.md.",
+  "sources": [
+   "docs/PHASES.md (Decisions added since plan v2)",
+   "docs/plan-documents/Transparency_Shadow_Detailed_Plan_v2.docx (section 10)"
+  ],
+  "alt": "Bar chart of decisions per date: eleven on 2 October in plan v2, four on 4 October, one on 7 October, thirty-one on 9 October and two on 10 October 2026.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_milestones": {
+  "file": "figures/fig_milestones.png",
+  "caption": "Milestone status on 10 Oct 2026: M0 to M4 done; M5 and M7 in progress; M6 open; M8 to M11 not started; MX (optional and stretch) on hold.",
+  "sources": [
+   "docs/ROADMAP.md (Overview)"
+  ],
+  "alt": "Stacked bar of thirteen milestones by status: five done, two in progress, one open, four not started and one on hold.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_h1_primary": {
+  "file": "figures/fig_h1_primary.png",
+  "caption": "H1 (RQ-b) primary cell by window: estimate and 95% percentile-bootstrap interval, number of seed anchors, class, tier and the placebo-only minimum detectable effect (bar of half-width MDE (log) around 0). Shaded band: the declared margin log 1.25. Windows are shown side by side; no pooled estimate exists by design.",
+  "sources": [
+   "results/threshold_sweep.md",
+   "results/validation_run.md",
+   "results/locked_test_run.md",
+   "results/placebo_diagnostics.md",
+   "results/validation_prep.md",
+   "results/test_prep.md"
+  ],
+  "alt": "Interval plot of the H1 primary cell: development minus 0.181, validation minus 0.193, locked test minus 0.230, each with its interval below zero; the locked-test interval is wide and its minimum detectable effect exceeds the 1.25 margin.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_h1_grid": {
+  "file": "figures/fig_h1_grid.png",
+  "caption": "The 18 events-arm and crowd-arm cells of the declared grid, one panel per window: mean log-ratio with its 95% interval. Black frame: primary cell. Dashed orange frame: interval includes 0 (on the locked test these four m = 4 cells are classed 'no difference detected, not powered for equivalence').",
+  "sources": [
+   "results/threshold_sweep.md",
+   "results/validation_run.md",
+   "results/locked_test_run.md"
+  ],
+  "alt": "Three heat maps of the 18 grid cells. All cells are negative in every window; development and validation have every interval below zero, the locked test has four m equals 4 cells whose intervals include zero.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_h1_equivalence": {
+  "file": "figures/fig_h1_equivalence.png",
+  "caption": "Equivalence sensitivity curve summarised as rho_min per grid cell and window. A cell meets two-sided equivalence at 25% only if rho_min is at most 1.25; the primary cell supports 1.285 (development), 1.304 (validation) and 1.523 (locked test, where no equivalence statement is allowed because the MDE exceeds the margin).",
+  "sources": [
+   "results/threshold_sweep.md",
+   "results/validation_run.md",
+   "results/locked_test_run.md (Equivalence sensitivity curve)"
+  ],
+  "alt": "Dot plot of rho_min for the 18 grid cells in three windows. Development and validation cells cluster around the declared margin of 1.25; every locked-test cell lies above it, most of them far above.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_h1_secondaries": {
+  "file": "figures/fig_h1_secondaries.png",
+  "caption": "Primary statistic and the two secondaries at the primary cell, by window. The secondaries are reported regardless and never change the classification; the raw count alone would classify as equivalent within 25% on validation (-0.029, interval -0.148 to +0.082), a divergence that is reported, not used.",
+  "sources": [
+   "results/threshold_sweep.md",
+   "results/validation_run.md",
+   "results/locked_test_run.md"
+  ],
+  "alt": "Interval plot of three statistics in three windows. The adjusted and per-slot statistics are negative with intervals below zero in every window; the raw count is near zero with intervals that include zero.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_h1_null": {
+  "file": "figures/fig_h1_null.png",
+  "caption": "Null-contrast calibration of the adjusted statistic (placebo-only; pseudo-seed anchors against matched placebos) in the nine (e, m) cells of the declared grid, per window: mean over draws, standard error and bootstrap false-positive rate. The grey bar marks the primary cell (15/5). The locked-test SE is about twice that of the other windows.",
+  "sources": [
+   "results/placebo_diagnostics.md",
+   "results/validation_prep.md",
+   "results/test_prep.md (section 3)"
+  ],
+  "alt": "Three line panels. Null means stay close to zero in all windows; the standard errors of the locked test are about twice those of development and validation; false-positive rates scatter around the expected 5 percent.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_h1_fit": {
+  "file": "figures/fig_h1_fit.png",
+  "caption": "Pool-fit coefficients of the size-adjusted statistic (log recurrers on log events and log crowd), refit in each window. Validation is within 0.08 of development everywhere; the locked test differs by more than 0.15 in every cell (flagged; reported as a finding, cause not established).",
+  "sources": [
+   "results/locked_test_run.md (Pool-fit stability table)",
+   "results/validation_prep.md (section 4)",
+   "results/test_prep.md (section 4)"
+  ],
+  "alt": "Two line panels of regression slopes per grid cell. The events slope is lowest on development, slightly higher on validation and clearly higher on the locked test; the crowd slope is similar on development and validation and much lower on the locked test.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_h1_power": {
+  "file": "figures/fig_h1_power.png",
+  "caption": "Why the locked test is underpowered: seed anchors eligible at the primary cell and size of the placebo pool at e = 15, by window (the locked-test window is 16 days long).",
+  "sources": [
+   "results/threshold_sweep.md",
+   "results/validation_run.md",
+   "results/locked_test_run.md (section headers and fitted-coefficient lines)"
+  ],
+  "alt": "Two bar charts: seed anchors 70, 83 and 49 and pool anchors 10,131, 9,851 and 2,087 for the development, validation and locked-test windows.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_h1_stage2b": {
+  "file": "figures/fig_h1_stage2b.png",
+  "caption": "Stage 2b specificity on the development window (E, exploratory; 70 seed anchors, halves design): the recurring group is as early before placebo anchors as before its own anchor, and every specificity interval includes 0. Not run on the confirmatory windows (X-22).",
+  "sources": [
+   "results/specificity_2b.md"
+  ],
+  "alt": "Two panels. Left: before-shares of about 0.65 to 0.69 for own, other-seed and placebo anchors, nearly identical. Right: differences own minus other and own minus placebo, all with intervals that include zero.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_rqa_transfer": {
+  "file": "figures/fig_rqa_transfer.png",
+  "caption": "Exploratory proxy test (E-007): a behaviour-only model trained on same-wallet halves of the development window, scored on signal-linked pairs of the validation window (wallets with 40+ tokens) against co-trader pairs, without filter, with the deny-list and with deny-list and template filter. The swap tier collapses after the deny-list (748 pairs to 10). This test is part of the validation window's exposure (X-01).",
+  "sources": [
+   "results/pseudopair_transfer.md",
+   "results/pseudopair_transfer_denylist.md",
+   "results/pseudopair_transfer_templates.md"
+  ],
+  "alt": "Interval plot: funder AUC 0.940, 0.940, 0.921; transfer 0.790, 0.805, 0.798; bundle 0.659, 0.771, 0.783 for the three variants; swap 0.681 without filter and not evaluated afterwards.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_rqa_baselines": {
+  "file": "figures/fig_rqa_baselines.png",
+  "caption": "RQ-a baselines, first development read (E, exploratory): AUC with bootstrap interval over positive components, and recall at 1% false-positive rate, per signal for the naive shared-token count, B0, A0, S0 and AS0. Positives are pairs linked by a public signal (a proxy for common control, not proven same-owner); swap is the labelled small case.",
+  "sources": [
+   "results/baselines_dev_read.md (Primary results, 10:1)"
+  ],
+  "alt": "Dot plots per signal. AS0 has the highest AUC for every signal (0.909 funder, 0.812 transfer, 0.781 bundle, 0.977 swap); B0 and the naive count lie between 0.52 and 0.65. Recall at 1 percent false-positive rate is 0.15 to 0.33 for AS0 and at most 0.11 for B0.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_rqa_b0_coverage": {
+  "file": "figures/fig_rqa_b0_coverage.png",
+  "caption": "B0 coverage diagnostic (E, development): the bare indicator that a B0 score exists (at least 3 shared tokens) separates the classes about as well as B0 itself, while among covered pairs B0 is at or below chance. Co-trader negatives are co-early by construction.",
+  "sources": [
+   "results/b0_covered_only.md"
+  ],
+  "alt": "Dot plot per signal: the defined-indicator AUC is 0.57 to 0.65; B0 among covered pairs is 0.25 funder, 0.42 transfer, 0.46 bundle and 0.47 swap; the naive count among covered pairs is 0.52 to 0.70.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_rqa_artefacts": {
+  "file": "figures/fig_rqa_artefacts.png",
+  "caption": "Construction artefact of the pair sets (P, preparation; counts only): the qualifying token is excluded for 100% of the hard negatives (they are co-traders by construction) but only for part of the positives, and timing features are defined far more often for positives. This is why the co-trading-restricted evaluation is mandatory.",
+  "sources": [
+   "results/pair_features_dev.md (section 1)",
+   "results/pair_features_val.md (section 1)"
+  ],
+  "alt": "Bar charts by signal for development and validation. Qualifying token excluded for positives: 57.8, 73.8, 76.8 and 98.9 percent on development and 49.5, 60.9, 86.2 and 96.5 percent on validation; negatives 100 percent. Timing features defined for 19 to 70 percent of positives and 4 to 35 percent of negatives.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_rqa_undefined": {
+  "file": "figures/fig_rqa_undefined.png",
+  "caption": "Share of pairs with an undefined value per pair feature (P, preparation): features that need at least 3 shared tokens are undefined for most pairs and more often for negatives; P16 is undefined for 25.6% of development positives (wallets whose only token was the qualifying token, X-24). The models handle missing values natively; nothing is imputed.",
+  "sources": [
+   "results/pair_features_dev.md (section 2)",
+   "results/pair_features_val.md (section 2)"
+  ],
+  "alt": "Grouped bar chart of undefined shares for P16, the timing features, the two lead-lag features and P26, for positives and negatives on development and validation. Timing features are undefined for 61.8 percent of development positives and 83.7 percent of negatives.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_rqa_b2_levels": {
+  "file": "figures/fig_rqa_b2_levels.png",
+  "caption": "AUC of B2 (configuration C, behaviour only) and of the best label-free baseline AS0 on the same pairs, full evaluation, development and validation. Swap is shown faded: its positives share one transaction, so it is not a test of behavioural linkability (X-27).",
+  "sources": [
+   "results/model_dev_read.md",
+   "results/model_val_read.md (Full evaluation)"
+  ],
+  "alt": "Dumbbell plots. Development: AS0 0.908, 0.806, 0.778, 0.978 against B2 0.966, 0.959, 0.871, 0.999. Validation: AS0 0.884, 0.739, 0.873, 0.949 against B2 0.965, 0.966, 0.962, 0.995, for funder, transfer, bundle, swap.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_rqa_b2_diff": {
+  "file": "figures/fig_rqa_b2_diff.png",
+  "caption": "B2 minus the best label-free baseline (always AS0) in configuration C, with paired component-bootstrap 95% intervals: development out of fold (ratio about 3:1, optimistic by grid selection, X-25) and validation hold-out (10:1; one of 3 configurations chosen on validation, X-28), full, co-trading-restricted and wallet-disjoint. Exploratory; nothing here is confirmatory; the locked test has not been used. AUPRC levels are not comparable between the windows, differences are.",
+  "sources": [
+   "results/model_dev_read.md",
+   "results/model_val_read.md"
+  ],
+  "alt": "Interval plots of the AUPRC and AUC differences for funder, transfer, bundle and swap in five evaluations. All intervals lie above zero; validation full AUPRC differences are plus 0.334 funder, plus 0.406 transfer and plus 0.306 bundle.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_rqa_ablation": {
+  "file": "figures/fig_rqa_ablation.png",
+  "caption": "B2 group ablation on the development window (E, exploratory; out of fold, hyperparameters of the best E-028 configuration fixed), configuration C, full evaluation: AUC with one feature group alone and with one group left out, next to the AS0 baseline and the full model. TIMING, LEADLAG, SLOT and EARLY are removed by the leakage matrix where the label is swap or bundle.",
+  "sources": [
+   "results/ablation_dev_read.md (Full evaluation; cells C:funder, C:transfer, C:bundle, C:swap)"
+  ],
+  "alt": "Two heat maps of AUC per cell and feature group. For funder and transfer, leaving any one group out costs at most about 0.03; SIZE alone reaches 0.933 and 0.910. For bundle, SIZE alone gives 0.855 and without SIZE the AUC is 0.783. For swap every group alone gives at least 0.985.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_rqa_mechanism": {
+  "file": "figures/fig_rqa_mechanism.png",
+  "caption": "Near-identical behaviour by signal and class (E-029 follow-up; development; counts from the saved pair table, 10,000 positives and 100,000 negatives per signal; no verify script). 96.4% of swap positives have a near-identical hour-of-day profile against 1.5% of negatives.",
+  "sources": [
+   "results/ablation_mechanism.md"
+  ],
+  "alt": "Three bar panels of the share of pairs that are near-identical on one feature. Positives: same spend dispersion 33.5, 6.3, 30.8 and 71.3 percent; same activity 22.6, 7.8, 22.2 and 45.6 percent; hour-of-day cosine above 0.999 46.5, 35.1, 42.0 and 96.4 percent, for funder, transfer, bundle and swap. Negatives are about 1 to 2 percent throughout.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ },
+ "fig_logs": {
+  "file": "figures/fig_logs.png",
+  "caption": "Number of logged tests: rows per log file (left) and the composition of the development exploration log by producing script (right). The development count (1,921) is the correction family for any exploratory finding; exploratory tests of 4 to 8 Oct predate the log (X-20); the first, non-reproducible B0 run left 120 rows in it (X-14).",
+  "sources": [
+   "results/exploration_log.csv",
+   "results/validation_prep_log.csv",
+   "results/validation_run_log.csv",
+   "results/test_prep_log.csv",
+   "results/test_run_log.csv",
+   "results/rqa_validation_log.csv"
+  ],
+  "alt": "Two bar charts. Rows per log: exploration 1,921; validation preparation 102; validation run 118; test preparation 102; test run 118; RQ-a validation 84. The development log is made up of 693 sweep rows, 225 placebo-diagnostic rows, 21 diagnostic rows and 982 RQ-a rows.",
+  "landscape": false,
+  "width_in": 6.5,
+  "kind": "chart",
+  "generator": "figures/make_figures.py"
+ }
+}
