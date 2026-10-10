@@ -20,12 +20,13 @@ TEST_PREP_LOG_PATH = config.REPO_ROOT / "results" / "test_prep_log.csv"   # plac
 VAL_LOG_PATH = config.REPO_ROOT / "results" / "validation_prep_log.csv"   # placebo-only and size-only preparation on the validation window (D32)
 RQA_VAL_LOG_PATH = config.REPO_ROOT / "results" / "rqa_validation_log.csv"   # RQ-a model reads on the validation window (E-028 step 2; exploratory hold-out, never the locked test)
 RQA_TEST_PREP_LOG_PATH = config.REPO_ROOT / "results" / "rqa_test_prep_log.csv"   # RQ-a locked-test preparation: labels and counts only, no score (E-033)
+RQA_TEST_RUN_LOG_PATH = config.REPO_ROOT / "results" / "rqa_test_run_log.csv"   # the single RQ-a locked-test run (docs/RQA_LOCKED_TEST_PROTOCOL.md, E-034)
 FIELDS = ["when_utc", "script", "window", "test", "params", "result"]
 
 
 def log_test(script: str, window: str, test: str, params: dict, result: dict, path: Path = LOG_PATH) -> None:
     """Append one test. The exploration log takes the development window only; the validation-preparation log (VAL_LOG_PATH) also takes 'val'. Never 'test'."""
-    allowed = {"test"} if Path(path) in (TEST_PREP_LOG_PATH, TEST_RUN_LOG_PATH, RQA_TEST_PREP_LOG_PATH) else {"val"} if Path(path) in (VAL_RUN_LOG_PATH, RQA_VAL_LOG_PATH) else ({"dev", "val"} if Path(path) == VAL_LOG_PATH else {"dev"})
+    allowed = {"test"} if Path(path) in (TEST_PREP_LOG_PATH, TEST_RUN_LOG_PATH, RQA_TEST_PREP_LOG_PATH, RQA_TEST_RUN_LOG_PATH) else {"val"} if Path(path) in (VAL_RUN_LOG_PATH, RQA_VAL_LOG_PATH) else ({"dev", "val"} if Path(path) == VAL_LOG_PATH else {"dev"})
     if window not in allowed:
         raise ValueError(f"window {window!r} is not allowed in {Path(path).name} (allowed: {sorted(allowed)})")
     path.parent.mkdir(parents=True, exist_ok=True)
