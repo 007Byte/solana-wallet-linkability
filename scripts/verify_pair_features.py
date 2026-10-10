@@ -55,8 +55,11 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sample", type=int, default=60)
     ap.add_argument("--window", choices=["dev", "val"], default="dev")
+    ap.add_argument("--floor", type=int, default=5, help="variant of E-030 (primary 5)")
+    ap.add_argument("--template", action="store_true", help="variant of E-030 (primary: off)")
     args = ap.parse_args()
-    WINDOW, suf = args.window, ("" if args.window == "dev" else "_val")
+    vtag = "" if (args.floor == 5 and not args.template) else f"_f{args.floor}{'t' if args.template else ''}"
+    WINDOW, suf = args.window, vtag + ("" if args.window == "dev" else "_val")
     D = config.REPO_ROOT / "data" / "derived"
     a, b = splits.bounds(WINDOW)
     con = duckdb.connect()

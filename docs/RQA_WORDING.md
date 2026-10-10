@@ -14,6 +14,8 @@ Purpose: the RQ-a numbers (B1, B2, baselines) are easy to over-read. This file f
 | Co-entry | "Early-buyer co-occurrence adds nothing beyond coverage against co-trader negatives: its AUC is a coverage effect." | E-024, E-025, exploratory |
 | Model gain | "A gradient-boosting model on behavioural pair features separates signal-linked pairs from hard negatives better than the best label-free baseline on development (out of fold) and on the later validation window: configuration C AUC 0.962 to 0.966 for funder, transfer and bundle against 0.739 to 0.884 for activity-and-size similarity; the gain holds in the co-trading-restricted evaluation and for pairs of wallets not seen in training." | E-028 steps 1 and 2b, exploratory hold-out (validation tuned on, X-28) |
 | What carries it | "For funder and transfer the gain is spread over redundant behaviour groups (trade size, token overlap, time of day, activity); for bundle trade size carries it." | E-029, exploratory |
+| Robustness | "The gain over the label-free baseline does not depend on the activity floor (1 to 10) or the template filter, nor on the 30-second bucket offset used to sample the negatives." | E-030, E-031, exploratory |
+| What a score means | "A high B2 score means the two wallets behave like one script (similar activity, trade size and daily schedule); linked wallets with different roles score low and unlinked look-alike co-traders score high." | E-032, exploratory |
 | Graph heuristic | "A heuristic that uses only edges of other signals (B1) is far below the label-free baseline for funder, transfer and bundle." | E-028, exploratory |
 
 ## 3. Sentences that may NOT be used

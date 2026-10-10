@@ -76,7 +76,7 @@ what was done and why without asking anyone. This document says what we keep, wh
 | Provenance (versions, checksums) | **Partial** | checksums recorded only in the two run protocols; `requirements.txt` unpinned | `capture_provenance.py`, `requirements.lock.txt`, `results/provenance.md` (D43) |
 | Reproducibility from a clean checkout | Not yet tested | G-FREEZE (20 Nov) | schedule a dry run before 20 Nov (milestone M10) |
 | Hours log and contributions | **Missing** | `HOURS_LOG.md` absent; tempo check W2-05 has no data | templates created; each person fills weekly (cannot be reconstructed by the agent) |
-| Second-reader rule | **Partial** | Ninad's approval is recorded on Walker's word | register has a `reviewed by` field; Ninad to review E-001 to E-026 |
+| Second-reader rule | **Partial** | Ninad's approval is recorded on Walker's word | register has a `reviewed by` field; Ninad to review E-001 to E-032 |
 | Data availability and licence statement | Partial | `DATA_SOURCES.md` | add to the paper's availability section; check MELT CC BY-NC terms for derived results |
 | Ethics determination (human subjects) | **Open** | W2-17 | resolve with Prof. Singhal before any further collection |
 | Terms-of-use review of the leaderboard source | **Open** | W2-10 | resolve before the paper |

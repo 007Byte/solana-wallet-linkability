@@ -123,9 +123,11 @@ class PairSets:
             log(f"{s}: {con.execute(f'select count(*) from ee_{s}').fetchone()[0]:,} window edges with both wallets seen in the window's token rows")
         con.execute("create table anyk as " + " union ".join(f"select ia * 4294967296 + ib k from ee_{s}" for s in SIGNALS))
 
-    def variant(self, floor: int, template: bool) -> Variant:
+    def variant(self, floor: int, template: bool, offsets: tuple = (0, 15)) -> Variant:
+        """Pair sets of a population variant. `offsets` are the 30-second bucket offsets of the negative pool (default (0, 15), the primary design; other values only for the calibration check E-031,
+        which changes the tag, hence the seeds of the negatives)."""
         con = self.con
-        tag = f"f{floor}{'t' if template else ''}"
+        tag = f"f{floor}{'t' if template else ''}" + ("" if tuple(offsets) == (0, 15) else "o" + "_".join(str(o) for o in offsets))
         excl = "select wallet from deny_df" + (" union select wallet from tpl_df" if template else "")
         con.execute(f"""create or replace table elig as select a.wid, a.act from act a join wd d using (wid) where a.act >= {floor} and d.wallet not in ({excl})""")
         n_el = con.execute("select count(*) from elig").fetchone()[0]
@@ -138,7 +140,7 @@ class PairSets:
         cuts = np.quantile(el["act"], np.linspace(0.1, 0.9, 9))
         con.execute("create or replace table nrows as select wt.wid, wt.mint, wt.ts from wt join elig using (wid)")
         parts = []
-        for off in (0, 15):
+        for off in offsets:
             parts.append(f"""select min(wid) ia, max(wid) ib from (select wid, mint, (ts + {off}) // 30 bkt,
                               ((row_number() over (partition by mint, (ts + {off}) // 30 order by hash(wid, mint, {SEED + off})) - 1) // 2) pg from nrows)
                              group by mint, bkt, pg having count(*) = 2""")

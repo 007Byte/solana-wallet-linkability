@@ -33,18 +33,24 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-log", action="store_true")
     ap.add_argument("--window", choices=["dev", "val"], default="dev", help="val reads the validation window (E-028 step 2): dev standard deviations are used for P09, results go to the RQ-a validation log")
+    ap.add_argument("--floor", type=int, default=FLOOR, help="MIN_WALLET_ACTIVITY of the variant (primary 5); sensitivity E-030")
+    ap.add_argument("--template", action="store_true", help="apply the template-bot filter (primary: off); sensitivity E-030")
     ap.add_argument("--out", type=Path, default=None)
     args = ap.parse_args()
     WINDOW = args.window
-    suf = "" if WINDOW == "dev" else "_val"
+    primary = args.floor == FLOOR and not args.template
+    vtag = "" if primary else f"_f{args.floor}{'t' if args.template else ''}"   # variant tag in every intermediate file name
+    suf = vtag + ("" if WINDOW == "dev" else "_val")
     logpath = explog.LOG_PATH if WINDOW == "dev" else explog.RQA_VAL_LOG_PATH
+    assert primary or args.no_log, "variant runs (E-030) are intermediates and must not write to the logs: use --no-log"
     if args.out is None:
+        assert primary, "variant runs (E-030) are intermediates: give --out (outside results/) and use --no-log"
         args.out = config.REPO_ROOT / "results" / f"pair_features_{WINDOW}.md"
     record = (lambda *a, **k: None) if args.no_log else (lambda *a, **k: explog.log_test(*a, **k, path=logpath))
     D = config.REPO_ROOT / "data" / "derived"
     ps = PairSets(WINDOW, log)
     con = ps.con
-    v = ps.variant(FLOOR, False)
+    v = ps.variant(args.floor, args.template)
     # pair table: positives of every signal and 10:1 negatives (identical to the baseline reads)
     parts = []
     for s in SIGNALS:
@@ -59,9 +65,9 @@ def main() -> None:
     log(f"{len(T):,} pair rows ({len(U):,} distinct pairs) from {len(T['signal'].unique())} signals")
     pf.build_support(ps, np.unique(pairs.ravel()))
     log("support tables built")
-    if WINDOW == "dev":
+    if WINDOW == "dev" and primary:
         sd = (float(np.std(np.log(v.act[v.act > 0]))), float(np.nanstd(v.size[v.act > 0])))
-    else:   # no window-specific constants (spec section 7): the development window's standard deviations
+    else:   # no window- or variant-specific constants (spec section 7): the primary development variant's standard deviations
         sdd = ps.con.execute(f"select * from read_parquet('{(D / 'verify_pf_sd.parquet').as_posix()}')").df()
         sd = (float(sdd["sd_ln_act"][0]), float(sdd["sd_size"][0]))
     F = pf.compute(con, pairs, v.act, sd)
