@@ -97,7 +97,8 @@ def main() -> None:
     deny = set(read_pq(D / "denylist_dev.parquet")["wallet"])
     ed = read_pq(D / "followup_f01_edges.parquet")
     if args.corrupt:
-        ed = ed.iloc[1:].reset_index(drop=True)
+        w0 = ed.loc[0, "a"]   # remove every edge of one wallet: one redundant edge alone may leave the partition unchanged
+        ed = ed[(ed["a"] != w0) & (ed["b"] != w0)].reset_index(drop=True)
     check(not (ed["a"].isin(deny) | ed["b"].isin(deny)).any(), "(a) no edge has a deny-listed end")
 
     # (a) groups

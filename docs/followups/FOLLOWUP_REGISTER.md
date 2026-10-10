@@ -9,7 +9,7 @@ Rules for this branch: `docs/followups/SECOND_SESSION_BRIEF.md`.
 
 | ID | Title | Class | Window | Status | Final ID on main |
 |---|---|---|---|---|---|
-| F-01 | Group-level recurrence | E | dev | proposed | |
+| F-01 | Group-level recurrence | E | dev | done (unchanged within the margin; size flag raised) | |
 | F-02 | Mirror of H1: repeat followers | E | dev | not opened | |
 | F-03 | Crowd turnover among earlier buyers | E | dev | not opened | |
 | F-04 | Size-matched negatives for RQ-a | E | dev | not opened | |
@@ -31,7 +31,7 @@ Copy this block for each test, set status `proposed` before running, and complet
 ```
 
 ### F-01 Group-level recurrence
-- **Class:** E.  **Serves:** H1 (RQ-b), and the bridge from RQ-a signals to RQ-b.  **Window:** dev only.  **Status:** proposed (10 Oct 2026; no number computed yet).
+- **Class:** E.  **Serves:** H1 (RQ-b), and the bridge from RQ-a signals to RQ-b.  **Window:** dev only.  **Status:** done (opened as proposed 10 Oct 2026 at d3bc3a2; run and verified 10 Oct).
 - **Q:** H1 speaks of "wallets or groups of wallets", but the primary statistic counts addresses. If the wallets that enter early are rotated across addresses
   that share a funder, a bundle or a transfer, address-level counting splits one recurring group into several non-recurring addresses. Does the dev deficit of the
   size-adjusted residual (-0.181, 95% -0.251 to -0.113 at e = 15, m = 5, events arm; `results/threshold_sweep.md`) shrink, vanish or flip when recurrers are
@@ -99,13 +99,50 @@ Copy this block for each test, set status `proposed` before running, and complet
   deny-filtered edge list with a plain union-find and compares every label; (b) for a random sample of anchors recomputes group k(A, G), group R(m) and group
   crowd event by event from the PnL table in pandas; (c) recomputes the pool fit, residuals and every logged cell (incl. paired differences) with an independent
   bootstrap; (d) checks that the placebo sets equal the frozen sweep's (`data/derived/verify_sweep_plc.parquet`); (e) is shown to fail on a corrupted input.
-- **Result:** pending.  **Meaning:** pending.  **Verified:** pending.
-- **Files (planned):** `followup_results/followup_group_recurrence.md`, `followup_results/followup_log.csv`; intermediates `data/derived/followup_f01_*.parquet`
-  (git-ignored).  **Commit:** pending.
-- **Related:** `docs/technical_document/RESEARCH_ASSESSMENT_AND_NEXT_TESTS.md` T1; D28, D29 (frozen design); `docs/H1_WORDING.md`.  **Reviewed by:** pending (Walker).
+- **Result** (10 Oct 2026; copied from `followup_results/followup_group_recurrence.md`; 104 logged tests in `followup_results/followup_log.csv`, the
+  multiplicity denominator; no significance claim):
+  - Reproduction gate: PASS, 18 of 18 frozen dev `adj` cells reproduced exactly through the same code path (primary -0.181 (-0.251, -0.113), seed 15550784);
+    70 seed and 12,230 pool anchors, 7 dropped for no earlier buyer, as in the frozen sweep.
+  - **Deciding variant (e = 15, m = 5, events arm): A = -0.181 (-0.251, -0.113); G = -0.180 (-0.247, -0.116); D = +0.000 (-0.010, +0.010).
+    Classification by the declared rules: UNCHANGED WITHIN THE MARGIN** (D interval inside +-0.0953).
+  - **Group-size control: flag RAISED by the declared rule.** Mean log size of earlier groups, seed minus placebos, -0.004 (-0.008, -0.001) (seed anchors'
+    earlier groups about 0.4% smaller); share of recurring groups with >= 2 wallets +0.000 (-0.009, +0.009). The flag is mechanical and travels with the
+    result; its size is very small and points to slightly smaller, not larger, groups for seed anchors.
+  - Grid: group-level deficit in all 18 cells (-0.116 to -0.213); differences -0.004 to +0.012; three m = 6 cells have a difference interval just above 0
+    (largest +0.012 (+0.003, +0.022)), all far inside the margin. Secondaries at group level: per-slot -0.189 (-0.264, -0.122); raw -0.002 (-0.116, +0.121).
+  - Sensitivity (e = 15, m = 5, events arm; difference vs address): own group excluded -0.001 (-0.011, +0.009), group level -0.182 (12 pool anchors dropped,
+    all their earlier buyers were in their own group; no seed anchor dropped); no cap -0.025 (-0.056, +0.004); address crowd +0.003 (-0.004, +0.011);
+    funder only +0.009 (-0.008, +0.028); bundle only +0.003 (-0.000, +0.006); transfer only +0.002 (-0.002, +0.007); crowd arm similar throughout.
+    **Top-10 groups dropped: -0.059 (-0.108, -0.023), group level -0.240 (-0.341, -0.146).**
+  - Groups: 19.0% of 724,860 candidate wallets are in a multi-wallet group (cap 100; median size 2, 99th percentile 68); without the cap 24.7%, with one
+    component of 48,228 wallets (242 components above 100, mostly bundle and transfer chains). Earlier buyers of seed anchors: 15.1% in multi-wallet groups,
+    placebos 16.5%. **The ten most-recurring "groups" are nine single wallets and one pair, each recurring (m = 5) ahead of 6,558 to 9,474 of the 12,300
+    anchors.**
+- **Meaning:** Counting recurrers as groups linked by funder, bundle or transfer leaves the dev deficit where it was: rotation among wallets that public
+  signals link does not explain it, at this resolution, on this window. The negative H1 result is therefore not an artefact of address-level counting of
+  signal-linked groups. Holds with the anchor's own group excluded, per signal, without the cap and across the grid. **Hypothesis for later, not a finding:**
+  a handful of single wallets enter before most anchors of every kind (universal early buyers that the hub-based deny-list does not catch, since they need
+  not be linked to anyone); removing them makes the seed-anchor deficit larger, so they contribute recurrers to seed anchors at least as much as to
+  placebos. Caveat on that sensitivity: the ten were chosen on all e = 15 anchors, seed anchors included. This bears on F-03 (crowd turnover) and the
+  cause of the deficit, and would need its own record.
+- **What it does NOT show:** nothing about rotation through wallets that no public signal links (fresh, unfunded-by-shared-signer wallets); nothing
+  about any person or about coordination; not confirmatory (dev window, contrast seen before); it does not change the H1 outcome (validation, locked test).
+  Groups are a proxy for common control.
+- **Verified:** `scripts/verify_followup_group_recurrence.py`: ALL CHECKS PASSED (201): union-find partitions and sizes equal the saved labels for main,
+  nocap and each signal; no edge has a deny-listed end; placebo sets identical to the frozen sweep's; R(m) and crowd follow from the saved histograms for
+  all 12,300 anchors in all nine variants; 20 sampled anchors (10 seed, 10 pool) recomputed event by event from the PnL table for identity, main and own_excl;
+  every logged cell, difference, fit, size control and the classification recomputed with an independent bootstrap. `--corrupt` (one seed anchor's R5 + 1,
+  all edges of one wallet removed) gives 13 failures, exit 1 (a first version that removed one edge was not caught, because one edge on a cycle does not
+  change the partition; strengthened before the final check). Not covered: the edge builders and PnL table (their own verify scripts); event-by-event
+  recount for the other six variants (covered only through the saved histograms); the design choices.
+- **Files:** `followup_results/followup_group_recurrence.md`, `followup_results/followup_log.csv` (104 rows); intermediates `data/derived/followup_f01_*.parquet`
+  (git-ignored).  **Commit:** run at 31ff18e (after FX-01); results committed with the handoff note.
+- **Related:** `docs/technical_document/RESEARCH_ASSESSMENT_AND_NEXT_TESTS.md` T1; D28, D29 (frozen design); `docs/H1_WORDING.md`; FX-01;
+  `docs/followups/HANDOFF_F-01.md`.  **Reviewed by:** pending (Walker).
 
 ## Deviations and errors on this branch
 
 | ID | Date | What happened | Effect | What was done |
 |---|---|---|---|---|
 | FX-01 | 10 Oct 2026 | The first logged F-01 run (commit 9b46ee2) crashed with a segmentation fault (exit 139) while computing the `own_excl` variant, after `identity` and `main`; the query joined the group-label table twice inside one large join, with DuckDB spilling to `data/tmp`, which the main session also uses. | None on the record: log rows are buffered until the report is written, so nothing reached `followup_results/followup_log.csv` and no result file was written. Intermediate parquet files of `identity` and `main` were written and are overwritten by the rerun. No group-level number was read from them. | `group_hist` now materialises the candidates' and anchors' groups once (same definitions, one join); DuckDB spills to its own folder `data/tmp/followup_f01`, memory limit 8 GB. The rerun checks the reproduction gate again through the changed code path. |
+| FX-02 | 10 Oct 2026 | The first `--corrupt` mode of `scripts/verify_followup_group_recurrence.py` removed one edge; on a cycle that leaves the partition unchanged, so the group check (a) did not fail (the R5 corruption was caught). | The verifier's ability to fail on a wrong grouping was not shown by that run. | Corruption changed to remove every edge of one wallet; (a) then fails for four groupings (13 failures in total, exit 1). The clean check passes (201). |
