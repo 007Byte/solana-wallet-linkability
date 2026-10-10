@@ -11,7 +11,7 @@ Rules for this branch: `docs/followups/SECOND_SESSION_BRIEF.md`.
 |---|---|---|---|---|---|
 | F-01 | Group-level recurrence | E | dev | done (unchanged within the margin; size flag raised) | |
 | F-02 | Mirror of H1: repeat followers | E | dev | done (no difference detected; deficit is direction-specific) | |
-| F-03 | Crowd turnover among earlier buyers | E | dev | not opened | |
+| F-03 | Crowd turnover among earlier buyers | E | dev | proposed | |
 | F-04 | Size-matched negatives for RQ-a | E | dev | not opened | |
 | F-05 | Planted-effect check on the H1 statistic | E | dev | not opened | |
 
@@ -203,6 +203,49 @@ Copy this block for each test, set status `proposed` before running, and complet
 - **Files:** `followup_results/followup_followers.md`, `followup_results/followup_log.csv`; intermediates `data/derived/followup_f02_*.parquet` (git-ignored).
   **Commit:** run at b8bca4e; results committed with the handoff note.
 - **Related:** `docs/technical_document/RESEARCH_ASSESSMENT_AND_NEXT_TESTS.md` T2; D28, D29; F-01; `docs/followups/HANDOFF_F-02.md`.  **Reviewed by:** pending (Walker).
+
+### F-03 Crowd turnover among earlier buyers
+- **Class:** E.  **Serves:** H1 (RQ-b), cause of the deficit.  **Window:** dev only.  **Status:** proposed (10 Oct 2026; no number computed yet).
+- **Q:** Is the crowd of wallets that buy a seed anchor's tokens before it more transient (a larger share of brand-new or nearly new wallets) than the
+  crowd before matched placebo anchors? If so, the H1 deficit could be plain dilution: fewer earlier buyers are around long enough to recur. F-01 found no
+  group-level recovery and F-02 found the deficit is specific to the "before" side, so dilution of the earlier crowd is the next candidate.
+- **Definitions (declared now; point-in-time only, nothing after the earlier buyer's own buy is used):**
+  - **Earlier-buyer slot:** (event of anchor A, eligible candidate w) with w's first buy of the token strictly before A's, the same candidates and
+    exclusions as the frozen sweep (creators, dev deny-list, seed wallets, the anchor itself).
+  - **Prior tokens of w at that slot:** the number of other tokens w had first-bought strictly before its first buy of this token (ordering by first-buy key
+    (block_slot, block_index); ties count as not before), over the whole pre-migration PnL table (MELT has no earlier data).
+  - **First-time** (deciding): prior tokens = 0, i.e. this buy is the wallet's first in the data.
+  - **One-off, point-in-time stand-in** (sensitivity): prior tokens <= 2. A literal one-off ("never buys again") needs the wallet's future and is
+    excluded by the point-in-time rule; it is not computed.
+  - **Burn-in:** the data begin on a fixed day, so every wallet looks first-time at the start. Only events whose anchor first buy is at least 7 days after
+    the earliest first buy in the PnL table enter the shares (the script prints that date). Anchors with no event after the burn-in are dropped and counted.
+  - **Anchor turnover share** = first-time slots / all earlier-buyer slots over its events after the burn-in (slot-weighted).
+- **Statistic (deciding):** e = 15, events arm, the frozen placebo sets. **Time-adjusted residual:** pool-only OLS of the anchor's first-time share on log
+  events, log crowd (after burn-in) and the mean day of its events (the share is expected to drift with time and placebos are not matched on time), then
+  T = mean over seed anchors of (seed residual minus the mean residual of its placebos), in share units; 95% percentile bootstrap, 2,000 resamples, seed
+  `cell_seed("f03", 15, "events", "first_time", "adj")`.
+- **Outcome rules, as numbers** (first match wins; margin 0.02 = 2 percentage points of share, declared now):
+  **higher turnover** if T_lo > 0; **lower turnover** if T_hi < 0; otherwise **no difference detected**, noted "within 2 points" if -0.02 < T_lo and T_hi < +0.02.
+  Reading: higher turnover alongside F-01 (no group recovery) is consistent with dilution as part of the deficit's cause, a **hypothesis** only; lower or no
+  difference means a more transient earlier crowd does not explain it. Whatever the outcome: about wallets' trading histories only, nothing about any person;
+  not confirmatory (dev, H1 contrast seen); does not change the H1 outcome.
+- **Secondary, does turnover account for the deficit (reported, does not classify):** the H1 size-adjusted residual (e = 15, m = 5, events arm) refit with
+  the anchor's first-time share and mean event day as extra pool covariates, on the anchors that survive the burn-in; reported with the plain H1 residual on
+  the same anchors and their paired difference (seed `cell_seed("f03_h1", 15, "events", 5)`).
+- **Sensitivity checks** (reported, never reclassify): raw matched difference of shares (no adjustment); the <= 2 prior-tokens definition; no burn-in;
+  crowd arm; e = 10 and 20.
+- **Reproduction gate:** the same code path's plain H1 residual on all anchors (no burn-in) must reproduce the frozen primary cell -0.181 (-0.251, -0.113).
+- **Method:** new `scripts/followup_turnover.py` (frozen anchors, events, candidates and placebo sets via the F-01/F-02 helpers; `scripts/threshold_sweep.py`
+  unchanged); every cell logged to `followup_results/followup_log.csv` (141 rows before F-03; the total after is the multiplicity denominator; no
+  significance claim). Guards: dev only, no validation or locked-test rows (shares use first buys before the earlier buyer's own buy, which lies inside the
+  dev window), no go string, no addresses or seed identities in outputs.
+- **Verification (planned):** `scripts/verify_followup_turnover.py`: placebo sets equal the frozen sweep's; for sampled seed and pool anchors, every earlier
+  buyer's prior-token count recomputed in pandas from all of its first buys in the PnL table, and the shares and crowd recomputed event by event; pool fits,
+  every logged cell and the classification recomputed with an independent bootstrap; `--corrupt` must fail.
+- **Result:** pending.  **Meaning:** pending.  **Verified:** pending.
+- **Files (planned):** `followup_results/followup_turnover.md`; rows in `followup_results/followup_log.csv`; intermediates `data/derived/followup_f03_*.parquet`.
+  **Commit:** pending.
+- **Related:** assessment note T1b; F-01, F-02.  **Reviewed by:** pending (Walker).
 
 ## Deviations and errors on this branch
 
