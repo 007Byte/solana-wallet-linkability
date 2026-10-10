@@ -109,14 +109,17 @@ def group_hist(con, lab: pd.DataFrame, own_excl: bool, drop: list[str]) -> pd.Da
     con.execute("create or replace temp table lab as select cast(wallet as varchar) wallet, cast(gid as varchar) gid, cast(size as bigint) size from lab_df")
     con.unregister("lab_df")
     con.register("drop_df", pd.DataFrame({"gid": drop or ["<none>"]}))
-    own = "and coalesce(la.gid, e.aw) <> coalesce(l.gid, p.wallet)" if own_excl else ""
-    h = con.execute(f"""select aw, k, size, count(*) c from (
-            select e.aw, coalesce(l.gid, p.wallet) g, coalesce(any_value(l.size), 1) size, count(distinct e.mint) k
-            from ev e join pc p on p.mint = e.mint and p.wallet <> e.aw and p.bk < e.ak
-                      left join lab l on l.wallet = p.wallet left join lab la on la.wallet = e.aw
-            where coalesce(l.gid, p.wallet) not in (select gid from drop_df) {own}
-            group by 1, 2) group by 1, 2, 3""").df()
+    # materialise the group of every candidate and of every anchor once (FX-01: the single query with two joins on lab crashed)
+    con.execute("""create or replace temp table pcg as select p.mint, p.wallet, p.bk, coalesce(l.gid, p.wallet) g, coalesce(l.size, 1) size
+                   from pc p left join lab l on l.wallet = p.wallet""")
+    con.execute("delete from pcg where g in (select gid from drop_df)")
+    con.execute("create or replace temp table evg as select e.aw, e.mint, e.ak, coalesce(l.gid, e.aw) ag from ev e left join lab l on l.wallet = e.aw")
     con.unregister("drop_df")
+    own = "and p.g <> e.ag" if own_excl else ""
+    h = con.execute(f"""select aw, k, size, count(*) c from (
+            select e.aw, p.g, any_value(p.size) size, count(distinct e.mint) k
+            from evg e join pcg p on p.mint = e.mint and p.wallet <> e.aw and p.bk < e.ak {own}
+            group by 1, 2) group by 1, 2, 3""").df()
     return h
 
 
@@ -202,7 +205,9 @@ def main() -> None:
     a, b = splits.bounds(WINDOW)
 
     con = duckdb.connect()
-    con.execute(f"set memory_limit='10GB'; set temp_directory='{(config.REPO_ROOT / 'data' / 'tmp').as_posix()}'; set threads=4; set preserve_insertion_order=false")
+    tmp = config.REPO_ROOT / "data" / "tmp" / "followup_f01"   # own spill folder: data/tmp is shared with the main session
+    tmp.mkdir(parents=True, exist_ok=True)
+    con.execute(f"set memory_limit='8GB'; set temp_directory='{tmp.as_posix()}'; set threads=4; set preserve_insertion_order=false")
     con.execute(f"create view pnl as select * from read_parquet('{(D / 'wallet_token_pnl_pre.parquet').as_posix()}')")
     con.execute(f"create table deny as select wallet from read_parquet('{(D / 'denylist_dev.parquet').as_posix()}')")
     if args.rebuild_edges or not EDGES_FILE.exists():

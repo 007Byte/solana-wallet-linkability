@@ -108,4 +108,4 @@ Copy this block for each test, set status `proposed` before running, and complet
 
 | ID | Date | What happened | Effect | What was done |
 |---|---|---|---|---|
-| (none) | | | | |
+| FX-01 | 10 Oct 2026 | The first logged F-01 run (commit 9b46ee2) crashed with a segmentation fault (exit 139) while computing the `own_excl` variant, after `identity` and `main`; the query joined the group-label table twice inside one large join, with DuckDB spilling to `data/tmp`, which the main session also uses. | None on the record: log rows are buffered until the report is written, so nothing reached `followup_results/followup_log.csv` and no result file was written. Intermediate parquet files of `identity` and `main` were written and are overwritten by the rerun. No group-level number was read from them. | `group_hist` now materialises the candidates' and anchors' groups once (same definitions, one join); DuckDB spills to its own folder `data/tmp/followup_f01`, memory limit 8 GB. The rerun checks the reproduction gate again through the changed code path. |
