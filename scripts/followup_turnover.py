@@ -127,7 +127,7 @@ def main() -> None:
         s = con.execute(f"""select e.aw wallet, count(*) slots, sum(case when r.n_prior = 0 then 1 else 0 end) ft, sum(case when r.n_prior <= 2 then 1 else 0 end) nn
                             from ev e join pc p on p.mint = e.mint and p.wallet <> e.aw and p.bk < e.ak join prior_tok r on r.wallet = p.wallet and r.mint = p.mint
                             where {cond} group by 1""").df()
-        evn = con.execute(f"select aw wallet, count(*) nev, avg(ats) / 86400.0 day from ev e where {cond} group by 1").df()
+        evn = con.execute(f"select aw wallet, count(*) nev, avg(ats) / 86400.0 as day_mean from ev e where {cond} group by 1").df()
         t = anchors[["wallet", "is_kol", "events"]].merge(evn, on="wallet", how="left").merge(s, on="wallet", how="left")
         f01.write_pq(t, D / f"followup_f03_anchors_{bname}.parquet")
         t = t[(t["nev"] > 0) & (t["slots"] > 0)].copy()
@@ -146,7 +146,7 @@ def main() -> None:
         record("followup_turnover.py", WINDOW, f"f03_{name[0]}", dict(zip(("burn", "e", "arm", "definition", "form"), name[1:])) | (extra or {}), r)
         return r
 
-    X3 = ["lev", "lcrowd", "day"]
+    X3 = ["lev", "lcrowd", "day_mean"]
     for bname, e, arm, dfn, form in [("burn", 15, "events", "first_time", "adj"), ("burn", 15, "events", "first_time", "raw"), ("burn", 15, "events", "le2", "adj"),
                                      ("noburn", 15, "events", "first_time", "adj"), ("burn", 15, "crowd", "first_time", "adj"),
                                      ("burn", 10, "events", "first_time", "adj"), ("burn", 20, "events", "first_time", "adj")]:
@@ -169,10 +169,10 @@ def main() -> None:
 
     # ---- secondary: H1 residual with turnover covariates, on the anchors surviving the burn-in ----
     h1 = anchors.set_index("wallet")[["is_kol", "events", "crowd"]].join(oc.set_index("wallet")[["R5"]])
-    h1 = h1.join(agg["burn"][["share_ft", "day"]], how="inner")
+    h1 = h1.join(agg["burn"][["share_ft", "day_mean"]], how="inner")
     h1["y"], h1["lev_all"], h1["lcrowd_all"] = np.log(h1["R5"] + 0.5), np.log(h1["events"]), np.log(h1["crowd"])
     b_plain, r_plain = ols_resid(h1, "y", ["lev_all", "lcrowd_all"], 15)
-    b_turn, r_turn = ols_resid(h1, "y", ["lev_all", "lcrowd_all", "share_ft", "day"], 15)
+    b_turn, r_turn = ols_resid(h1, "y", ["lev_all", "lcrowd_all", "share_ft", "day_mean"], 15)
     tp, tt = h1.loc[r_plain.index].assign(v=r_plain), h1.loc[r_turn.index].assign(v=r_turn)
     vp, vt = compare(tp, "v", plc, 15, "events"), compare(tt, "v", plc, 15, "events")
     put(("h1_plain_sub", "burn", 15, "events", "-", "adj"), vp, matching.cell_seed("f03_h1_plain", 15, "events", 5), {"m": 5})
