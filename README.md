@@ -27,7 +27,9 @@ Primary result: the outcome of H1 (strong, partial or none, against a base-rate 
 
 **Proposal.** The 3-page proposal for the professor and the detailed 9-page version are in `docs/proposal/` (complete; not to be edited).
 
-**Where we are (9 Oct 2026).** Read `docs/STATUS.md` first (what was done, the results register with each result's status, what is next); `results/README.md` indexes every result file. Headline: H1 stage 1 (RQ-b) gave **no support**; at equal size, KOL anchors have *fewer* recurrers than matched placebos on the confirmatory validation window (-0.193, 95% interval -0.265 to -0.125, tier none, robust) and the locked test corroborates the sign (-0.230, underpowered, grid-dependent). RQ-a (link recovery) has exploratory proxy results only; its baselines, held-out protocol and locked test are still to do.
+**How the research is documented:** `docs/RECORD_KEEPING_STANDARD.md`, `docs/RESEARCH_PLAN.md`, `docs/ROADMAP.md`, `docs/EXPERIMENT_REGISTER.md`.
+
+**Where we are (9 Oct 2026).** Read `docs/STATUS.md` first (what was done, the results register with each result's status, what is next); `results/README.md` indexes every result file. Headline: H1 stage 1 (RQ-b) gave **no support**; at equal size, KOL anchors have *fewer* recurrers than matched placebos on the pre-registered validation window (-0.193, 95% interval -0.265 to -0.125, tier none, robust; the window had earlier been inspected by exploratory tests, see `docs/DEVIATIONS.md` X-01) and in the never-inspected locked test (-0.230, underpowered, grid-dependent): three windows agree. RQ-a (link recovery) has exploratory proxy results only; its baselines, held-out protocol and locked test are still to do.
 
 **More:** where our data comes from now and later: `docs/DATA_SOURCES.md`; lessons from prior work: `docs/PRIOR_WORK.md`; dataset counts: `results/dataset_summary.md`.
 
