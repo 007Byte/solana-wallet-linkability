@@ -70,6 +70,8 @@ H1 stage 1 on the LOCKED TEST window (single run, protocol tag `locked-test-prot
 
 RQ-a: B0 first development read (D39, D40, `results/b0_dev_read.md`, exploratory): AUC 0.56 to 0.62 against hard co-trader negatives, activity level alone 0.77 to 0.96, coverage 26% to 72%; verified by `scripts/verify_b0_dev_read.py`. Gate G-KOL: GO recorded (D38).
 
+RQ-a baselines (D41, D42, `results/baselines_dev_read.md`, exploratory): activity-only, size-only and combined (AS0) baselines on the same pair sets as B0: AS0 AUC 0.909 funder, 0.812 transfer, 0.781 bundle, 0.977 swap case, against B0 0.56 to 0.62; these are the bars for B1 and B2; verified by `scripts/verify_baselines_dev_read.py`.
+
 **Not built yet:** the per-candidate null model (W2-03; matched controls exist in the H1 design), B1, B2 (a pair-feature gradient-boosting model exists only inside the pseudo-pair script), held-out-signal protocol code, metrics, WalletLM,
 RQ-c simulation, a one-command pipeline. (The lookahead audit on real data passes for the edge builders on dev and val, `results/lookahead_audit_real.md`; the PnL table and the downstream RQ-b scripts are not covered by it.)
 
