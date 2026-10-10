@@ -35,7 +35,7 @@ Read recent entries with `python -m wallet_linking.ledger recent 5`; see the cla
 <!-- CLAIMS START -->
 | Task | Who (person + agent) | Branch | Since | Notes |
 |---|---|---|---|---|
-| (none) | | | | |
+| F-01 to F-05 H1/RQ-a exploratory follow-up tests (D51) | Walker + second Claude Code session | `explore/h1-followups` | 2026-10-10 | Own files only: `docs/followups/`, `followup_results/`. Main session does not touch them and does not run these tests; integration is by Walker. |
 <!-- CLAIMS END -->
 
 ## State snapshot (10 Oct 2026; keep current; the fuller picture is `docs/STATUS.md`)
