@@ -10,7 +10,7 @@ Rules for this branch: `docs/followups/SECOND_SESSION_BRIEF.md`.
 | ID | Title | Class | Window | Status | Final ID on main |
 |---|---|---|---|---|---|
 | F-01 | Group-level recurrence | E | dev | done (unchanged within the margin; size flag raised) | |
-| F-02 | Mirror of H1: repeat followers | E | dev | proposed | |
+| F-02 | Mirror of H1: repeat followers | E | dev | done (no difference detected; deficit is direction-specific) | |
 | F-03 | Crowd turnover among earlier buyers | E | dev | not opened | |
 | F-04 | Size-matched negatives for RQ-a | E | dev | not opened | |
 | F-05 | Planted-effect check on the H1 statistic | E | dev | not opened | |
@@ -141,7 +141,7 @@ Copy this block for each test, set status `proposed` before running, and complet
   `docs/followups/HANDOFF_F-01.md`.  **Reviewed by:** pending (Walker).
 
 ### F-02 Mirror of H1: repeat followers
-- **Class:** E.  **Serves:** H1 (RQ-b), as a mirror and a would-be positive control.  **Window:** dev only.  **Status:** proposed (10 Oct 2026; no number computed yet).
+- **Class:** E.  **Serves:** H1 (RQ-b), as a mirror and a would-be positive control.  **Window:** dev only.  **Status:** done (opened as proposed 10 Oct 2026 at 513736a; run and verified 10 Oct).
 - **Q:** Do the same wallets repeatedly enter seed anchors' tokens **after** the anchor more often than they do after matched placebo anchors, at equal
   size? H1 asked about entering before; the deficit there (-0.181 on dev) leaves open whether the specific relationship runs the other way.
 - **Stated in advance:** an excess of repeat followers is **not evidence about any person, not evidence of copy trading or coordination, and not H1**.
@@ -177,10 +177,32 @@ Copy this block for each test, set status `proposed` before running, and complet
   followers, R_after(m) and follower crowd recomputed event by event from the PnL table in pandas, for both horizons, including the window bound;
   (c) R(m) and crowd from the saved histograms for all anchors; (d) pool fits, every logged cell, the F - A difference and the classification recomputed with an
   independent bootstrap; (e) `--corrupt` must fail.
-- **Result:** pending.  **Meaning:** pending.  **Verified:** pending.
-- **Files (planned):** `followup_results/followup_followers.md`, rows in `followup_results/followup_log.csv`; intermediates `data/derived/followup_f02_*.parquet`.
-  **Commit:** pending.
-- **Related:** `docs/technical_document/RESEARCH_ASSESSMENT_AND_NEXT_TESTS.md` T2; D28, D29; F-01.  **Reviewed by:** pending (Walker).
+- **Result** (10 Oct 2026; copied from `followup_results/followup_followers.md`; the log holds 141 tests after F-02, the multiplicity denominator; 37 of
+  them are F-02's; no significance claim):
+  - Reproduction gate: PASS (direction "before", 18 of 18 frozen dev cells, primary -0.181 (-0.251, -0.113)).
+  - **Deciding cell (e = 15, m = 5, events arm): F = +0.032 (-0.101, +0.171), 70 seed anchors, 51% above 0. Classification: NO DIFFERENCE DETECTED**
+    (interval inside +-log 1.25, descriptive only; no equivalence claim).
+  - Descriptive: paired F - A = +0.213 (+0.095, +0.336): per seed anchor, the follower log-ratio is higher than the predecessor log-ratio.
+  - Grid: followers -0.001 to +0.092 in all 18 cells, every interval contains 0. Secondaries: per-slot +0.076 (-0.050, +0.208); raw +0.151 (-0.030, +0.332).
+  - 1-hour horizon: events arm +0.131 (-0.001, +0.266), crowd arm +0.088 (-0.033, +0.207).
+  - Follower-crowd balance (seed minus placebos, log): any time +0.016 (-0.087, +0.122); **1 hour +0.111 (+0.019, +0.201)**: seed anchors draw about 12% more
+    later buyers in the first hour than their placebos (the residual adjusts for it).
+  - Pool fit for followers: b_events 1.79, b_crowd 0.69 (predecessors 1.38, 0.76). 12 pool anchors had no follower in the window (dropped); no seed anchor.
+- **Meaning:** Seed anchors are not distinguishable from matched placebos in repeat followers, while they have fewer repeat predecessors (the H1 deficit).
+  The deficit is therefore direction-specific on dev: it is not a general shortage of repeat wallets around seed anchors' tokens. The H1 mirror gives no
+  excess, so it does not serve as a positive control (says nothing about the statistic's power; F-05). The 1-hour sensitivity leans positive with an
+  interval touching 0, alongside a real first-hour crowd imbalance; it is a possible lead for a later test, not a result.
+- **What it does NOT show:** nothing about any person, copy trading or coordination; no equivalence (no placebo-only MDE for this statistic); the F - A
+  difference compares two statistics with different pool fits and crowds, so it is descriptive; not confirmatory (dev, contrast seen); does not change H1.
+  Followers after the window's end are not counted (window bound), which shortens the horizon for late anchors.
+- **Verified:** `scripts/verify_followup_followers.py`: ALL CHECKS PASSED (123): placebo sets identical to the frozen sweep's; R(m) and crowd from the saved
+  histograms for all 12,300 anchors in the three variants; 20 sampled anchors (10 seed, 10 pool) recomputed event by event from the PnL table for before,
+  after and after_1h, including the window bound (158 later first buys after the window's end seen and excluded) and the horizon; pool fits, every logged
+  cell, F - A, both balances and the classification recomputed with an independent bootstrap. `--corrupt` (seed anchor R5 + 1 in after, one histogram row
+  removed in after_1h): fails, exit 1. Not covered: PnL table and deny-list (own verify scripts), design choices.
+- **Files:** `followup_results/followup_followers.md`, `followup_results/followup_log.csv`; intermediates `data/derived/followup_f02_*.parquet` (git-ignored).
+  **Commit:** run at b8bca4e; results committed with the handoff note.
+- **Related:** `docs/technical_document/RESEARCH_ASSESSMENT_AND_NEXT_TESTS.md` T2; D28, D29; F-01; `docs/followups/HANDOFF_F-02.md`.  **Reviewed by:** pending (Walker).
 
 ## Deviations and errors on this branch
 
