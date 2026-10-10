@@ -1,6 +1,6 @@
-# RQ-a locked-test protocol (M8, task W2-37): DRAFT for Walker's decisions
+# RQ-a locked-test protocol (M8, task W2-37)
 
-**Status: DRAFT, 10 Oct 2026. Not approved, not committed as frozen, not tagged.** Nothing described here has been run on the locked-test window for RQ-a. Section 2 lists six decisions that are Walker's; each has a recommendation and a reason. Once Walker has decided, this file is edited to say so, committed, pushed and tagged `rqa-locked-test-protocol`; after the tag any change is a dated deviation (`docs/DEVIATIONS.md`), never an edit. Written in the shape of `docs/LOCKED_TEST_RUN_PROTOCOL.md` (H1) so the two protocols read the same way.
+**Status: decisions accepted by Walker 10 Oct 2026 (all six recommendations of section 2, by instruction in the session, decision D53). NOT yet frozen: the file is tagged `rqa-locked-test-protocol` only after the preparation of section 4 (labels and counts, no scores) is done, verified and committed.** Nothing described here has been run on the locked-test window for RQ-a, except the preparation once it is started (section 4). Section 2 lists the six decisions with the reasons they were accepted. The protocol is committed, pushed and tagged `rqa-locked-test-protocol` before the run; after the tag any change is a dated deviation (`docs/DEVIATIONS.md`), never an edit. Written in the shape of `docs/LOCKED_TEST_RUN_PROTOCOL.md` (H1) so the two protocols read the same way.
 
 ## 1. What is being tested
 **H2 (RQ-a, method validation; `docs/PREREGISTRATION.md`, `docs/PAIR_FEATURES_SPEC.md` section 7):** on signal-linked pairs, the gradient-boosting model B2 ranks them above hard co-trader negatives better than the best label-free baseline (the best of A0, S0, AS0), in the locked-test window, using a model that was fixed before that window was read.
@@ -8,7 +8,7 @@
 - The claim that may be made if H2 passes is the one sentence in section 7, nothing broader. It is not a claim about people, owners or recovery rates.
 
 ## 2. Decisions for Walker, with recommendations
-| # | Decision | Recommendation | Reason |
+| # | Decision | Decided (Walker, 10 Oct, accepted as recommended) | Reason |
 |---|---|---|---|
 | 1 | **Open decision 4:** must B2 beat the best of A0, S0, AS0 (not only the naive count)? | **Yes**, confirm. | Already treated as yes since D41 (X-17); B0 and the naive count were shown to be coverage effects (E-025), and the label-free baselines reach AUC 0.74 to 0.88 on validation, so a weaker bar would overstate. The bar is the best of the three on the same test pairs, chosen after the fact by AUPRC, which is conservative for B2. |
 | 2 | **Holm family** | Keep the spec's **nine primary comparisons** (funder, transfer, bundle by configurations A, B, C), one-sided at 0.05 with Holm; swap is never in the family. The **headline** is restricted to the three configuration C cells (decision 3). | The spec already fixes nine (section 7); changing it is a new departure. Validation effects are about +0.3 AUPRC with intervals about 0.1 wide, so correcting over nine costs nothing in power; it only removes any question of picking cells. |
@@ -57,7 +57,7 @@ Floor sensitivity 1 / 3 / 5 / 10 and the template filter on and off (E-030's eig
 ## 9. Before the run: tasks and time
 | Step | What | Rough effort |
 |---|---|---|
-| 1 | Walker's decisions (section 2); edit this file to say so; deviation rows for the bootstrap unit | Walker, short |
+| 1 | Walker's decisions (section 2) | **Done 10 Oct (D53); bootstrap-unit deviation is X-31** |
 | 2 | Test-window support: template filter for `test`, pair sets and the feature script behind a window argument that cannot score without the go string (a guarded wrapper; the test-window refusal in `eval/pairsets.py` stays for every other caller) | 1 to 2 days |
 | 3 | Preparation run (labels and counts only), `rqa_test_prep.md`, small-cell rule applied | 0.5 day |
 | 4 | `rqa_locked_test_run.py` and `verify_rqa_locked_test_run.py`; shown to fail on corruption; dress rehearsal on the **validation** window with the same code and a different go string, compared with E-028 step 2b | 2 days |
