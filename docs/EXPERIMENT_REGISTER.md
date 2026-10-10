@@ -34,6 +34,8 @@ Record fields: **Q** question and hypothesis served; **Why** the reason for runn
 | E-024 | 9 Oct | B0 first development read | E | H2 | dev | done |
 | E-025 | 9 Oct | B0 coverage diagnostic | E | H2 | dev | done |
 | E-026 | 9 Oct | Activity-only and size-only baselines | E | H2 | dev | done |
+| E-027 | 9 Oct | Pair-feature computation and its independent verification (spec `PAIR_FEATURES_SPEC.md`) | P | H2 | dev, val | proposed |
+| E-028 | 9 Oct | B1 and B2 development reads (grouped CV on dev, hold-out on validation), group ablation, restricted evaluation | E | H2 | dev, val | proposed |
 
 ## Records
 
@@ -135,6 +137,18 @@ Record fields: **Q** question and hypothesis served; **Why** the reason for runn
 
 ### E-026 Activity-only and size-only baselines
 - **Q:** what does label-free similarity of activity and trade size achieve (the bar for models)? **Method:** `scripts/baselines_dev_read.py` on `eval/pairsets.py` (same pairs as E-024; definitions written first, D41): A0, S0, AS0; paired bootstrap differences. **Result:** AS0 AUC funder 0.909, transfer 0.812, bundle 0.781, swap 0.977 (B0 0.56 to 0.62); AS0 minus B0 +0.19 to +0.39; AS0 minus the better single baseline +0.013 to +0.027 (transfer vs S0 +0.017, interval includes 0); recall at 1% FPR 0.15 to 0.33; stable across floors and the template filter. **Meaning:** linked wallets are alike in activity and order size (one operator, one script); a proxy for common control in a bot-heavy population; the bar for B1 and B2. **Verified:** `verify_baselines_dev_read.py`. **Files:** `results/baselines_dev_read.md`. **Commit:** e1cb92f, c88e6e7. **Related:** D41, D42.
+
+### E-027 Pair-feature computation and verification (proposed)
+- **Class:** P (preparation: no hypothesis test). **Serves:** H2, milestone M7. **Window:** dev and val. **Status:** proposed.
+- **Q:** can the 30 behaviour features and 6 edge features of `docs/PAIR_FEATURES_SPEC.md` be computed for the baseline pair sets, point in time, with the qualifying-token exclusion and the leakage removal per configuration, and do they match an independent recomputation? **Why:** a model result is only as trustworthy as its features; leakage and construction artefacts must be excluded before any model is read.
+- **Pre-registered / defined at:** `PAIR_FEATURES_SPEC.md` (this commit; D44). **Method:** `eval/pairfeatures.py` over `eval/pairsets.py`; verify script `scripts/verify_pair_features.py` (sampled pairs recomputed in plain Python; qualifying-token exclusion; leakage matrix; grouped folds).
+- **Result:** pending. **Meaning:** pass means B1 and B2 may be run; failure blocks M7. **Verified:** pending. **Files:** none yet. **Related:** D44, spec sections 3 to 6, 10.
+
+### E-028 B1 and B2 development reads (proposed)
+- **Class:** E. **Serves:** H2, milestone M7. **Window:** dev (grouped CV) and val (hold-out). **Status:** proposed; opens after E-027 passes.
+- **Q:** does a gradient-boosting model on the pair features beat the best label-free baseline (AS0) per signal and configuration (A, B, C), in the full and the co-trading-restricted evaluation, and which feature groups carry the gain? **Why:** to learn, before the confirmatory protocol, whether the pipeline works, how large the gain is, and whether construction artefacts bite; outcomes and their meaning are in spec section 9.
+- **Pre-registered / defined at:** `PAIR_FEATURES_SPEC.md` sections 7 to 9 (exploratory: no p-values). **Method:** `scripts/pair_features_dev_read.py` (to be written); declared grid of 16 hyperparameter configurations, grouped CV, validation chooses among the best 3; group ablation; restricted evaluation; wallet-disjoint robustness.
+- **Result:** pending. **Meaning:** see spec section 9. **Verified:** pending (`verify_pair_features.py` extended to the metrics). **Files:** none yet. **Related:** D44, E-024 to E-027.
 
 ## Template for new records
 Copy this block, assign the next ID, set status `proposed` before running, and complete every field on the day it finishes.

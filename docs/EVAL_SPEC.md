@@ -77,6 +77,8 @@ sizes may simply reflect similar funding amounts (untested), so B2 must be compa
 
 ## 6. Models
 
+**The pair features, their leakage matrix per held-out configuration, the construction artefacts to control, and the exact definitions and training/choice/evaluation procedures of B1 and B2 are fixed in `docs/PAIR_FEATURES_SPEC.md` (D44), written before any pair feature or model was implemented. Anything not in that file is not allowed in B1 or B2 without a dated amendment.**
+
 | ID | What | Notes |
 |---|---|---|
 | naive | shared-token count / co-trader rate | the bar everything must clear |

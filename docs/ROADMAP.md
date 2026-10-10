@@ -50,7 +50,7 @@ Each milestone says **what it proves or tests**, which hypothesis it serves, wha
 
 ### M7 RQ-a models (due 1 Nov)
 - **Tests H2 (development stage):** does anything beyond activity and size recover linked pairs? **Work:** B1 (graph heuristic with evidence weights), B2 (gradient boosting on pair features: token overlap, co-entry timing, lead-lag, same-slot activity, size and hold-time similarity), held-out-signal configurations A, B, C implemented in `eval/heldout.py` and `eval/metrics.py`, dev reads against AS0 with paired intervals.
-- **Entry:** M4, pair-feature definitions written in `EVAL_SPEC.md` before coding. **Exit:** dev results per tier and configuration, verify scripts, register entries; a decision on whether B2 beats AS0 on dev (descriptive).
+- **Entry:** M4 (done) and the pair-feature specification `docs/PAIR_FEATURES_SPEC.md` (done, D44, written before coding). **Exit:** dev results per tier and configuration, verify scripts, register entries; a decision on whether B2 beats AS0 on dev (descriptive).
 - **Risk:** B2 does not beat AS0 (then the finding is that activity and size carry the signal; still publishable if documented); leakage between features and labels (held-out configurations exist for this).
 
 ### M8 RQ-a confirmatory evaluation (due 8 Nov)
