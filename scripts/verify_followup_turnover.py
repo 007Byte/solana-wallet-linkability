@@ -7,7 +7,8 @@ Recomputes, WITHOUT the producing script's SQL or eval/matching.py:
       first-time and <= 2 prior-token counts, compared with the saved anchor table (burn and noburn);
   (c) the pool fits (normal equations), every logged turnover cell, the H1 secondary (R5 and crowd from the F-02 'before' table, itself checked by
       scripts/verify_followup_followers.py) and the classification, with an independent CRC32-seeded bootstrap, against followup_results/followup_log.csv;
-  (d) --corrupt adds 1 to one seed anchor's first-time count after the burn-in; the script must then fail.
+  (d) --corrupt adds 1 to a sampled anchor's first-time count and sets an unsampled seed anchor's to 0; the script must then fail. Resolution limit:
+      for unsampled anchors only errors that move a 4-decimal logged value are detectable (FX-04).
 Not covered: the PnL table (scripts/verify_pnl.py), the deny-list, the design choices.
 
     python scripts/verify_followup_turnover.py [--sample 10] [--corrupt]
@@ -58,7 +59,8 @@ def main() -> None:
     ap.add_argument("--sample", type=int, default=10)
     ap.add_argument("--corrupt", action="store_true")
     args = ap.parse_args()
-    ids = set(registry.load(config.REPO_ROOT / "private"))
+    reg = registry.load(config.REPO_ROOT / "private")   # seed anchors are printed as KOL_nnn, never as an address prefix (FX-05)
+    ids = set(reg)
     deny = set(read_pq(D / "denylist_dev.parquet")["wallet"])
     a, b = splits.bounds("dev")
 
@@ -69,10 +71,6 @@ def main() -> None:
     check(plc[key].sort_values(key).reset_index(drop=True).equals(ref[key].sort_values(key).reset_index(drop=True)), f"(a) placebo sets identical to the frozen sweep ({len(plc):,} rows)")
 
     tabs = {n: read_pq(D / f"followup_f03_anchors_{n}.parquet").set_index("wallet") for n in ("burn", "noburn")}
-    if args.corrupt:
-        k0 = tabs["burn"].index[tabs["burn"]["is_kol"] & (tabs["burn"]["slots"] > 0)][0]
-        tabs["burn"].loc[k0, "ft"] += 1
-
     con = duckdb.connect()
     con.execute(f"create view pnl as select * from read_parquet('{(D / 'wallet_token_pnl_pre.parquet').as_posix()}')")
     t0 = con.execute("select first_buy_ts from pnl where first_buy_key is not null order by first_buy_ts limit 1").fetchone()[0]
@@ -83,6 +81,10 @@ def main() -> None:
     rng = np.random.default_rng(20261010)
     sample = list(rng.choice(t.loc[t["is_kol"], "wallet"], size=min(args.sample, int(t["is_kol"].sum())), replace=False)) + \
         list(rng.choice(t.loc[~t["is_kol"], "wallet"], size=args.sample, replace=False))
+    if args.corrupt:   # FX-04: +1 on a sampled anchor (must be caught exactly) and a zeroed count on an unsampled seed anchor (a broken join)
+        tabs["burn"].loc[sample[0], "ft"] += 1
+        k0 = [k for k in tabs["burn"].index[tabs["burn"]["is_kol"] & (tabs["burn"]["slots"] > 0)] if k not in sample][0]
+        tabs["burn"].loc[k0, "ft"] = 0
     con.register("s_df", pd.DataFrame({"wallet": sample}))
     own = con.execute(f"""select wallet, mint, first_buy_key, first_buy_ts, entry_rank, sol_spent from pnl where wallet in (select wallet from s_df)
                           and first_buy_ts >= {a} and first_buy_ts < {b} and n_swaps > 0 and not is_dev""").df()
@@ -110,7 +112,7 @@ def main() -> None:
             row = tabs[nm].loc[w]
             exp = (int(mask_ev.sum()), len(s), int((s["prior"] == 0).sum()), int((s["prior"] <= 2).sum()))
             got = tuple(0 if pd.isna(row[c]) else int(row[c]) for c in ("nev", "slots", "ft", "nn"))
-            check(exp == got, f"(b) {w[:8]} {nm}: events {exp[0]}, slots {exp[1]}, first-time {exp[2]}, <= 2 prior {exp[3]}")
+            check(exp == got, f"(b) {reg.get(w, w[:8])} {nm}: events {exp[0]}, slots {exp[1]}, first-time {exp[2]}, <= 2 prior {exp[3]}")
 
     # (c) fits, cells, secondary, classification
     logged = {}

@@ -11,7 +11,7 @@ Rules for this branch: `docs/followups/SECOND_SESSION_BRIEF.md`.
 |---|---|---|---|---|---|
 | F-01 | Group-level recurrence | E | dev | done (unchanged within the margin; size flag raised) | |
 | F-02 | Mirror of H1: repeat followers | E | dev | done (no difference detected; deficit is direction-specific) | |
-| F-03 | Crowd turnover among earlier buyers | E | dev | proposed | |
+| F-03 | Crowd turnover among earlier buyers | E | dev | done (lower turnover; dilution does not explain the deficit) | |
 | F-04 | Size-matched negatives for RQ-a | E | dev | not opened | |
 | F-05 | Planted-effect check on the H1 statistic | E | dev | not opened | |
 
@@ -205,7 +205,7 @@ Copy this block for each test, set status `proposed` before running, and complet
 - **Related:** `docs/technical_document/RESEARCH_ASSESSMENT_AND_NEXT_TESTS.md` T2; D28, D29; F-01; `docs/followups/HANDOFF_F-02.md`.  **Reviewed by:** pending (Walker).
 
 ### F-03 Crowd turnover among earlier buyers
-- **Class:** E.  **Serves:** H1 (RQ-b), cause of the deficit.  **Window:** dev only.  **Status:** proposed (10 Oct 2026; no number computed yet).
+- **Class:** E.  **Serves:** H1 (RQ-b), cause of the deficit.  **Window:** dev only.  **Status:** done (opened as proposed 10 Oct 2026 at 8b13dab; run and verified 10 Oct).
 - **Q:** Is the crowd of wallets that buy a seed anchor's tokens before it more transient (a larger share of brand-new or nearly new wallets) than the
   crowd before matched placebo anchors? If so, the H1 deficit could be plain dilution: fewer earlier buyers are around long enough to recur. F-01 found no
   group-level recovery and F-02 found the deficit is specific to the "before" side, so dilution of the earlier crowd is the next candidate.
@@ -242,10 +242,33 @@ Copy this block for each test, set status `proposed` before running, and complet
 - **Verification (planned):** `scripts/verify_followup_turnover.py`: placebo sets equal the frozen sweep's; for sampled seed and pool anchors, every earlier
   buyer's prior-token count recomputed in pandas from all of its first buys in the PnL table, and the shares and crowd recomputed event by event; pool fits,
   every logged cell and the classification recomputed with an independent bootstrap; `--corrupt` must fail.
-- **Result:** pending.  **Meaning:** pending.  **Verified:** pending.
-- **Files (planned):** `followup_results/followup_turnover.md`; rows in `followup_results/followup_log.csv`; intermediates `data/derived/followup_f03_*.parquet`.
-  **Commit:** pending.
-- **Related:** assessment note T1b; F-01, F-02.  **Reviewed by:** pending (Walker).
+- **Result** (10 Oct 2026; copied from `followup_results/followup_turnover.md`; the log holds 160 tests after F-03, 19 of them F-03's; the multiplicity
+  denominator; no significance claim):
+  - Reproduction gate: PASS (plain H1 residual through this code -0.1807 (-0.2505, -0.1128), 70 seed anchors).
+  - Burn-in from 16 Dec 2024 (7 days after the earliest first buy in the PnL table); no seed anchor dropped at e = 15 (one at e = 20).
+  - **Deciding statistic (e = 15, events arm, first-time share, time-adjusted residual): T = -0.0115 (-0.0168, -0.0062), 27% of seed anchors above 0.
+    Classification by the declared rules: LOWER TURNOVER** (the interval also lies inside the 2-point margin, so the difference is small).
+  - Descriptive means after burn-in: first-time share of earlier buyers 0.093 for seed anchors, 0.108 for pool anchors; <= 2 prior tokens 0.195 and 0.217.
+  - Sensitivity (all below 0): raw share difference -0.0132 (-0.0190, -0.0073); <= 2 prior tokens -0.0150 (-0.0247, -0.0065); no burn-in -0.0091
+    (-0.0158, -0.0025); crowd arm -0.0078 (-0.0119, -0.0033); e = 10 -0.0162 (-0.0245, -0.0092); e = 20 -0.0128 (-0.0180, -0.0078).
+  - **Secondary:** H1 residual on the same anchors -0.1801 (-0.2505, -0.1146); with the first-time share and event day as pool covariates -0.2143
+    (-0.2835, -0.1492) (share coefficient -2.37: a more transient crowd predicts fewer recurrers); paired difference -0.0342 (-0.0493, -0.0186).
+- **Meaning:** The dilution explanation does not hold on dev. The crowd that buys before seed anchors is slightly LESS transient than before matched
+  placebos (about 1.2 points fewer first-time wallets, roughly 11% fewer in relative terms), and a less transient crowd predicts MORE recurrers among
+  ordinary anchors. Accounting for it therefore deepens the deficit (-0.181 to -0.214): seed anchors have fewer repeat predecessors even though their
+  earlier crowd is more established. With F-01 (not rotation among linked wallets) and F-02 (only the "before" side), the deficit has now resisted three
+  candidate artefacts; its cause remains open.
+- **What it does NOT show:** nothing about any person; "first-time" means first in MELT's pre-migration data (no wallet history before 9 Dec 2024 or
+  outside pump.fun pre-migration trades); a literal one-off was not computed (point-in-time rule); placebos are not matched on time (the day covariate
+  adjusts linearly); not confirmatory (dev, H1 contrast seen); does not change the H1 outcome.
+- **Verified:** `scripts/verify_followup_turnover.py`: ALL CHECKS PASSED (59): placebo sets identical to the frozen sweep's; burn-in date recomputed; 20
+  sampled anchors (10 seed, 10 pool; 258,782 earlier-buyer slots) recomputed event by event with each earlier buyer's prior-token count from all of its
+  first buys in the PnL table, with and without burn-in; pool fits, every logged cell, the H1 secondary and the classification recomputed with an
+  independent bootstrap. `--corrupt`: fails, exit 1, after FX-04 (the first corruption was below the log's resolution and did not fail). Limit: for
+  anchors outside the sample, only errors that move a 4-decimal logged value are detectable. Not covered: PnL table, deny-list, design choices.
+- **Files:** `followup_results/followup_turnover.md`, `followup_results/followup_log.csv`; intermediates `data/derived/followup_f03_*.parquet` (git-ignored).
+  **Commit:** run at 379e08a (after FX-03); results committed with the handoff note.
+- **Related:** assessment note T1b; F-01, F-02; FX-03, FX-04, FX-05; `docs/followups/HANDOFF_F-03.md`.  **Reviewed by:** pending (Walker).
 
 ## Deviations and errors on this branch
 
@@ -254,3 +277,5 @@ Copy this block for each test, set status `proposed` before running, and complet
 | FX-01 | 10 Oct 2026 | The first logged F-01 run (commit 9b46ee2) crashed with a segmentation fault (exit 139) while computing the `own_excl` variant, after `identity` and `main`; the query joined the group-label table twice inside one large join, with DuckDB spilling to `data/tmp`, which the main session also uses. | None on the record: log rows are buffered until the report is written, so nothing reached `followup_results/followup_log.csv` and no result file was written. Intermediate parquet files of `identity` and `main` were written and are overwritten by the rerun. No group-level number was read from them. | `group_hist` now materialises the candidates' and anchors' groups once (same definitions, one join); DuckDB spills to its own folder `data/tmp/followup_f01`, memory limit 8 GB. The rerun checks the reproduction gate again through the changed code path. |
 | FX-02 | 10 Oct 2026 | The first `--corrupt` mode of `scripts/verify_followup_group_recurrence.py` removed one edge; on a cycle that leaves the partition unchanged, so the group check (a) did not fail (the R5 corruption was caught). | The verifier's ability to fail on a wrong grouping was not shown by that run. | Corruption changed to remove every edge of one wallet; (a) then fails for four groupings (13 failures in total, exit 1). The clean check passes (201). |
 | FX-03 | 10 Oct 2026 | The first logged F-03 run (commit a81f165) stopped with a DuckDB parser error: `prior` is a reserved word, used as a table and column name, after the reproduction gate had passed and before any turnover number was computed. | None: nothing was logged (rows are buffered) and no result file was written. | Renamed to `prior_tok` / `n_prior` (same definition). The rerun (a54c957) stopped the same way on the alias `day` (also reserved), again before any turnover number and with nothing logged; renamed to `day_mean`, then one `--no-log` dry run checked that the whole script runs (its report was written to a scratch file, not read, and deleted) before the logged run. |
+| FX-04 | 10 Oct 2026 | The first `--corrupt` mode of `scripts/verify_followup_turnover.py` added 1 to the first-time count of an anchor outside the event-by-event sample; the verifier PASSED, because a change of one slot in thousands moves the logged means by about 5e-6, below the 4-decimal resolution of the log. | The verifier's ability to fail was not shown by that run. Limit found: for anchors outside the sample, only errors that move a 4-decimal logged value are detectable (the same limit applies to the F-01 and F-02 verifiers). | Corruption changed to +1 on a sampled anchor (caught exactly by the event-by-event recount) and a zeroed count on an unsampled seed anchor (a broken-join error; caught in 7 cells); exit 1. Limit stated in the verifier's docstring and the F-03 record. |
+| FX-05 | 10 Oct 2026 | The three follow-up verifiers printed an 8-character address prefix for every sampled anchor, seed anchors included, against the rule that seed wallets appear only as `KOL_nnn`. Found in the F-03 corruption output. | Console output and scratch logs outside the repository only; no tracked file, result file or log row contains a prefix (result files print counts only). | Verifiers now print `KOL_nnn` for seed anchors (from the registry in `private/`) and prefixes only for ordinary wallets; scratch logs deleted; all three verifiers rerun and pass (201, 123, 59). |

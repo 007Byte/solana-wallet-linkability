@@ -93,7 +93,8 @@ def main() -> None:
     ap.add_argument("--sample", type=int, default=10)
     ap.add_argument("--corrupt", action="store_true")
     args = ap.parse_args()
-    ids = set(registry.load(config.REPO_ROOT / "private"))
+    reg = registry.load(config.REPO_ROOT / "private")   # seed anchors are printed as KOL_nnn, never as an address prefix (FX-05)
+    ids = set(reg)
     deny = set(read_pq(D / "denylist_dev.parquet")["wallet"])
     ed = read_pq(D / "followup_f01_edges.parquet")
     if args.corrupt:
@@ -163,7 +164,7 @@ def main() -> None:
     bad = 0
     for w in sample:
         ev = evs[evs["wallet"] == w]
-        check(len(ev) == tabs["identity"].loc[w, "events"], f"(b) {w[:8]}: {len(ev)} events")
+        check(len(ev) == tabs["identity"].loc[w, "events"], f"(b) {reg.get(w, w[:8])}: {len(ev)} events")
         for v in ("identity", "main", "own_excl"):
             k: dict = {}
             slots = 0
@@ -179,7 +180,7 @@ def main() -> None:
             row = tabs[v].loc[w]
             ok = abs(slots / len(ev) - row["gcrowd"]) < 1e-9 and all(sum(x >= m for x in k.values()) == row[f"R{m}"] for m in M_GRID)
             bad += not ok
-            check(ok, f"(b) {w[:8]} {v}: group crowd {slots / len(ev):.2f}, R5 {sum(x >= 5 for x in k.values())} recomputed event by event")
+            check(ok, f"(b) {reg.get(w, w[:8])} {v}: group crowd {slots / len(ev):.2f}, R5 {sum(x >= 5 for x in k.values())} recomputed event by event")
 
     # (c) fits, cells, differences, size control, classification against the follow-up log
     logged = {}

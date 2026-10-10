@@ -59,7 +59,8 @@ def main() -> None:
     ap.add_argument("--sample", type=int, default=10)
     ap.add_argument("--corrupt", action="store_true")
     args = ap.parse_args()
-    ids = set(registry.load(config.REPO_ROOT / "private"))
+    reg = registry.load(config.REPO_ROOT / "private")   # seed anchors are printed as KOL_nnn, never as an address prefix (FX-05)
+    ids = set(reg)
     deny = set(read_pq(D / "denylist_dev.parquet")["wallet"])
     a, b = splits.bounds("dev")
 
@@ -106,7 +107,7 @@ def main() -> None:
     n_after_window = 0
     for w in sample:
         ev = evs[evs["wallet"] == w]
-        check(len(ev) == tabs["before"].loc[w, "events"], f"(b) {w[:8]}: {len(ev)} events")
+        check(len(ev) == tabs["before"].loc[w, "events"], f"(b) {reg.get(w, w[:8])}: {len(ev)} events")
         for v in ("before", "after", "after_1h"):
             k: dict = {}
             slots = 0
@@ -126,7 +127,7 @@ def main() -> None:
                     k[x] = k.get(x, 0) + 1
             row = tabs[v].loc[w]
             ok = abs(slots / len(ev) - row["ycrowd"]) < 1e-9 and all(sum(x >= m for x in k.values()) == row[f"R{m}"] for m in M_GRID)
-            check(ok, f"(b) {w[:8]} {v}: crowd {slots / len(ev):.2f}, R5 {sum(x >= 5 for x in k.values())} recomputed event by event")
+            check(ok, f"(b) {reg.get(w, w[:8])} {v}: crowd {slots / len(ev):.2f}, R5 {sum(x >= 5 for x in k.values())} recomputed event by event")
     print(f"     (b) later first buys outside the dev window seen and excluded for the sampled events: {n_after_window:,}")
 
     # (d) fits, cells, differences, balance, classification
