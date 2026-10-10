@@ -22,7 +22,7 @@
 |---|---|---|
 | Development | all exploratory reads (E-024 to E-032); training of every model; grouped-CV selection of the 3 best configurations | exploratory |
 | Validation | exploratory pseudo-pair tests scored on it (X-01); **one of the 3 best configurations per cell chosen on it (E-028 step 2b, X-28)**; E-029 to E-032 reads | tuned on; cannot confirm |
-| Locked test | **never read for RQ-a.** The exploration log has only development rows and the validation log only validation rows; `eval/pairsets.py` refuses the test window. For H1 the same window was used once (D37) at the level of wallets and anchors; no pair, pair label or score was built from it | untouched for RQ-a |
+| Locked test | **never scored or modelled for RQ-a; pair sets and counts were built once for the preparation (E-033, 10 Oct; labels and counts only).** The exploration log has only development rows and the validation log only validation rows; `eval/pairsets.py` refuses the test window. For H1 the same window was used once (D37) at the level of wallets and anchors; no pair, pair label or score was built from it | untouched for RQ-a |
 The paper states this table. The locked test is therefore the only window that can confirm H2, and it is used once.
 
 ## 4. What is run
@@ -32,6 +32,9 @@ The paper states this table. The locked test is therefore the only window that c
 - **Command (the only logged run):** `python scripts/rqa_locked_test_run.py --go RUN-RQA-LOCKED-TEST-ONCE` (new script, written after approval, code at the tagged commit). It refuses without that string, refuses a second logged run (`results/rqa_test_run_log.csv`) and refuses to overwrite `results/rqa_locked_test_run.md`. Replays for verification use `--no-log`, the go string and a different `--out` and must reproduce the numeric tables bit for bit.
 - **Preparation (no model score, no baseline score is computed before the run; labels and counts only):** (i) build the test-window template filter and pair sets; (ii) count positives and negatives per signal; (iii) apply the small-cell rule (section 5); (iv) record the input checksums (`data/derived/wallet_token_pnl_pre.parquet`, `denylist_test.parquet`, the three edge tables, `templates_test.parquet`, the validation-chosen configuration table); (v) write `results/rqa_test_prep.md` and log it in `results/rqa_test_prep_log.csv`. Preparation is committed and tagged with the protocol so the run's population is fixed in advance.
 - **Preconditions, checked immediately before the run and recorded in the ledger:** `pytest` passes; the verify scripts of the model and pair features pass on dev and validation; a new `verify_rqa_locked_test_run.py` has been shown to fail on corrupted scores (on a synthetic stand-in, not on test data); clean working tree at the tagged commit; checksums match.
+
+## 4a. Preparation result (E-033, 10 Oct; `results/rqa_test_prep.md`, verified by `scripts/verify_rqa_test_prep.py`, selftest passed)
+Primary variant (floor 5, deny-list, template filter off): 118,161 eligible wallets; co-trader negative pool 825,200 pairs. Positives used (cap 10,000) and co-trading positives: **funder 10,000 / 6,868** (26,165 available), **transfer 5,468 / 2,916**, **bundle 9,994 / 8,800**; swap (labelled case) 2,397 / 2,146. Negatives at 10:1 are available in full for every signal (no shortfall); the 100:1 set falls short for every signal (a secondary only). **Small-cell rule: all three signals pass, the family is the full nine cells.** Transfer has about half the positives it had on validation (10,000), so its interval will be wider. Input checksums are in the results file and the log. No feature, model or score exists for this window.
 
 ## 5. Statistic, decision rule, small cells
 - **Statistic per cell:** Delta = AUPRC(B2) minus AUPRC(best of A0, S0, AS0) at 10:1 on the same pairs; secondaries AUC, recall at 1% and 5% false-positive rate, the 100:1 negatives, each baseline separately.
@@ -58,8 +61,8 @@ Floor sensitivity 1 / 3 / 5 / 10 and the template filter on and off (E-030's eig
 | Step | What | Rough effort |
 |---|---|---|
 | 1 | Walker's decisions (section 2) | **Done 10 Oct (D53); bootstrap-unit deviation is X-31** |
-| 2 | Test-window support: template filter for `test`, pair sets and the feature script behind a window argument that cannot score without the go string (a guarded wrapper; the test-window refusal in `eval/pairsets.py` stays for every other caller) | 1 to 2 days |
-| 3 | Preparation run (labels and counts only), `rqa_test_prep.md`, small-cell rule applied | 0.5 day |
+| 2 | **Done 10 Oct (E-033).** Test-window support: template filter for `test`, pair sets and the feature script behind a window argument that cannot score without the go string (a guarded wrapper; the test-window refusal in `eval/pairsets.py` stays for every other caller) | 1 to 2 days |
+| 3 | **Done 10 Oct (E-033):** preparation run, `results/rqa_test_prep.md`; small-cell rule applied: all three signals pass, **family = 9 of 9 cells** | 0.5 day |
 | 4 | `rqa_locked_test_run.py` and `verify_rqa_locked_test_run.py`; shown to fail on corruption; dress rehearsal on the **validation** window with the same code and a different go string, compared with E-028 step 2b | 2 days |
 | 5 | Ninad reads the model code and this protocol (X-21 open; the rule "no number without a second reader") | Ninad |
 | 6 | Commit, push, tag `rqa-locked-test-protocol`; Walker's go; run once; verify; record (register entry, status documents, ledger) | 1 day |

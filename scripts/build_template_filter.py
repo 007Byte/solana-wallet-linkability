@@ -7,9 +7,10 @@ Rule v1 (`--rule v1`, kept only to reproduce its failure: it flagged 95% of wall
 10+ unlinked near-duplicates in either half.
 
 Deny-listed wallets are removed first. Writes data/derived/templates_<window>.parquet (not committed) and
-results/template_filter_v2_summary.md (v1: results/template_filter_summary.md). Refuses the locked test.
+results/template_filter_v2_summary.md (v1: results/template_filter_summary.md). Refuses the locked test unless `--window test` is given (RQ-a preparation, label-free).
 
     python scripts/build_template_filter.py [--rule v1|v2]
+    python scripts/build_template_filter.py --window test     # opt-in: only the locked-test window, for the RQ-a preparation (E-033); writes templates_test.parquet and a separate summary
 """
 import sys
 from pathlib import Path
@@ -54,6 +55,7 @@ def deny_wallets(window):
 
 
 def main():
+    only_test = len(sys.argv) > 2 and sys.argv[1:3] == ["--window", "test"]   # opt-in, RQ-a locked-test preparation (E-033); the default run is unchanged
     pre = (config.parquet_dir() / "pre_migration_tx").as_posix() + "/*.parquet"
     raw = config.raw_dir()
     tmp = config.REPO_ROOT / "data" / "tmp"
@@ -68,8 +70,10 @@ def main():
 
     lines = ["# Template-bot filter summary (counts only)" if RULE == "v1" else "# Template-bot filter v2 summary (counts only)", "",
              INTRO_V1 if RULE == "v1" else INTRO_V2, ""]
-    for window in ("dev", "val"):
-        wallets, a, b, total = ppl.prepare(window, "time", 40)
+    if only_test:
+        lines[2] = lines[2].replace("locked test not built.", "built for the locked-test window as RQ-a preparation (E-033), label-free.")
+    for window in (("test",) if only_test else ("dev", "val")):
+        wallets, a, b, total = ppl.prepare(window, "time", 40, allow_test=only_test)
         wallets = np.asarray(wallets)
         ok = ~np.isin(wallets, list(deny_wallets(window)))
         wallets, a, b, total = wallets[ok], a[ok], b[ok], total[ok]
@@ -140,8 +144,9 @@ def main():
                 lines.append(f"| share 10%, K = {k} | {int(f2.sum()):,} | {int((f2 & flag).sum()):,} |")
         lines.append("")
         print(f"{window}: flagged {int(flag.sum()):,} of {len(wallets):,}", flush=True)
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"wrote {OUT}")
+    out = OUT.with_name(OUT.stem + "_test.md") if only_test else OUT
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"wrote {out}")
 
 
 if __name__ == "__main__":

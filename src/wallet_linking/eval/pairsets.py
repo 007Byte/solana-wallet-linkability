@@ -26,6 +26,7 @@ from wallet_linking.signals import edges
 
 SIGNALS = ["funder", "transfer", "bundle", "swap"]    # swap is the labelled case (D24)
 CAP_POS, SEED = 10_000, 20261009
+TEST_PREP_TOKEN = "RQA-TEST-PREPARATION-LABELS-AND-COUNTS-ONLY"   # opens the locked-test window for the preparation of E-033 only; the guarded run has its own go string
 
 
 def auc_rank(pos: np.ndarray, neg: np.ndarray) -> float:
@@ -86,9 +87,9 @@ class Variant:
 
 
 class PairSets:
-    def __init__(self, window: str = "dev", log=print):
-        if window == "test":
-            raise ValueError("pair sets are built for development and validation only here; the locked test needs its own protocol")
+    def __init__(self, window: str = "dev", log=print, test_token: str = ""):
+        if window == "test" and test_token != TEST_PREP_TOKEN:
+            raise ValueError("pair sets are built for development and validation only here; the locked test needs its own protocol (docs/RQA_LOCKED_TEST_PROTOCOL.md): only scripts/rqa_test_prep.py (labels and counts) passes the preparation token")
         self.window, self.log = window, log
         D = config.REPO_ROOT / "data" / "derived"
         raw = config.raw_dir()

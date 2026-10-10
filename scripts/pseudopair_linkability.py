@@ -26,8 +26,8 @@ SEED = 20261007
 STRATA = [("40-79 tokens", 40, 80), ("80-199 tokens", 80, 200), ("200+ tokens", 200, 10**9)]
 
 
-def load_rows(window: str, min_tokens: int) -> pd.DataFrame:
-    if window not in ("dev", "val"):
+def load_rows(window: str, min_tokens: int, allow_test: bool = False) -> pd.DataFrame:
+    if window not in ("dev", "val") and not (window == "test" and allow_test):
         sys.exit("refusing: this script only runs on the development and validation windows (the locked test is run once, under the protocol)")
     a, b = splits.bounds(window)
     q = f"""
@@ -40,8 +40,9 @@ def load_rows(window: str, min_tokens: int) -> pd.DataFrame:
     return duckdb.sql(q).df()
 
 
-def prepare(window: str, mode: str, min_tokens: int):
-    rows = load_rows(window, min_tokens)
+def prepare(window: str, mode: str, min_tokens: int, allow_test: bool = False):
+    """allow_test is set only by the preparation of the RQ-a locked test (E-033), which builds the label-free template filter."""
+    rows = load_rows(window, min_tokens, allow_test)
     d = pp.split_halves(rows, mode, min_per_half=min_tokens // 2)
     wallets, a, b = pp.paired_matrices(pp.behaviour_features(d))
     total = d.groupby("wallet").size().reindex(wallets).to_numpy()

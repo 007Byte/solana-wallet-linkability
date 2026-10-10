@@ -49,7 +49,7 @@ Umbrella question (EVAL_SPEC section 1): *how consistently public on-chain behav
 |---|---|---|---|
 | Development | everything (exploratory; 1,921 logged tests on 10 Oct; the KOL contrast seen) | none (exploratory) | proxies, baselines, pair features, B1 and B2 (out of fold) and the ablation read here |
 | Validation | **yes**: the 7 Oct old-H3 anchored test (dev and validation), proxy models scored on validation, deny-list and anchor counts (DEVIATIONS X-01) | run once (E-021), but the window is not blind for H1 | proxy transfer tests (E-007); **from 10 Oct the B1 and B2 hold-out and the choice of one of 3 configurations per cell (E-028 step 2b, X-28): tuned on, no longer clean for RQ-a**; the RQ-a reads of validation are logged in `rqa_validation_log.csv` |
-| Locked test | no (only counts, preparation and the deny-list) | run once (E-023), the only window never inspected for H1; underpowered | never touched; the only window left for a confirmatory RQ-a claim |
+| Locked test | no (only counts, preparation and the deny-list) | run once (E-023), the only window never inspected for H1; underpowered | pair sets and counts built for the preparation only (E-033, 10 Oct; labels and counts, no feature, no model, no score); never scored; the only window left for a confirmatory RQ-a claim |
 
 **Threats (and what we do).**
 - *Construct:* positives are public-signal links, not same-owner (proxy); negatives are co-traders (hard, but co-active by construction). We call results "recovery of signal-linked pairs", never owner accuracy; we report B0's finding that the hard negatives make co-entry uninformative.
