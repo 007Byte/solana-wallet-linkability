@@ -1,0 +1,31 @@
+# How RQ-a results are worded (written 10 Oct 2026, D49; update whenever an RQ-a result lands)
+
+Purpose: the RQ-a numbers (B1, B2, baselines) are easy to over-read. This file fixes the sentences that may be used in the report, the slides and conversations, and the sentences that may not, in the way `docs/H1_WORDING.md` does for H1. Numbers come from `results/` only; each sentence names its evidence (register entry) and its status.
+
+## 1. What the positives and negatives are
+- **Positives** are wallet pairs linked by a public on-chain signal (funder, transfer, bundle; swap as a small labelled case). They are a **proxy for common control**, not proven same-owner pairs. The linkable population is small (about 12% of wallets) and bot-heavy.
+- **Negatives** are hard co-trader pairs (same token, first buys within 30 s, linked by no signal), 10:1 or 100:1, stratified by the activity decile of the less active wallet.
+- Say "pairs linked by a public signal" or "signal-linked pairs"; never "same-owner pairs", never "linked wallets" without the qualifier.
+
+## 2. Sentences that may be used (with evidence)
+| Claim | Wording | Evidence, status |
+|---|---|---|
+| Label-free similarity | "Similarity of activity and typical trade size alone separates signal-linked pairs from hard co-trader negatives (AUC 0.78 to 0.98 on development)." | E-026, exploratory |
+| Co-entry | "Early-buyer co-occurrence adds nothing beyond coverage against co-trader negatives: its AUC is a coverage effect." | E-024, E-025, exploratory |
+| Model gain | "A gradient-boosting model on behavioural pair features separates signal-linked pairs from hard negatives better than the best label-free baseline on development (out of fold) and on the later validation window: configuration C AUC 0.962 to 0.966 for funder, transfer and bundle against 0.739 to 0.884 for activity-and-size similarity; the gain holds in the co-trading-restricted evaluation and for pairs of wallets not seen in training." | E-028 steps 1 and 2b, exploratory hold-out (validation tuned on, X-28) |
+| What carries it | "For funder and transfer the gain is spread over redundant behaviour groups (trade size, token overlap, time of day, activity); for bundle trade size carries it." | E-029, exploratory |
+| Graph heuristic | "A heuristic that uses only edges of other signals (B1) is far below the label-free baseline for funder, transfer and bundle." | E-028, exploratory |
+
+## 3. Sentences that may NOT be used
+- "Wallets can be linked / identified / attributed" or any sentence about a person or an owner.
+- "B2 recovers X% of linked wallets" (the metric is a ranking of pairs against hard negatives, not a recovery rate of owners).
+- Any swap number as a behavioural result: swap positives share one transaction, so every behaviour group separates them by construction (X-27). Swap is reported only as a labelled case, never pooled and never in a headline.
+- Any configuration A or B gain as a behavioural gain: edge features of other signals are inflated by the negative sampler (X-26). Configuration C is the clean behavioural read.
+- "Confirmed" or "significant" for RQ-a: nothing is confirmatory until the locked-test protocol (M8) is run once; the validation window has been used for model choice (X-28).
+- Comparing AUPRC levels between development (ratio about 3:1, X-25) and validation (10:1); compare differences against the baseline on the same pairs.
+
+## 4. Mandatory qualifiers (travel with every RQ-a number)
+Proxy labels in a bot-heavy population; hard co-trader negatives stratified on the less active wallet's activity only; one data source and period; the gain is an association with strongly self-similar (script-like) wallet pairs, not evidence about owners; dev numbers are optimistic by the grid selection; the model fitting is verified by determinism only.
+
+## 5. When this file must be updated
+After the sensitivity analyses (floor, template filter, calibration, failure analysis) and after the locked-test run for RQ-a: add the confirmatory sentence and its status, and re-check section 3.

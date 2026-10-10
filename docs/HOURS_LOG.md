@@ -8,6 +8,8 @@ Task W1-05 (start the hours log) was never done; nothing is recorded before 9 Oc
 |---|---|---|---|---|
 | 2026-10-09 | Walker | | (decisions and review of D24 to D43, E-014 to E-026) | to be filled by Walker |
 | 2026-10-09 | Ninad | | | to be filled by Ninad |
+| 2026-10-10 | Walker | | (decisions and review of D44 to D49; E-027 to E-029; pair-feature spec, features, B1 and B2 dev and validation reads, ablation, documentation audit) | to be filled by Walker (the agent cannot supply hours) |
+| 2026-10-10 | Ninad | | | to be filled by Ninad; the RQ-a code is waiting for his review (W2-30) |
 
 ## Weekly summary (filled at the weekly sync)
 | Week | Walker (h) | Ninad (h) | Planned (h) | Cuts or changes | Blockers |

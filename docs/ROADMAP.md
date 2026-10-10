@@ -1,6 +1,6 @@
 # Roadmap and milestones
 
-Each milestone says **what it proves or tests**, which hypothesis it serves, what must be true before it starts, what must exist when it ends (so that it is verifiable and documented), who owns it, when, what could go wrong, and its status. A milestone is finished only when its exit criteria are met AND the experiment register, ledger, results index and `docs/STATUS.md` are updated (`docs/RECORD_KEEPING_STANDARD.md`). Dates follow the 8-week plan (`docs/PLAN_v3.md` section 8): presentation Tue 1 Dec, final report Tue 15 Dec, code freeze Fri 20 Nov. Status as of 9 Oct 2026. Task-level detail: `docs/TASKS.md`; gates: `docs/PHASES.md`; hypotheses: `docs/RESEARCH_PLAN.md` section 3.
+Each milestone says **what it proves or tests**, which hypothesis it serves, what must be true before it starts, what must exist when it ends (so that it is verifiable and documented), who owns it, when, what could go wrong, and its status. A milestone is finished only when its exit criteria are met AND the experiment register, ledger, results index and `docs/STATUS.md` are updated (`docs/RECORD_KEEPING_STANDARD.md`). Dates follow the 8-week plan (`docs/PLAN_v3.md` section 8): presentation Tue 1 Dec, final report Tue 15 Dec, code freeze Fri 20 Nov. Status as of 10 Oct 2026 (after D48). Task-level detail: `docs/TASKS.md`; gates: `docs/PHASES.md`; hypotheses: `docs/RESEARCH_PLAN.md` section 3.
 
 ## Overview
 | M | Milestone | Serves | Due | Status |
@@ -41,20 +41,21 @@ Each milestone says **what it proves or tests**, which hypothesis it serves, wha
 - **Evidence:** E-024 to E-026. **Limitation:** dev only; proxy labels.
 
 ### M5 Scientific-record infrastructure (in progress, due 12 Oct)
-- **Proves nothing scientific; it makes everything else defensible.** **Exit:** `docs/RECORD_KEEPING_STANDARD.md`, `RESEARCH_PLAN.md`, `METHODS_AND_STATISTICS.md`, `ROADMAP.md`, `EXPERIMENT_REGISTER.md` (all 26 experiments backfilled), `DEVIATIONS.md`, `PAPER_OUTLINE.md`, `HOURS_LOG.md`, `CONTRIBUTIONS.md`, `scripts/capture_provenance.py` + `results/provenance.md` + `requirements.lock.txt`; tests keep the register and the results index complete.
+- **Proves nothing scientific; it makes everything else defensible.** **Exit:** `docs/RECORD_KEEPING_STANDARD.md`, `RESEARCH_PLAN.md`, `METHODS_AND_STATISTICS.md`, `ROADMAP.md`, `EXPERIMENT_REGISTER.md` (E-001 to E-029; the first 26 backfilled, later ones recorded when run), `DEVIATIONS.md`, `PAPER_OUTLINE.md`, `HOURS_LOG.md`, `CONTRIBUTIONS.md`, `scripts/capture_provenance.py` + `results/provenance.md` + `requirements.lock.txt`; tests keep the register and the results index complete.
 - **Owner:** Walker + agent; **Ninad to read** the register and the standard.
 
 ### M6 Reviews and approvals (due 16 Oct)
-- **Why:** the second-reader rule, ethics and licence compliance are preconditions for a publishable paper. **Exit:** Ninad has read E-001 to E-026 and the design documents and records `reviewed by`; human-subjects determination from Prof. Singhal (W2-17); terms-of-use note for the leaderboard source (W2-10) and for using archived copies; G0 initials.
+- **Why:** the second-reader rule, ethics and licence compliance are preconditions for a publishable paper. **Exit:** Ninad has read E-001 to E-029, the RQ-a code and the design documents and records `reviewed by`; human-subjects determination from Prof. Singhal (W2-17); terms-of-use note for the leaderboard source (W2-10) and for using archived copies; G0 initials.
 - **Risk:** Ninad's availability; a negative ethics or ToS finding would change data use.
 
 ### M7 RQ-a models (due 1 Nov)
 - **Tests H2 (development stage):** does anything beyond activity and size recover linked pairs? **Work:** B1 (graph heuristic with evidence weights), B2 (gradient boosting on pair features: token overlap, co-entry timing, lead-lag, same-slot activity, size and hold-time similarity), held-out-signal configurations A, B, C implemented in `eval/heldout.py` and `eval/metrics.py`, dev reads against AS0 with paired intervals.
 - **Entry:** M4 (done) and the pair-feature specification `docs/PAIR_FEATURES_SPEC.md` (done, D44, written before coding). **Exit:** dev results per tier and configuration, verify scripts, register entries; a decision on whether B2 beats AS0 on dev (descriptive).
-- **Risk:** B2 does not beat AS0 (then the finding is that activity and size carry the signal; still publishable if documented); leakage between features and labels (held-out configurations exist for this).
+- **Status 10 Oct: in progress.** **Done and verified:** spec (D44, W2-33); features (E-027, D45, W2-34); B1 and B2 development read out of fold (E-028 step 1, D46); group ablation (E-029, D47); validation hold-out with restricted and wallet-disjoint rows (E-028 step 2b, D48). **Result so far (exploratory; validation tuned on, X-28):** B2 beats the best label-free baseline (AS0) in every cell, configuration C AUC 0.962 to 0.966 for funder, transfer and bundle against 0.739 to 0.884; B1 weak; swap contaminated (X-27); configurations A and B inflated (X-26). **Left (W2-36):** floor and template-filter sensitivity, calibration check, failure analysis, clean-checkout rerun. **Evidence:** E-027, E-028, E-029; deviations X-23 to X-28.
+- **Risk:** B2 does not beat AS0 (it does so far; the finding would otherwise be that activity and size carry the signal); leakage between features and labels (held-out configurations exist for this; swap is contaminated by construction); optimism from tuning (the locked test is the only untouched RQ-a window).
 
 ### M8 RQ-a confirmatory evaluation (due 8 Nov)
-- **Tests H2:** pre-registered, on validation (choose) and the locked test (once). **Entry:** a protocol written and tagged first (as for H1), the activity floor sensitivity 1 / 3 / 5 / 10, the token-cluster bootstrap, a window-exposure statement for RQ-a (validation is already used for proxy reads). **Exit:** gate G-H1 (RQ-a part), results per tier and configuration with intervals.
+- **Tests H2:** pre-registered, on validation (choose) and the locked test (once). **Entry:** a protocol written and tagged first (as for H1), the activity floor sensitivity 1 / 3 / 5 / 10, the token-cluster bootstrap, a window-exposure statement for RQ-a (validation is now used for model choice, X-28, and for proxy reads before that), Walker's decisions on open decision 4, the Holm family, the negative-sampler artefact (X-26) and whether swap is reported (task W2-37). **Exit:** gate G-H1 (RQ-a part), results per tier and configuration with intervals.
 - **Risk:** locked-test power for small tiers (swap labelled case).
 
 ### M9 RQ-c simulation (due 15 Nov)

@@ -12,7 +12,7 @@ The paper is written from the record, not from memory. Every claim below names t
 | 4 Methods | H1 design (anchors, placebos, size-adjusted statistic, calibration, equivalence); RQ-a design (labels, hard negatives, baselines, held-out configurations) | `METHODS_AND_STATISTICS.md` |
 | 5 Pre-registration and record-keeping | what was frozen when (tags), the single-run protocols, the deviation log, the exposure of each window | `PREREGISTRATION.md`, `DEVIATIONS.md`, `RESEARCH_PLAN.md` 6 |
 | 6 Results: H1 | primary cell by window, grid, equivalence curve, secondaries, calibration, diagnostics | E-014 to E-023 |
-| 7 Results: RQ-a | baselines (naive, B0, A0, S0, AS0), B1, B2 per tier and configuration, ablation, filters | E-006 to E-010, E-024 to E-026, M7, M8 |
+| 7 Results: RQ-a | baselines (naive, B0, A0, S0, AS0), B1, B2 per tier and configuration, ablation, filters, construction artefacts | E-006 to E-010, E-024 to E-029, M7, M8; wording in `RQA_WORDING.md` |
 | 8 Results: RQ-c | simulation of evasion practices | M9 |
 | 9 Discussion | what behaviour reveals and what it does not; privacy implications; the unexplained deficit; the strong activity-and-size baseline | claim table |
 | 10 Limitations | exposure table, proxy labels, survivorship in the KOL seeds, one source and period, underpowered test window, optimistic intervals | `RESEARCH_PLAN.md` 6; `DEVIATIONS.md` |
@@ -20,7 +20,7 @@ The paper is written from the record, not from memory. Every claim below names t
 | 12 Conclusion | | |
 | Appendices | full grids; equivalence tables; deviations log; experiment register (as supplementary material); provenance | `results/`, `DEVIATIONS.md`, `EXPERIMENT_REGISTER.md`, `results/provenance.md` |
 
-## Claim-to-evidence map (status 9 Oct)
+## Claim-to-evidence map (status 10 Oct)
 | # | Claim | Evidence (register) | Class | Caveat that must be stated |
 |---|---|---|---|---|
 | C1 | The data layer is internally consistent and the point-in-time builders do not leak the future | E-001, E-019 | audit | edge builders only; downstream tables have their own checks |
@@ -32,9 +32,13 @@ The paper is written from the record, not from memory. Every claim below names t
 | C7 | The placebo-fitted size-adjusted statistic is unbiased under a placebo-versus-placebo null (false-positive rate 2% to 10%) and a raw or per-slot comparison is size-confounded | E-014, E-015 | calibration | log-linear model; anchors share tokens |
 | C8 | Label-free similarity of activity and trade size separates signal-linked pairs from hard co-trader negatives (combined AUC 0.78 to 0.98 on dev) | E-026, E-007, E-010 | exploratory (dev) | proxy labels; bot-heavy population; negatives stratified on the less active wallet's activity only; to be confirmed in M8 |
 | C9 | Early-buyer co-occurrence beyond a permutation null (B0) adds no linkage evidence against co-trader negatives: its AUC is a coverage effect | E-024, E-025 | exploratory (dev) | negatives are co-early by construction |
-| C10 | A pair-feature model B2 does / does not beat the best label-free baseline | M7, M8 (not yet) | pending | |
-| C11 | Effect sizes of evasion practices under behaviour-only linking | M9 (not yet) | pending | simulation |
-| C12 (method) | Pre-registered, single-run, guarded confirmatory protocols with a placebo-fitted adjustment and a calibrated minimum detectable effect make a null result interpretable | E-014 to E-023, `DEVIATIONS.md` | methodological | the process had flaws that are disclosed (X-01 to X-11) |
+| C10 | A gradient-boosting model on behavioural pair features (B2) separates signal-linked pairs from hard co-trader negatives better than the best label-free baseline (activity and size similarity): configuration C validation AUC 0.965 funder, 0.966 transfer, 0.962 bundle against 0.884, 0.739, 0.873; AUPRC difference +0.31 to +0.41 at 10:1; the gain holds in the co-trading-restricted evaluation and for wallet-disjoint pairs; dev out of fold agrees | E-027, E-028 (steps 1 and 2b) | exploratory (dev out of fold; validation hold-out tuned on, X-28) | proxy labels in a bot-heavy population; hard negatives stratified on the less active wallet's activity only; dev read optimistic by grid selection; model fitting verified by determinism only; confirmation needs the locked test (M8, not run) |
+| C11 | What carries B2's gain: for funder and transfer it is spread over redundant groups (trade size, token overlap, time of day, activity; leave-one-group-out costs at most 0.03 AUC); for bundle trade size carries it; timing, lead-lag, same-slot and early-entry features alone are weak | E-029 | exploratory (dev) | correlated groups; ablation on fixed hyperparameters; bundle SIZE finding not tested on validation |
+| C12 | The RQ-a evaluation has construction artefacts that inflate some cells: co-trade qualification (controlled), edge features inflated by negatives that are unlinked under every signal (configurations A and B), swap positives separable by every behaviour group because they share one transaction (swap never a headline), dev folds dropping two thirds of negatives | E-027, E-028, E-029, X-25 to X-27 | methodological / audit | the artefacts were found by the authors after designing the evaluation; documented before any gain was interpreted |
+| C13 | B1 (a graph heuristic using only edges of other signals) is far below the label-free baseline for funder, transfer and bundle | E-028 | exploratory | edge features are inflated in B1's favour (X-26), so its weakness is not an artefact of the sampler |
+| C14 | Effect sizes of evasion practices under behaviour-only linking | M9 (not yet) | pending | simulation |
+| C15 (method) | Pre-registered, single-run, guarded confirmatory protocols with a placebo-fitted adjustment and a calibrated minimum detectable effect make a null result interpretable | E-014 to E-023, `DEVIATIONS.md` | methodological | the process had flaws that are disclosed (X-01 to X-11) |
+| C16 (method) | A written-first specification with a leakage matrix, independent verify scripts shown to fail on corrupted input, and a deviation log let the authors find and disclose feature and evaluation artefacts before reading gains | E-027 to E-029, `PAIR_FEATURES_SPEC.md`, X-23 to X-28 | methodological | the verify scripts check scores and features, not the model fitting |
 
 ## Planned figures and tables
 | Item | Content | Source |
@@ -44,7 +48,9 @@ The paper is written from the record, not from memory. Every claim below names t
 | Fig 3 | Equivalence sensitivity curve for validation and the test | `validation_run.md`, `locked_test_run.md` |
 | Fig 4 | Grid (e x m x arm) of the adjusted statistic, one panel per window | same |
 | Fig 5 | Null contrast calibration (mean, SE, false-positive rate) | `placebo_diagnostics.md`, `validation_prep.md`, `test_prep.md` |
-| Fig 6 | Baselines: AUC and recall at 1% FPR per signal for naive, B0, A0, S0, AS0 (and B1, B2) | `baselines_dev_read.md`, `b0_dev_read.md`, M7 |
+| Fig 6 | Baselines: AUC and recall at 1% FPR per signal for naive, B0, A0, S0, AS0 (and B1, B2) | `baselines_dev_read.md`, `b0_dev_read.md`, `model_dev_read.md`, `model_val_read.md` |
+| Fig 7 | B2 group ablation per cell (one-group-only and leave-one-group-out AUC) | `ablation_dev_read.md`, `ablation_mechanism.md` |
+| Table 5 | B2 minus best baseline per cell: full, restricted, wallet-disjoint, with intervals | `model_val_read.md`, `model_dev_read.md` |
 | Table 1 | Dataset and population counts | `dataset_summary.md` |
 | Table 2 | Window exposure | `RESEARCH_PLAN.md` 6 |
 | Table 3 | Deviations (summary) | `DEVIATIONS.md` |
