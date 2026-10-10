@@ -119,13 +119,13 @@ def main() -> None:
     # ---- prior tokens of every candidate at each of its first buys (point-in-time: strictly earlier first-buy keys) ----
     t0 = con.execute("select min(first_buy_ts) from pnl where first_buy_key is not null").fetchone()[0]
     burn = int(t0) + BURN_DAYS * 86400
-    con.execute("""create table prior as select wallet, mint, rank() over (partition by wallet order by first_buy_key) - 1 prior
+    con.execute("""create table prior_tok as select wallet, mint, rank() over (partition by wallet order by first_buy_key) - 1 n_prior
                    from pnl where first_buy_key is not null and wallet in (select distinct wallet from pc)""")
     log("prior-token table built")
     agg = {}
     for bname, cond in (("burn", f"e.ats >= {burn}"), ("noburn", "true")):
-        s = con.execute(f"""select e.aw wallet, count(*) slots, sum(case when r.prior = 0 then 1 else 0 end) ft, sum(case when r.prior <= 2 then 1 else 0 end) nn
-                            from ev e join pc p on p.mint = e.mint and p.wallet <> e.aw and p.bk < e.ak join prior r on r.wallet = p.wallet and r.mint = p.mint
+        s = con.execute(f"""select e.aw wallet, count(*) slots, sum(case when r.n_prior = 0 then 1 else 0 end) ft, sum(case when r.n_prior <= 2 then 1 else 0 end) nn
+                            from ev e join pc p on p.mint = e.mint and p.wallet <> e.aw and p.bk < e.ak join prior_tok r on r.wallet = p.wallet and r.mint = p.mint
                             where {cond} group by 1""").df()
         evn = con.execute(f"select aw wallet, count(*) nev, avg(ats) / 86400.0 day from ev e where {cond} group by 1").df()
         t = anchors[["wallet", "is_kol", "events"]].merge(evn, on="wallet", how="left").merge(s, on="wallet", how="left")
