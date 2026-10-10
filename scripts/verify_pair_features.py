@@ -25,7 +25,7 @@ from wallet_linking import config
 from wallet_linking.eval import pairfeatures as pf
 from wallet_linking.eval import splits
 
-WINDOW, K, S_MIN = "dev", 10, 3
+K, S_MIN = 10, 3
 SIGNALS = ["funder", "transfer", "bundle", "swap"]
 FAILS: list[str] = []
 
@@ -54,12 +54,14 @@ def expected_features(config_name: str, label: str) -> set:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sample", type=int, default=60)
+    ap.add_argument("--window", choices=["dev", "val"], default="dev")
     args = ap.parse_args()
+    WINDOW, suf = args.window, ("" if args.window == "dev" else "_val")
     D = config.REPO_ROOT / "data" / "derived"
     a, b = splits.bounds(WINDOW)
     con = duckdb.connect()
     load = lambda n: con.execute(f"select * from read_parquet('{(D / n).as_posix()}')").df()
-    M, wal, sdt, edges_df = load("verify_pf_pairs.parquet"), load("verify_pf_wallets.parquet"), load("verify_pf_sd.parquet"), load("verify_pf_edges.parquet")
+    M, wal, sdt, edges_df = load(f"verify_pf_pairs{suf}.parquet"), load(f"verify_pf_wallets{suf}.parquet"), load(f"verify_pf_sd{suf}.parquet"), load(f"verify_pf_edges{suf}.parquet")
     wmap = dict(zip(wal["wid"], wal["wallet"]))
     sd_a, sd_m = float(sdt["sd_ln_act"][0]), float(sdt["sd_size"][0])
     pnl = (D / "wallet_token_pnl_pre.parquet").as_posix()
