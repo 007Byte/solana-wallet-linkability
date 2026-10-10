@@ -76,6 +76,10 @@ Copy this block for each test, set status `proposed` before running, and complet
   4. **Group-level counts.** For anchor A and group G: k(A, G) = number of A's events on which at least one member of G (an eligible candidate) first bought the
      token strictly before A. G is a recurrer if k >= m. Group crowd = mean over A's events of the number of distinct groups with an earlier member. The
      residual uses group R and group crowd (consistent units), with the pool fit redone at group level. Secondary: group R with the address-level crowd.
+     *Clarifications (10 Oct, after commit d3bc3a2, before any run):* matching uses the anchor's address-level size (tokens, events, entry rank, and the
+     address-level crowd for the crowd arm), so every variant uses exactly the frozen sweep's placebo sets in both arms; only the recurrence outcome changes.
+     Eligibility stays the frozen one (address crowd > 0). If a variant leaves an anchor with no earlier group (possible only when its own group is
+     excluded), that anchor is dropped from that variant's cells (a seed anchor with all its placebos; a placebo from its seed anchor's mean) and the count is reported.
   5. **The anchor's own group.** Wallets linked to the anchor are candidates at address level (only the anchor itself is excluded), so they stay candidates
      here (primary). Sensitivity arm: exclude every member of the anchor's own group. The number of anchors (seed and placebo) whose own group recurs is reported.
   6. **Reproduction check, same code path.** The script is also run with the identity grouping (every wallet its own group); it must reproduce the published dev
