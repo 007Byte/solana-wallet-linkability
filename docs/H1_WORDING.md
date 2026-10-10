@@ -36,6 +36,8 @@ bundles, size and timing fingerprints; RQ-a) are measured separately and some ar
 - Equivalence curve at the primary cell: the interval lies below +log 1.25 ("excess above 25% ruled out" would hold) but rho_min = 1.285, so it does not lie inside the two-sided band at 25% (it does at 30%).
 - The sweep and stage 2b (the recurring group is no earlier before its own anchor than before placebo anchors) share the same dev placebo data: two views of one window, not independent replications. The wording must not lean on their agreement; the claim rests on validation.
 
+**Exposure note (9 Oct, DEVIATIONS X-01, X-02):** the validation window had been inspected by exploratory tests before the design was frozen, so the validation result is pre-registered and single-run but not blind; the locked test is the only never-inspected window. Any sentence about the validation result must carry this, and the headline claim is the agreement of the three windows.
+
 ## 4b. Validation outcome, worded by the protocol (9 Oct; applied mechanically)
 "At equal size, KOL anchors have fewer recurrers than matched placebos (-0.193, 95% interval -0.265 to -0.125; about 18% fewer), at the primary cell and in all 18 events-arm and crowd-arm cells of the declared grid; excess recurrence above 25% is ruled out for this window (minimum detectable effect 1.154); the cause is not established." Scope sentence attached (section 2). H1 outcome tier: none. The raw count alone would classify as equivalent within 25%; that divergence is reported, not used to change the classification. Do not write "KOLs recur significantly less" without the qualifier, and never a statement about coordination or about wallets being unlinkable.
 

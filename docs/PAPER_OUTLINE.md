@@ -1,0 +1,62 @@
+# Paper outline and claim-to-evidence map
+
+The paper is written from the record, not from memory. Every claim below names the experiment-register entries that support it, the strength of the evidence (confirmatory, exploratory, audit), and the caveat that must travel with it. A claim without an entry here, or whose entries are not finished, does not go in the paper. Written 9 Oct 2026 (D43); updated whenever a result lands. Venue not chosen (task for Walker); structure follows the usual empirical security/privacy paper (introduction, background, threat model and data, methods, pre-registration, results, discussion, limitations, ethics and availability).
+
+## Structure and sources
+| Section | Content | Source documents |
+|---|---|---|
+| Abstract | one paragraph: question, design, headline findings with numbers, limits | written last, from the claim table |
+| 1 Introduction | pseudonymity on public ledgers; why behaviour-based clustering matters; the two questions (H1, H2); contributions | `RESEARCH_PLAN.md` 1 to 3; `PRIOR_WORK.md` |
+| 2 Background and related work | wallet clustering, copy-trading and insider-ring claims, address-linking heuristics, hard negatives and evaluation pitfalls | `PRIOR_WORK.md`, `ONLINE_RESOURCES.md` (to be turned into a reference list) |
+| 3 Threat model and data | adversary (laptop, public data); MELT; windows; KOL seeds and their dating; population filters | `RESEARCH_PLAN.md` 2, 4; `DATA_SOURCES.md`; `DATA_NOTES.md` |
+| 4 Methods | H1 design (anchors, placebos, size-adjusted statistic, calibration, equivalence); RQ-a design (labels, hard negatives, baselines, held-out configurations) | `METHODS_AND_STATISTICS.md` |
+| 5 Pre-registration and record-keeping | what was frozen when (tags), the single-run protocols, the deviation log, the exposure of each window | `PREREGISTRATION.md`, `DEVIATIONS.md`, `RESEARCH_PLAN.md` 6 |
+| 6 Results: H1 | primary cell by window, grid, equivalence curve, secondaries, calibration, diagnostics | E-014 to E-023 |
+| 7 Results: RQ-a | baselines (naive, B0, A0, S0, AS0), B1, B2 per tier and configuration, ablation, filters | E-006 to E-010, E-024 to E-026, M7, M8 |
+| 8 Results: RQ-c | simulation of evasion practices | M9 |
+| 9 Discussion | what behaviour reveals and what it does not; privacy implications; the unexplained deficit; the strong activity-and-size baseline | claim table |
+| 10 Limitations | exposure table, proxy labels, survivorship in the KOL seeds, one source and period, underpowered test window, optimistic intervals | `RESEARCH_PLAN.md` 6; `DEVIATIONS.md` |
+| 11 Ethics, dual use, availability | no identification of persons, pseudonymised seeds, no lookup tool, code and aggregates released, data licence | `RESEARCH_PLAN.md` 8, 9 |
+| 12 Conclusion | | |
+| Appendices | full grids; equivalence tables; deviations log; experiment register (as supplementary material); provenance | `results/`, `DEVIATIONS.md`, `EXPERIMENT_REGISTER.md`, `results/provenance.md` |
+
+## Claim-to-evidence map (status 9 Oct)
+| # | Claim | Evidence (register) | Class | Caveat that must be stated |
+|---|---|---|---|---|
+| C1 | The data layer is internally consistent and the point-in-time builders do not leak the future | E-001, E-019 | audit | edge builders only; downstream tables have their own checks |
+| C2 | Signal-linked pairs (funder, transfer, bundle, swap) exist in the tens of thousands per window and form a small, bot-heavy linkable population (about 12% of wallets) | E-002, E-007 | exploratory | labels are a proxy for common control |
+| C3 | **H1:** seed (KOL) anchors do not have more recurrers (wallets entering before them on at least 5 events) than size-matched placebos; at equal size they have fewer: dev -0.181, validation -0.193 (-0.265, -0.125), locked test -0.230 (-0.421, -0.056) | E-016 (exploratory), E-021, E-023 (pre-registered single runs) | confirmatory (validation, test) | the validation window had been inspected by exploratory tests (X-01); the locked test is the only never-inspected window and is underpowered (49 anchors, MDE 1.325); grid-dependent on the test; hindsight-selected seeds (X-18) |
+| C4 | An excess of recurrers above 25% is ruled out for the validation window; equivalence within 25% is not met | E-020, E-021 | confirmatory | MDE 1.154 on validation; not allowed on the test window |
+| C5 | The recurring early wallets form a general early-buyer pool, not a KOL-specific group | E-018, E-013 | exploratory (dev) | not run on confirmatory windows (conditional design) |
+| C6 | The deficit is not explained by entry timing or by the log-linear form; its cause is open | E-017 | exploratory | trade size and token type not examined |
+| C7 | The placebo-fitted size-adjusted statistic is unbiased under a placebo-versus-placebo null (false-positive rate 2% to 10%) and a raw or per-slot comparison is size-confounded | E-014, E-015 | calibration | log-linear model; anchors share tokens |
+| C8 | Label-free similarity of activity and trade size separates signal-linked pairs from hard co-trader negatives (combined AUC 0.78 to 0.98 on dev) | E-026, E-007, E-010 | exploratory (dev) | proxy labels; bot-heavy population; negatives stratified on the less active wallet's activity only; to be confirmed in M8 |
+| C9 | Early-buyer co-occurrence beyond a permutation null (B0) adds no linkage evidence against co-trader negatives: its AUC is a coverage effect | E-024, E-025 | exploratory (dev) | negatives are co-early by construction |
+| C10 | A pair-feature model B2 does / does not beat the best label-free baseline | M7, M8 (not yet) | pending | |
+| C11 | Effect sizes of evasion practices under behaviour-only linking | M9 (not yet) | pending | simulation |
+| C12 (method) | Pre-registered, single-run, guarded confirmatory protocols with a placebo-fitted adjustment and a calibrated minimum detectable effect make a null result interpretable | E-014 to E-023, `DEVIATIONS.md` | methodological | the process had flaws that are disclosed (X-01 to X-11) |
+
+## Planned figures and tables
+| Item | Content | Source |
+|---|---|---|
+| Fig 1 | Pipeline and windows timeline with what was looked at when (exposure) | `RESEARCH_PLAN.md` 6 |
+| Fig 2 | H1 primary cell by window with intervals and the minimum detectable effect, side by side | `validation_run.md`, `locked_test_run.md`, `threshold_sweep.md` |
+| Fig 3 | Equivalence sensitivity curve for validation and the test | `validation_run.md`, `locked_test_run.md` |
+| Fig 4 | Grid (e x m x arm) of the adjusted statistic, one panel per window | same |
+| Fig 5 | Null contrast calibration (mean, SE, false-positive rate) | `placebo_diagnostics.md`, `validation_prep.md`, `test_prep.md` |
+| Fig 6 | Baselines: AUC and recall at 1% FPR per signal for naive, B0, A0, S0, AS0 (and B1, B2) | `baselines_dev_read.md`, `b0_dev_read.md`, M7 |
+| Table 1 | Dataset and population counts | `dataset_summary.md` |
+| Table 2 | Window exposure | `RESEARCH_PLAN.md` 6 |
+| Table 3 | Deviations (summary) | `DEVIATIONS.md` |
+| Table 4 | Hypotheses, tests, decision rules, outcomes | `RESEARCH_PLAN.md` 3 |
+
+## Reporting checklist (must be true before submission)
+- [ ] Hypotheses, parameters and decision rules existed before each confirmatory run (tags cited with commit hashes).
+- [ ] Every window's exposure is stated; no claim of blindness that the record contradicts.
+- [ ] Every analysis that was run is reported or listed (the register is supplementary material); the number of exploratory tests is stated.
+- [ ] Effect sizes with intervals; minimum detectable effects with every null; equivalence margin justified or stated as conventional.
+- [ ] Deviations and corrected errors are listed (including those found by the authors late).
+- [ ] Software versions, seeds, data checksums and the clean-checkout regeneration are documented (`results/provenance.md`, milestone M10).
+- [ ] Ethics: no individuals identified; seed handling; human-subjects determination; terms of use; dual-use discussion; AI-assistance disclosure (`docs/CONTRIBUTIONS.md`).
+- [ ] Contributions statement (CRediT) and hours consistent with the record.
+- [ ] A second reader has checked each number against its register entry.

@@ -3,6 +3,7 @@ duckdb>=1.1,<2
 scikit-learn>=1.5
 pandas>=2.2
 numpy>=1.26
+scipy>=1.11
 
 # Dev
 pytest>=8
