@@ -101,7 +101,7 @@ class PairSets:
         tpl = {r[0] for r in con.execute(f"select wallet from read_parquet('{(D / f'templates_{window}.parquet').as_posix()}') where flagged").fetchall()}
         con.register("deny_df", pd.DataFrame({"wallet": sorted(deny)}))
         con.register("tpl_df", pd.DataFrame({"wallet": sorted(tpl)}))
-        con.execute(f"""create table wt0 as select p.wallet, p.mint, p.first_buy_ts ts, p.first_buy_key fk, p.n_swaps ns, p.sol_spent ss from read_parquet('{pnl}') p
+        con.execute(f"""create table wt0 as select p.wallet, p.mint, p.first_buy_ts ts, p.first_buy_key fk, p.n_swaps ns, p.sol_spent ss, p.last_sell_ts ls from read_parquet('{pnl}') p
                         where p.first_buy_key is not null and p.n_swaps > 0 and not p.is_dev and p.first_buy_ts >= {a} and p.first_buy_ts < {b}""")
         con.execute("create table wd as select wallet, row_number() over (order by wallet) wid from (select distinct wallet from wt0)")
         con.execute("""create table wt as select d.wid, w.mint, w.ts, w.ns, row_number() over (partition by w.mint order by w.fk, d.wid) er, count(*) over (partition by w.mint) n
