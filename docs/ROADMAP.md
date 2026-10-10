@@ -12,7 +12,7 @@ Each milestone says **what it proves or tests**, which hypothesis it serves, wha
 | M4 | RQ-a baselines: naive, B0, activity-only, size-only, combined (dev reads) | H2 | 9 Oct | **Done** (dev, exploratory) |
 | M5 | Scientific-record infrastructure and reproducibility capture | all | 12 Oct | **In progress** (D43) |
 | M6 | Reviews and approvals: Ninad's second reading, ethics determination, terms of use | all | 16 Oct | Open |
-| M7 | RQ-a models: B1, B2, held-out-signal protocol code, dev reads | H2 | 1 Nov | Not started |
+| M7 | RQ-a models: B1, B2, held-out-signal protocol code, dev reads | H2 | 1 Nov | In progress (features done and verified, E-027; B1/B2 reads next) |
 | M8 | RQ-a confirmatory evaluation: protocol, validation choice, locked test once (gate G-H1, RQ-a part) | H2 | 8 Nov | Not started |
 | M9 | RQ-c evasion simulation | H3 | 15 Nov | Not started |
 | M10 | Freeze: clean-checkout regeneration, provenance, artifact (gate G-FREEZE) | all | 20 Nov | Not started |

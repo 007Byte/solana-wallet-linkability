@@ -34,7 +34,7 @@ Record fields: **Q** question and hypothesis served; **Why** the reason for runn
 | E-024 | 9 Oct | B0 first development read | E | H2 | dev | done |
 | E-025 | 9 Oct | B0 coverage diagnostic | E | H2 | dev | done |
 | E-026 | 9 Oct | Activity-only and size-only baselines | E | H2 | dev | done |
-| E-027 | 9 Oct | Pair-feature computation and its independent verification (spec `PAIR_FEATURES_SPEC.md`) | P | H2 | dev, val | proposed |
+| E-027 | 9 Oct | Pair-feature computation and its independent verification (spec `PAIR_FEATURES_SPEC.md`) | P | H2 | dev | done |
 | E-028 | 9 Oct | B1 and B2 development reads (grouped CV on dev, hold-out on validation), group ablation, restricted evaluation | E | H2 | dev, val | proposed |
 
 ## Records
@@ -138,11 +138,11 @@ Record fields: **Q** question and hypothesis served; **Why** the reason for runn
 ### E-026 Activity-only and size-only baselines
 - **Q:** what does label-free similarity of activity and trade size achieve (the bar for models)? **Method:** `scripts/baselines_dev_read.py` on `eval/pairsets.py` (same pairs as E-024; definitions written first, D41): A0, S0, AS0; paired bootstrap differences. **Result:** AS0 AUC funder 0.909, transfer 0.812, bundle 0.781, swap 0.977 (B0 0.56 to 0.62); AS0 minus B0 +0.19 to +0.39; AS0 minus the better single baseline +0.013 to +0.027 (transfer vs S0 +0.017, interval includes 0); recall at 1% FPR 0.15 to 0.33; stable across floors and the template filter. **Meaning:** linked wallets are alike in activity and order size (one operator, one script); a proxy for common control in a bot-heavy population; the bar for B1 and B2. **Verified:** `verify_baselines_dev_read.py`. **Files:** `results/baselines_dev_read.md`. **Commit:** e1cb92f, c88e6e7. **Related:** D41, D42.
 
-### E-027 Pair-feature computation and verification (proposed)
-- **Class:** P (preparation: no hypothesis test). **Serves:** H2, milestone M7. **Window:** dev and val. **Status:** proposed.
+### E-027 Pair-feature computation and verification (done)
+- **Class:** P (preparation: no hypothesis test). **Serves:** H2, milestone M7. **Window:** dev (validation features are computed in E-028 at hold-out). **Status:** done 9 Oct.
 - **Q:** can the 30 behaviour features and 6 edge features of `docs/PAIR_FEATURES_SPEC.md` be computed for the baseline pair sets, point in time, with the qualifying-token exclusion and the leakage removal per configuration, and do they match an independent recomputation? **Why:** a model result is only as trustworthy as its features; leakage and construction artefacts must be excluded before any model is read.
 - **Pre-registered / defined at:** `PAIR_FEATURES_SPEC.md` (this commit; D44). **Method:** `eval/pairfeatures.py` over `eval/pairsets.py`; verify script `scripts/verify_pair_features.py` (sampled pairs recomputed in plain Python; qualifying-token exclusion; leakage matrix; grouped folds).
-- **Result:** pending. **Meaning:** pass means B1 and B2 may be run; failure blocks M7. **Verified:** pending. **Files:** none yet. **Related:** D44, spec sections 3 to 6, 10.
+- **Result:** features P01 to P30 and G01 to G06 computed for 440,000 pair rows (405,737 distinct pairs, 210,563 wallets; floor 5, deny-list, 10:1 hard co-trader negatives, same sets as E-024 to E-026). The qualifying token is excluded for 100% of negatives and for 57.8% (funder), 73.8% (transfer), 76.8% (bundle), 98.9% (swap) of positives; timing features are defined for 33.8/69.8/30.1/19.1% of positives against 10.1/34.7/16.0/4.2% of negatives; P16 is undefined for 25.6% of positives (wallets whose only token was the qualifying token) against 1.9% of negatives. **Meaning:** the co-trade qualification artefact is real and large, so the restricted evaluation of spec section 6.1 is required in E-028, and coverage differences (as in B0) must be checked before any model gain is read. Preparation only: no model, no AUC. **Verified:** `scripts/verify_pair_features.py` recomputes P01 to P30 for 480 sampled pairs from PnL rows and raw trades, the leakage matrix, edge indicators, G05 and G06 and the exclusion rule: 0 mismatches; shown to fail (2 checks) on a corrupted feature table; 5 unit tests with a planted copier pair. Not covered: pairs outside the sample; the PnL and edge tables themselves (their own verify scripts). **Files:** `results/pair_features_dev.md`; logged `artefact_counts` and `nan_share`. **Related:** D44, D45, X-23, X-24, W2-34.
 
 ### E-028 B1 and B2 development reads (proposed)
 - **Class:** E. **Serves:** H2, milestone M7. **Window:** dev (grouped CV) and val (hold-out). **Status:** proposed; opens after E-027 passes.
