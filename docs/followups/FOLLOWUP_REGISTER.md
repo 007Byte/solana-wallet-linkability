@@ -10,7 +10,7 @@ Rules for this branch: `docs/followups/SECOND_SESSION_BRIEF.md`.
 | ID | Title | Class | Window | Status | Final ID on main |
 |---|---|---|---|---|---|
 | F-01 | Group-level recurrence | E | dev | done (unchanged within the margin; size flag raised) | |
-| F-02 | Mirror of H1: repeat followers | E | dev | not opened | |
+| F-02 | Mirror of H1: repeat followers | E | dev | proposed | |
 | F-03 | Crowd turnover among earlier buyers | E | dev | not opened | |
 | F-04 | Size-matched negatives for RQ-a | E | dev | not opened | |
 | F-05 | Planted-effect check on the H1 statistic | E | dev | not opened | |
@@ -139,6 +139,48 @@ Copy this block for each test, set status `proposed` before running, and complet
   (git-ignored).  **Commit:** run at 31ff18e (after FX-01); results committed with the handoff note.
 - **Related:** `docs/technical_document/RESEARCH_ASSESSMENT_AND_NEXT_TESTS.md` T1; D28, D29 (frozen design); `docs/H1_WORDING.md`; FX-01;
   `docs/followups/HANDOFF_F-01.md`.  **Reviewed by:** pending (Walker).
+
+### F-02 Mirror of H1: repeat followers
+- **Class:** E.  **Serves:** H1 (RQ-b), as a mirror and a would-be positive control.  **Window:** dev only.  **Status:** proposed (10 Oct 2026; no number computed yet).
+- **Q:** Do the same wallets repeatedly enter seed anchors' tokens **after** the anchor more often than they do after matched placebo anchors, at equal
+  size? H1 asked about entering before; the deficit there (-0.181 on dev) leaves open whether the specific relationship runs the other way.
+- **Stated in advance:** an excess of repeat followers is **not evidence about any person, not evidence of copy trading or coordination, and not H1**.
+  Later entry by the same wallets is what any public visibility of a wallet's buys would produce (trackers, alerts, leaderboards), among other mechanisms;
+  this test cannot tell them apart. It is an exploratory observation on a window whose H1 contrast has been seen; any pattern is a hypothesis, not a finding.
+- **Deciding cell (one, declared now):** e = 15, m = 5, events arm, size-adjusted residual with followers, unbounded horizon within the window.
+  Notation: F = mean over seed anchors of the follower log-ratio, 95% percentile bootstrap interval [F_lo, F_hi] (2,000 resamples, seed
+  `cell_seed("sweep", 15, "events", "adj", 5)` as in the frozen design, so it resamples the same anchors as A).
+- **Outcome rules, as numbers** (first match wins): **follower excess** if F_lo > 0; **follower deficit** if F_hi < 0; otherwise **no difference
+  detected**, with the descriptive note "interval inside +-log 1.25" if -0.2231 < F_lo and F_hi < +0.2231. No equivalence claim is made: no placebo-only
+  minimum detectable effect is computed for this statistic. Reported beside it, descriptive only: the per-anchor paired difference follower minus
+  predecessor log-ratio (F - A, seed `cell_seed("f02_diff", 15, "events", "adj", 5)`), so an asymmetry is stated with its own interval.
+- **Positive-control reading:** a follower excess would show the statistic and matching can register an excess on these anchors; no excess says nothing
+  about power (F-05 addresses power).
+- **Method** (new script `scripts/followup_followers.py`; imports the F-01 helpers for matching and the residual; `scripts/threshold_sweep.py` unchanged):
+  1. Anchors, events, eligibility (address-level earlier crowd > 0), placebo sets (events and crowd arms, exactly the frozen sweep's), candidate exclusions
+     (token creators, dev deny-list, seed wallets, the anchor itself), bins and bootstrap seeds: identical to the frozen dev sweep. Only the direction changes.
+  2. **Follower** of anchor A on event (A, token): an eligible candidate whose first buy of the token is **strictly later** than A's first buy (key
+     (block_slot, block_index), ties excluded in both directions) **and inside the dev window** (first_buy_ts < 15 Jan 2025 00:00 UTC), so nothing from the
+     validation window is read. R_after(m) = number of wallets that follow A on at least m of A's events. Follower crowd = mean number of followers per event.
+  3. Size-adjusted residual: pool-only OLS of log(R_after + 0.5) on log events and log follower crowd, refit per (e, m); seed anchor residual minus the mean
+     residual of its matched placebos. Anchors with follower crowd 0 are dropped from the cells (seed anchor with its placebos; placebo from its seed anchor's
+     mean) and counted. Secondaries at the deciding cell: per-slot and raw count.
+  4. **Reproduction gate:** the same code with the direction set to "before" must reproduce the 18 frozen dev `adj` cells exactly; otherwise stop, deviation.
+  5. **Sensitivity checks** (reported, never reclassify): (a) the full declared grid and the crowd arm; (b) a 1-hour horizon (followers within 3,600 s after
+     A's first buy, follower crowd counted the same way; also removes most end-of-window censoring); (c) size balance of the follower crowd, seed minus
+     placebos (log ratio, interval), because placebos are matched on the earlier crowd, not the later one, and seed anchors entering later in the window have
+     less time for followers (the residual adjusts for follower crowd; the balance shows how much it has to).
+  - **Guards:** dev only; no validation or locked-test rows (the window bound in step 2); no go string; no addresses or seed identities in any output;
+    every cell logged to `followup_results/followup_log.csv` (104 rows before F-02; the total after the run is the multiplicity denominator); no
+    significance claim; intervals not corrected for the number of cells.
+- **Verification (planned):** `scripts/verify_followup_followers.py`: (a) placebo sets equal the frozen sweep's; (b) for sampled seed and pool anchors,
+  followers, R_after(m) and follower crowd recomputed event by event from the PnL table in pandas, for both horizons, including the window bound;
+  (c) R(m) and crowd from the saved histograms for all anchors; (d) pool fits, every logged cell, the F - A difference and the classification recomputed with an
+  independent bootstrap; (e) `--corrupt` must fail.
+- **Result:** pending.  **Meaning:** pending.  **Verified:** pending.
+- **Files (planned):** `followup_results/followup_followers.md`, rows in `followup_results/followup_log.csv`; intermediates `data/derived/followup_f02_*.parquet`.
+  **Commit:** pending.
+- **Related:** `docs/technical_document/RESEARCH_ASSESSMENT_AND_NEXT_TESTS.md` T2; D28, D29; F-01.  **Reviewed by:** pending (Walker).
 
 ## Deviations and errors on this branch
 
