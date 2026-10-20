@@ -13,7 +13,7 @@ Rules for this branch: `docs/followups/SECOND_SESSION_BRIEF.md`.
 | F-02 | Mirror of H1: repeat followers | E | dev | done (no difference detected; deficit is direction-specific) | |
 | F-03 | Crowd turnover among earlier buyers | E | dev | done (lower turnover; dilution does not explain the deficit) | |
 | F-04 | Size-matched negatives for RQ-a | E | dev | not opened | |
-| F-05 | Planted-effect check on the H1 statistic | E | dev | not opened | |
+| F-05 | Planted-effect check on the H1 statistic | E | dev | proposed (opened 20 Oct 2026) | |
 
 ## Records
 
@@ -269,6 +269,28 @@ Copy this block for each test, set status `proposed` before running, and complet
 - **Files:** `followup_results/followup_turnover.md`, `followup_results/followup_log.csv`; intermediates `data/derived/followup_f03_*.parquet` (git-ignored).
   **Commit:** run at 379e08a (after FX-03); results committed with the handoff note.
 - **Related:** assessment note T1b; F-01, F-02; FX-03, FX-04, FX-05; `docs/followups/HANDOFF_F-03.md`.  **Reviewed by:** pending (Walker).
+
+### F-05 Planted-effect check on the H1 statistic
+- **Class:** E.  **Serves:** H1 (RQ-b), the meaning of its null.  **Window:** dev only, placebo (non-seed) anchors only.  **Status:** proposed (opened 20 Oct 2026 by the main session, after the second session lost its memory; F-04 follows).
+- **Q:** (1) How large must a real group of recurring early wallets be before the frozen primary statistic (size-adjusted residual, e = 15, m = 5, events arm) reports it? (2) Can wallet rotation alone, by hiding the same activity behind many addresses, produce a deficit like the one measured (-0.181 on dev, -0.193 validation, -0.230 locked test)?
+  **Why:** the H1 null and the deficit are only interpretable if we know what the statistic can see. The minimum detectable effect (dev exp(MDE) = 1.125, validation 1.154, test 1.325) says how large a ratio is detectable; it does not say how many hidden recurring wallets that is, nor what a rotating insider group looks like to a statistic that counts addresses. The assessment note (T4) asked for exactly this.
+- **Pre-registered / defined at:** exploratory; this record is committed before any F-05 number is computed.
+- **Design (everything placebo-only; no seed anchor gets a recurrence number; no seed-anchor contrast is computed):**
+  - **Pseudo-seed draws:** the null-contrast machinery of `scripts/placebo_diagnostics.py` reproduced exactly: 300 draws; each draw takes pseudo-seed anchors from the real seed anchors' (tokens decile x events decile x entry-rank quintile) bins at e = 15 and matches 4 placebos each, from the saved dev pool and histogram (`data/derived/verify_pd_dev_*.parquet`; only the seed anchors' bin columns are read, never their addresses). Draws use the same seed (`cell_seed("null", 15, 5)`), so every planted level is a paired comparison with the same pseudo-seeds and placebos.
+  - **Statistic:** the frozen primary: residual r = log(R5 + 0.5) - (a + b1 log events + b2 log crowd), coefficients fitted on the pool as in the frozen design and held fixed; D = mean over pseudo-seeds of (r minus the mean r of its 4 placebos). Per-draw 95% percentile bootstrap over pseudo-seeds, 500 resamples, seed `cell_seed("f05_boot", level, draw)`.
+  - **Intervention A, plant (no rotation):** G planted wallets, each first-buying before the pseudo-seed on a share s of its events (k = ceil(s x events), so k >= 5 and each counts as a recurrer): R5 -> R5 + G, crowd -> crowd + G k / events. Grid G in {1, 2, 3, 5, 8, 12, 20} x s in {0.4, 0.8}.
+  - **Intervention B, plant with rotation:** the same G k early slots, but spread over fresh addresses each used on at most 3 events (below m = 5): R5 unchanged, crowd -> crowd + G k / events. Same grid. This is the pure effect of rotation on an unchanged amount of insider activity.
+  - **Intervention C, rotate the existing crowd:** each early slot of the pseudo-seed's existing earlier buyers is moved to a fresh address with probability rho in {0.1, 0.25, 0.5} (an existing candidate with k events keeps Binomial(k, 1 - rho) of them), seed `cell_seed("f05_rot", rho, draw)`: R5 falls, crowd unchanged. This asks whether address rotation by the people who are already early can lower the count.
+  - **Reported per cell:** mean D (and exp(D)), SD over draws, share of draws whose interval is wholly above 0 ("detected excess") and wholly below 0 ("detected deficit"); the smallest G with detected excess in at least 80% of draws, per s; the median R5 and crowd of the pseudo-seeds for scale.
+- **Gates (stop if they fail):** (a) with no intervention the mean and SD of D over the 300 draws reproduce the logged `null_contrast_adjusted` row of the development placebo diagnostics for e = 15, m = 5 to 4 decimals; (b) the false-positive rate of the no-intervention draws is reported next to it (expected near 5% each way).
+- **Outcome rules, as numbers (declared now; first match wins, per intervention family):**
+  - **A:** "the statistic sees G planted recurrers" at the smallest G with detected excess in >= 80% of draws; if none in the grid: "not detectable within G = 20".
+  - **B:** "rotation hides the insiders" if for every cell of the grid R5 is unchanged and the detected-excess share is <= 10%; "rotation alone produces a deficit" if mean D < 0 in the cell with the largest G and detected deficit >= 50% of draws there.
+  - **C:** "rotation of the existing crowd can reproduce the measured deficit" if mean D <= -0.181 for some rho in the grid; otherwise "not at the rho values tried" and the mean D per rho is reported.
+  - Whatever the outcome: a statement about what a count of addresses can see, nothing about any person or any KOL; not confirmatory; it does not change the H1 outcome or any class. The size of an undetected effect is limited by the independence assumption (planted wallets are added at the histogram level, independent of tokens).
+- **Method:** new `scripts/followup_planted_effect.py` (no change to any existing script) and `scripts/verify_followup_planted_effect.py`; every cell logged to `followup_results/followup_log.csv` (160 rows before F-05; no significance claim). Guards: dev only, placebo pool only, no seed recurrence number is read or computed, no validation or locked-test file is opened.
+- **Result:** to be completed.  **Meaning:** to be completed.  **Verified:** to be completed.  **Files:** `followup_results/followup_planted_effect.md` (planned).  **Commit:** to be recorded.
+- **Related:** assessment note T4; decisions D28 to D31 (the frozen statistic and the null contrast).  **Reviewed by:** pending.
 
 ## Deviations and errors on this branch
 
