@@ -118,12 +118,13 @@ def part_variants(record) -> None:
     rd, sd = load_dev()
     choice = rr.frozen_choice()
     saved = duckdb.connect().execute(f"select * from read_parquet('{(D / 'verify_rqa_run_scores_test.parquet').as_posix()}')").df().set_index(["cell", "key"])["b2"]
-    rows, repro = [], {}
+    rows, repro, score_rows = [], {}, []
     for var in VARIANTS:
         floor, tpl = int(var.rstrip("t")), var.endswith("t")
         Md = rd(f"verify_pf_pairs{tag(var)}.parquet")
         Md["key"] = Md["ia"].to_numpy(np.int64) * 4294967296 + Md["ib"].to_numpy(np.int64)
         Mt = build_variant(floor, tpl, sd)
+        duckdb.connect().execute("copy (select * from Mt) to '" + (D / f"verify_rqa_sec_variant_pairs_{var}.parquet").as_posix() + "' (format parquet)")   # for the independent verification (git-ignored)
         log(f"variant {var}: {len(Md):,} development rows, {len(Mt):,} test rows")
         for cell in heldout.cells():
             cols = heldout.columns(cell)
@@ -138,6 +139,7 @@ def part_variants(record) -> None:
                 repro[cell["name"]] = diff
                 assert diff < 1e-6, f"the primary variant does not reproduce the E-034 scores in {cell['name']} (max difference {diff})"
             sc = tp.set_index("key")["b2"]
+            score_rows.append(pd.DataFrame({"variant": var, "cell": cell["name"], "key": tp["key"], "b2": tp["b2"]}))
             for sg in cell["eval"]:
                 E = Mt[Mt["signal"] == sg].copy()
                 E["b2"] = sc.loc[E["key"]].to_numpy()
@@ -161,6 +163,8 @@ def part_variants(record) -> None:
                     record("rqa_test_secondary.py", "test", "variant_cell", {"part": "variants", "variant": var, "cell": cell["name"], "eval": sg, "subset": subset},
                            {k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items() if k in ("n_pos", "n_neg", "best_baseline", "auprc_b2", "auprc_best", "d_auprc", "lo", "hi", "auc_b2", "auc_best")})
         log(f"variant {var} done")
+    SC = pd.concat(score_rows, ignore_index=True)
+    duckdb.connect().execute("copy (select * from SC) to '" + (D / "verify_rqa_sec_variant_scores.parquet").as_posix() + "' (format parquet)")
     R = pd.DataFrame(rows)
     out = {"rows": json.loads(R.to_json(orient="records")), "repro_max_abs_diff": repro}
     (D / "verify_rqa_sec_variants.json").write_text(json.dumps(out), encoding="utf-8")
@@ -190,7 +194,7 @@ def part_offset(record) -> None:
     Md = rd("verify_pf_pairs.parquet")
     Md["key"] = Md["ia"].to_numpy(np.int64) * 4294967296 + Md["ib"].to_numpy(np.int64)
     cells = {c["name"]: c for c in heldout.cells()}
-    rows = []
+    rows, score_rows = [], []
     for cname, sg in OFFSET_CELLS:
         cell = cells[cname]
         cols = heldout.columns(cell)
@@ -203,6 +207,7 @@ def part_offset(record) -> None:
         for name, pr in sets.items():
             k = pr[:, 0].astype(np.int64) * 4294967296 + pr[:, 1].astype(np.int64)
             scores[name] = b2.score(m, Fi.loc[k, cols].to_numpy(float))
+            score_rows.append(pd.DataFrame({"cell": cname, "set": name, "ia": pr[:, 0], "ib": pr[:, 1], "score": scores[name]}))
         pc = components(pos[sg])
         groups = pd.Series(np.arange(len(pos[sg]))).groupby(pc).apply(np.asarray).tolist()
         base_neg = scores["primary (0 and 15)"]
@@ -227,6 +232,8 @@ def part_offset(record) -> None:
             rows.append(row)
             record("rqa_test_secondary.py", "test", "offset_cell", {"part": "offset", "cell": cname, "set": name}, {k_: (round(v_, 4) if isinstance(v_, float) else v_) for k_, v_ in row.items() if k_ not in ("cell", "set")})
         log(f"{cname} done")
+    SO = pd.concat(score_rows, ignore_index=True)
+    duckdb.connect().execute("copy (select * from SO) to '" + (D / "verify_rqa_sec_offset_scores.parquet").as_posix() + "' (format parquet)")
     (D / "verify_rqa_sec_offset.json").write_text(json.dumps({"rows": rows}), encoding="utf-8")
 
 
