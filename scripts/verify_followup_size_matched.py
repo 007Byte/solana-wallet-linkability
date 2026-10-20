@@ -4,7 +4,7 @@ Without calling the producing script's functions (only the project's fold helper
   1. the matched pair table: its positives equal the primary table's positives (keys) and their feature rows equal the saved primary rows (1e-9); no negative is a duplicate, a positive of its signal or
      an edge of any signal (the saved eligible-wallet edge table); every pair is in the pool's logic only through those checks (the pool itself is not rebuilt here);
   2. size balance recomputed from the saved P05 column (the size gap of the saved features, not the sampler's own array): the Kolmogorov-Smirnov distance per signal equals the logged one, the matched
-     negatives per decile of the positives' gap and per decile of the positives' activity (P02) are within 25% of the overall ratio where the pool was not short;
+     negatives per decile of the positives' gap are within 25% of the overall ratio and, per activity decile of the sampler (cuts recomputed from the PnL table), exactly 10 per positive where the pool was not short (the missing ones add up to the logged shortfall otherwise);
   3. folds: the folds of the positive pairs equal those of E-028 (saved out-of-fold table) and the matched out-of-fold table covers the same positive pairs;
   4. every logged cell row (both arms) is recomputed with sklearn from the saved out-of-fold scores and features (counts, AUPRC and AUC of B2, A0, S0, AS0, the best baseline, the difference; 6e-5 for
      the logged four decimals); the control arm's point estimates equal the logged E-028 development rows (the control IS E-028's scores);
@@ -123,33 +123,38 @@ def run(corrupt: bool = False) -> None:
     a, b = pm.loc[pc.index, feat_cols].to_numpy(float), pc[feat_cols].to_numpy(float)
     both = np.isnan(a) & np.isnan(b)
     check(not np.isnan(np.where(both, 0.0, a - b)).any() and float(np.abs(np.where(both, 0.0, a - b)).max()) < 1e-9, "the positives' feature rows equal the saved primary rows (1e-9, NaN where NaN)")
-    # 2. size balance from the saved P05 and P02
+    # 2. size balance from the saved P05; activity strata with the sampler's deciles recomputed independently from the PnL table
     logged_bal = logrows("f04_balance")[-1][1]
-    ks_ok = gap_ok = act_ok = True
+    from wallet_linking.eval import splits
+    a_, b_ = splits.bounds("dev")
+    acts = con.execute(f"""select sum(n_swaps) act from read_parquet('{(D / 'wallet_token_pnl_pre.parquet').as_posix()}')
+                           where first_buy_key is not null and n_swaps > 0 and not is_dev and first_buy_ts >= {a_} and first_buy_ts < {b_}
+                             and wallet not in (select wallet from read_parquet('{(D / 'denylist_dev.parquet').as_posix()}')) group by wallet having sum(n_swaps) >= 5""").fetchnumpy()["act"].astype(float)
+    cuts = np.quantile(acts, np.linspace(0.1, 0.9, 9))
+    ks_ok = gap_ok = act_exact = act_short_ok = True
     for s in SIGNALS:
         P = Mm[(Mm["signal"] == s) & (Mm["label"] == 1)]
         N = Mm[(Mm["signal"] == s) & (Mm["label"] == 0)]
         gp, gn = P["P05"].dropna().to_numpy(), N["P05"].dropna().to_numpy()
-        ks = float(ks_2samp(gp, gn).statistic)
-        ks_ok &= abs(ks - logged_bal[s]["ks"]) < 2e-3
+        ks_ok &= abs(float(ks_2samp(gp, gn).statistic) - logged_bal[s]["ks"]) < 2e-3
         ratio = len(N) / len(P)
+        dp = np.digitize(np.rint(np.exp(P["P02"].to_numpy())), cuts)
+        dn = np.digitize(np.rint(np.exp(N["P02"].to_numpy())), cuts)
+        cp, cn = np.bincount(dp, minlength=10), np.bincount(dn, minlength=10)
         if logged_bal[s]["short"] == 0:
-            for col in ("P05", "P02"):
-                edges_ = np.quantile(P[col].dropna(), np.linspace(0.1, 0.9, 9))
-                bp = np.digitize(P[col].to_numpy(), edges_)
-                bn = np.digitize(N[col].to_numpy(), edges_)
-                for g in range(10):
-                    npz, nnz = int((bp == g).sum()), int((bn == g).sum())
-                    if npz >= 30:
-                        r = nnz / npz
-                        if col == "P05":
-                            gap_ok &= abs(r - ratio) <= 0.25 * ratio
-                        # P02 is the log activity of the less active wallet: the sampler stratifies on its decile with cuts over all eligible wallets, so this is only checked loosely
-                        else:
-                            act_ok &= abs(r - ratio) <= 0.5 * ratio
+            act_exact &= bool((cn == 10 * cp).all())
+            edges_ = np.quantile(P["P05"].dropna(), np.linspace(0.1, 0.9, 9))
+            bp, bn = np.digitize(P["P05"].to_numpy(), edges_), np.digitize(N["P05"].to_numpy(), edges_)
+            for g in range(10):
+                npz, nnz = int((bp == g).sum()), int((bn == g).sum())
+                if npz >= 30:
+                    gap_ok &= abs(nnz / npz - ratio) <= 0.25 * ratio
+        else:
+            act_short_ok &= bool((cn <= 10 * cp).all()) and int((10 * cp - cn).sum()) == logged_bal[s]["short"]
     check(ks_ok, "the size-gap KS distance of every signal recomputed from the saved P05 equals the logged one (2e-3)")
     check(gap_ok, "matched negatives per decile of the positives' size gap are within 25% of the overall ratio (signals with no shortfall)")
-    check(act_ok, "matched negatives per decile of the positives' activity are within 50% of the overall ratio (loose: the sampler's deciles use all eligible wallets)")
+    check(act_exact, "for the signals with no shortfall the matched negatives are exactly 10 per positive in every activity decile (deciles recomputed from the PnL table)")
+    check(act_short_ok, "for the signals with a shortfall no decile exceeds 10 per positive and the missing negatives sum to the logged shortfall")
     # 3. folds
     n_w_ctl = int(max(Mc["ia"].max(), Mc["ib"].max())) + 1
     folds_ok = True
