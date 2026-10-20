@@ -36,6 +36,7 @@ Milestones M0 to M4 and M7 are done; MX (optional work) is partly done, with the
 ## 5. Open decisions and caveats
 - **Open (Walker):** how to describe the H1 deficit (unexplained; `docs/H1_WORDING.md`); how to word the funder and bundle non-support in the report; whether to examine the cause of the H1 deficit (optional, labelled exploratory); what to do with the follow-up branch `explore/h1-followups` (untouched; its results F-01 to F-03 are provisional and the second Claude session lost its memory, D56).
 - **Approvals on Walker's word, not documented by Ninad:** the H1 and RQ-a protocol decisions and the RQ-a protocol freeze (X-21).
+- **Scope, to be stated with every result (Walker, 20 Oct: "something we 100% need to keep in mind"):** all results describe one platform (Pump.fun memecoins that migrated), one period (Dec 2024 to Mar 2025, ending in a market collapse), and a small bot-heavy linkable subset (about 12% of wallets); labels are public-signal links, a proxy for common control, and KOLs were chosen with hindsight. They are measurements of this slice and an existence result for the phenomenon, not evidence about the Solana blockchain as a whole or about wallets with no public link; bias could run either way.
 - **Rule:** never rerun a confirmatory run to "refresh" a file; a change after a tag is a dated deviation.
 
 ## 6. Check the state yourself
