@@ -56,3 +56,8 @@ No pooled estimate or combined test is computed (design). The three windows agre
 1. Delta = log 1.25 is kept; its basis is conventional and the equivalence curve is reported alongside (Amendment A). A different margin now would be post hoc and logged as a deviation.
 2. (Done: size-adjusted statistic is the sole primary, Amendment A.) Is a negative result (fewer recurrers than size-matched placebos) to be reported as such if validation confirms it, with the cause left open?
 3. Should the two-sided equivalence band be reported alongside the one-sided "above Delta ruled out" claim?
+
+## 5. Exploratory follow-up sentences (added 20 Oct 2026, D61; development window; none changes the H1 outcome)
+- "On the development window the shortfall is not explained by rotation among signal-linked wallets (E-037), by a general shortage of repeat wallets, since followers are at the placebo level (E-038), or by a more transient earlier crowd, which is slightly less transient (E-039); its cause is not established."
+- "The frozen statistic detects a planted group of about 20 recurring wallets per KOL and cannot see wallets that rotate addresses; a deficit of the measured size is compatible with modest rotation of the already-early crowd (E-041, placebo anchors only). This is a statement about what the statistic can detect, not evidence that rotation occurs."
+- Do not write that insider rings do not exist: the null excludes large recurring groups only.
