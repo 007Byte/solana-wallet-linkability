@@ -25,9 +25,10 @@
 Milestones M0 to M4, M7 and M8 are done; M5 (record infrastructure) is in progress; M6 (reviews, ethics, terms of use) is open; M9 (RQ-c simulation, due 15 Nov), M10 (freeze, 20 Nov) and M11 (paper) have not started. Status per milestone: `docs/ROADMAP.md`; detail: `docs/milestones/`. Research questions: RQ-b is nearly answered (negative); RQ-a is answered in a narrower form than hoped (transfer yes; funder and bundle not shown); RQ-c is open.
 
 ## 4. Next, in order
+**Before M9 starts (Walker, 20 Oct: nothing proceeds until these are done):** (a) back up what git does not hold, W2-45; (b) replay check of E-034 and E-036, W2-42 (needs Walker's go: it re-executes the locked-test code with `--no-log`); (c) Ninad's independent read of the RQ-a code and the register, W2-30, X-21; (d) RQ-a report wording and tables, W2-41; (e) hours log and contributions, W2-31, W2-32.
 1. **M9 RQ-c evasion simulation** (due 15 Nov): protocol and register entries first, then the replays under configuration C.
-2. RQ-a report wording and tables (W2-41); replay check of E-034 and E-036 (W2-42).
-3. Ninad's independent read of the RQ-a code and the register (W2-30, X-21); the hours log (W2-31).
+2. (see the list above for the RQ-a close-out items)
+3. The hours log (W2-31).
 4. M10 freeze: clean-checkout regeneration on a second machine (20 Nov); technical document and team brief to regenerate when pandoc, LibreOffice and Graphviz are available (W2-38, W2-43).
 5. Board items still open: W2-10 terms of use, W2-17 human-subjects determination, W2-13 earlier leaderboard snapshots, W2-03 null model (reconcile with the H1 design).
 

@@ -21,7 +21,7 @@ Each milestone says **what it proves or tests**, which hypothesis it serves, wha
 | M9 | RQ-c evasion simulation | H3 | 15 Nov | Not started (next) | M09_rqc_simulation.md |
 | M10 | Freeze: clean-checkout regeneration, provenance, artifact (gate G-FREEZE) | all | 20 Nov | Not started | M10_freeze.md |
 | M11 | Paper draft, presentation, final report | all | 1 Dec / 15 Dec | Not started | M11_paper.md |
-| MX | Optional and stretch (labelled exploratory): cause of the H1 deficit; WalletLM; collector checks | H4 / H1 | only if on time | On hold | (roadmap archive) |
+| MX | Optional and stretch (labelled exploratory): cause of the H1 deficit; WalletLM; collector checks | H4 / H1 | only if on time | On hold | MX_optional_and_stretch.md |
 
 ## Critical path and dependencies
 M5 -> M6 (second reader reads the record) -> M7 (needs the pair-feature spec) -> M8 (needs the protocol) -> M10 -> M11. M9 is parallel to M7/M8. The hours log is needed for the tempo check (cut decisions); without it we cannot honestly judge whether M7 to M9 fit.
