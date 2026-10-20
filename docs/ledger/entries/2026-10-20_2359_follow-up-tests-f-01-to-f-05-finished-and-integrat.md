@@ -26,6 +26,9 @@
 ## Later the same day (replay check, W2-42)
 - With Walker's go the locked-test run (E-034) and the secondary analyses (E-036) were replayed with `--no-log` and scratch `--out` files: every result file and artefact equals the original (jsons and scores identical, pair tables within 5.3e-15); the originals had been set aside and were restored and re-hashed (22 of 22 recorded sha256 match). The first E-036 attempt refused because the guard requires a different `--out` for every part, not only the report; nothing was computed and nothing was overwritten (the stability json that the report step rewrote was restored from the copy).
 
+## Later the same day (report wording, W2-41)
+- Walker asked to start the RQ-a report wording. A draft (sections 7.1 to 7.7, Table 5 three windows side by side, Table 6 family of nine, Figure 8 data, limits, discussion sentences, traceability) was written into the M8 milestone file using only the sentences of `docs/RQA_WORDING.md`; the tables are verbatim copies of `results/rqa_locked_test_run.md` and `results/rqa_test_secondary.md`. It is a DRAFT until Walker reviews it. The figure itself is not drawn.
+
 ## Handoff: next steps for whoever picks this up
 - Remaining pre-M9 items on the board (the replay check, W2-42, is done): report wording (W2-41), hours log and prompt archive (W2-31, W2-32), Ninad's read (W2-30, not blocking), the technical document and team brief (W2-40, W2-38; tools missing), the branch push to GitHub (Walker).
 
