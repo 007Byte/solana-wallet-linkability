@@ -12,7 +12,7 @@ Done by the main session (the second session lost its memory after F-03).
 ```
 .venv/Scripts/python scripts/followup_size_matched.py                  # three gates PASS, logged
 .venv/Scripts/python scripts/verify_followup_size_matched.py           # ALL CHECKS PASSED (after FX-06)
-.venv/Scripts/python scripts/verify_followup_size_matched.py --corrupt # 4 failures, exit 1
+.venv/Scripts/python scripts/verify_followup_size_matched.py --corrupt # 3 failures, exit 1
 ```
 
 ## Numbers (dev, exploratory)
