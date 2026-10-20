@@ -21,6 +21,9 @@
 ## State left behind
 - Committed and pushed on Walker's instruction of 20 Oct (migrate, then push). The old `STATUS` sections 2 and 3 live in `docs/archive/STATUS_2026-10-20.md` and in the milestone files.
 
+## Later the same day (backup, W2-45)
+- Walker granted the OneDrive folder; a backup of the locked-test artefacts, `private/` and a git bundle of all refs was written to `CS6983/Solana_Project_Backup/2026-10-20/`; every copy compared by sha256 (27 files, 0 mismatches). M8 was reopened to 'not closed' at Walker's request. The follow-up branch push to GitHub was blocked by the permission classifier and is left to Walker.
+
 ## Handoff: next steps for whoever picks this up
 - Work under the new workflow (`CLAUDE.md`): register entry plus current milestone file while working; close-out checklist at the end. Walker and Claude to confirm they are on the same page before M9 starts.
 
