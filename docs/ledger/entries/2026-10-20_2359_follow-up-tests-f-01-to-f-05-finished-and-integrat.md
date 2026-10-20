@@ -27,7 +27,7 @@
 - With Walker's go the locked-test run (E-034) and the secondary analyses (E-036) were replayed with `--no-log` and scratch `--out` files: every result file and artefact equals the original (jsons and scores identical, pair tables within 5.3e-15); the originals had been set aside and were restored and re-hashed (22 of 22 recorded sha256 match). The first E-036 attempt refused because the guard requires a different `--out` for every part, not only the report; nothing was computed and nothing was overwritten (the stability json that the report step rewrote was restored from the copy).
 
 ## Handoff: next steps for whoever picks this up
-- Remaining pre-M9 items on the board: the replay check of E-034 and E-036 (W2-42, needs Walker's explicit go), report wording (W2-41), hours log and prompt archive (W2-31, W2-32), Ninad's read (W2-30, not blocking), the technical document and team brief (W2-40, W2-38; tools missing), the branch push to GitHub (Walker).
+- Remaining pre-M9 items on the board (the replay check, W2-42, is done): report wording (W2-41), hours log and prompt archive (W2-31, W2-32), Ninad's read (W2-30, not blocking), the technical document and team brief (W2-40, W2-38; tools missing), the branch push to GitHub (Walker).
 
 ## Do not redo
 - Do not rerun F-01 to F-05 to refresh files; a change is a dated deviation. Do not merge the follow-up branch wholesale into main.
