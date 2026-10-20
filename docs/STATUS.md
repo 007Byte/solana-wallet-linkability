@@ -22,10 +22,10 @@
 **How to say the H1 result:** `docs/H1_WORDING.md`. **How to say the RQ-a result:** `docs/RQA_WORDING.md`. RQ-c (H3) is not started.
 
 ## 3. Where we are
-Milestones M0 to M4, M7 and M8 are done; M5 (record infrastructure) is in progress; M6 (reviews, ethics, terms of use) is open; M9 (RQ-c simulation, due 15 Nov), M10 (freeze, 20 Nov) and M11 (paper) have not started. Status per milestone: `docs/ROADMAP.md`; detail: `docs/milestones/`. Research questions: RQ-b is nearly answered (negative); RQ-a is answered in a narrower form than hoped (transfer yes; funder and bundle not shown); RQ-c is open.
+Milestones M0 to M4 and M7 are done; M8's results are obtained and verified (20 Oct) but M8 is **not closed** (see section 4); M5 (record infrastructure) is in progress; M6 (reviews, ethics, terms of use) is open; M9 (RQ-c simulation, due 15 Nov), M10 (freeze, 20 Nov) and M11 (paper) have not started. Status per milestone: `docs/ROADMAP.md`; detail: `docs/milestones/`. Research questions: RQ-b is nearly answered (negative); RQ-a is answered in a narrower form than hoped (transfer yes; funder and bundle not shown); RQ-c is open.
 
 ## 4. Next, in order
-**Before M9 starts (Walker, 20 Oct: nothing proceeds until these are done):** (a) back up what git does not hold, W2-45; (b) replay check of E-034 and E-036, W2-42 (needs Walker's go: it re-executes the locked-test code with `--no-log`); (c) Ninad's independent read of the RQ-a code and the register, W2-30, X-21; (d) RQ-a report wording and tables, W2-41; (e) hours log and contributions, W2-31, W2-32.
+**Before M9 starts (Walker, 20 Oct: M8 is not closed and nothing proceeds until these are done):** (a) back up what git does not hold, W2-45 (the locked-test artefacts and `private/` go to an offline copy, never to GitHub; the follow-up branch goes to GitHub as a branch only); (b) replay check of E-034 and E-036, W2-42 (needs Walker's go: it re-executes the locked-test code with `--no-log`); (c) RQ-a report wording and tables, W2-41; (d) hours log and the prompt-archive decision, W2-31, W2-32. **Not blocking for now (Walker, 20 Oct):** Ninad's independent read, W2-30 and X-21; it stays tracked.
 1. **M9 RQ-c evasion simulation** (due 15 Nov): protocol and register entries first, then the replays under configuration C.
 2. (see the list above for the RQ-a close-out items)
 3. The hours log (W2-31).

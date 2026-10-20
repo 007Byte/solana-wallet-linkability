@@ -1,6 +1,6 @@
 # M8: RQ-a confirmatory evaluation: protocol, locked test once, secondary analyses
 
-- **Status (20 Oct 2026):** **Done** 20 Oct (report wording left): protocol decisions accepted (D53), preparation done (E-033), run script and rehearsal done (E-035), protocol frozen and tagged `rqa-locked-test-protocol` 20 Oct (D56); locked test run once and verified 20 Oct (E-034, D57): H2 supported for transfer only, not for funder or bundle; secondary analyses done and verified 20 Oct (E-036, D58); M8 exit: report wording left
+- **Status (20 Oct 2026):** **Results obtained and verified 20 Oct; milestone NOT closed (Walker, 20 Oct)** until W2-42, W2-45 and W2-41 are done: protocol decisions accepted (D53), preparation done (E-033), run script and rehearsal done (E-035), protocol frozen and tagged `rqa-locked-test-protocol` 20 Oct (D56); locked test run once and verified 20 Oct (E-034, D57): H2 supported for transfer only, not for funder or bundle; secondary analyses done and verified 20 Oct (E-036, D58); M8 exit: report wording left
 - **Serves:** H2. **Due:** 8 Nov.
 
 > A milestone file holds everything about its milestone: purpose, work, results, findings, limits, open items. While the milestone is open, update THIS file (plus the experiment register and, if needed, the deviation log); at close-out follow the checklist in `docs/milestones/README.md`. Created 20 Oct 2026 (D60) from the long STATUS and ROADMAP text, which are kept verbatim in `docs/archive/`.
@@ -32,9 +32,9 @@
 ## Open items (M8 is not closed until these are done; W2 numbers are on the board)
 
 - W2-42 replay determinism of E-034 and E-036 (`--no-log`, a different `--out`; needs Walker's go because it re-executes locked-test code).
-- W2-30 Ninad's independent read of the RQ-a code, the run scripts and the protocol (X-21).
+- W2-30 Ninad's independent read of the RQ-a code, the run scripts and the protocol (X-21): not blocking for now (Walker, 20 Oct), still tracked.
 - W2-41 report wording and tables (Table 5, Table 6, Fig 8).
-- W2-45 backup of the unversioned artefacts listed at the end of this file.
+- W2-45 backup of the unversioned artefacts listed at the end of this file: they hold wallet-level locked-test data and must NOT go to GitHub (hard rule: data is never committed); copy offline and compare the hashes. `private/` (KOL seeds) likewise offline only. The follow-up branch goes to GitHub as a branch, never merged to `main`.
 - Open questions of wording: how to word the funder and bundle non-support (`docs/RQA_WORDING.md`).
 
 ## Unversioned artefacts of the locked-test run and its secondary analyses (checksums recorded 20 Oct 2026)
