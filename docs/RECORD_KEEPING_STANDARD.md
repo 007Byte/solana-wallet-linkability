@@ -80,3 +80,6 @@ what was done and why without asking anyone. This document says what we keep, wh
 | Data availability and licence statement | Partial | `DATA_SOURCES.md` | add to the paper's availability section; check MELT CC BY-NC terms for derived results |
 | Ethics determination (human subjects) | **Open** | W2-17 | resolve with Prof. Singhal before any further collection |
 | Terms-of-use review of the leaderboard source | **Open** | W2-10 | resolve before the paper |
+
+## Amendment 1 (20 Oct 2026, D60): document classes and one place per fact
+The standard's records are unchanged (register, deviation log, decision log, results, provenance). What changed is where the narrative lives and how often it is rewritten. Documents are static (frozen), append-only evidence, live (only `STATUS.md` kept to one page, `TASKS.md`, `CLAUDE.md`) or derived (updated at milestone close-out). Each milestone has one file in `docs/milestones/` that collects its purpose, work, results, findings and open items; mid-milestone only that file, the register and the deviation log change, and no number is copied into another document. `docs/README.md` maps every document. This supersedes the 'update every narrative document after every task' wording of D49 and `CLAUDE.md` of 10 Oct.

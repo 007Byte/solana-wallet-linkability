@@ -7,30 +7,24 @@ the outcome of hypothesis H1 (RQ-b: do the same wallets or groups enter before d
 `docs/TEAM_BRIEF.pdf`.
 
 ## Start of every session (do this before writing anything)
-00. The record-keeping standard (`docs/RECORD_KEEPING_STANDARD.md`) applies to every test: open an experiment record (`docs/EXPERIMENT_REGISTER.md`, status proposed) BEFORE running, say why and what each outcome would mean, label exploratory or confirmatory, and complete the record the same day. Deviations go in `docs/DEVIATIONS.md` when they happen.
-0. **Read `docs/STATUS.md`** (where we are, what was done, results and their status, what is next) and skim `results/README.md` (index of every result file).
+0. **Read `docs/STATUS.md`** (one page: headline results, where we are, next, open decisions) and the milestone file you work on (`docs/milestones/`). `docs/README.md` maps every document; `results/README.md` indexes every result file.
 1. `git pull --rebase`, then `pytest` (must pass before you change anything).
-2. `python -m wallet_linking.ledger recent 5` (what others did and what to do next) and `python -m wallet_linking.ledger claims`
-   (who is working on what right now). Read `docs/TASKS.md` for your task.
-3. **Check for existing work before building.** Use the reuse map below and `docs/LEDGER.md` "State snapshot". Do not rebuild
-   something that exists; extend it.
-4. Claim your task (row in `docs/LEDGER.md` "Active claims"; commit it). If a claim overlaps yours or is older than 3 working days with
-   no commits, ask the human before taking over.
+2. `python -m wallet_linking.ledger recent 3` and `python -m wallet_linking.ledger claims`; read your task in `docs/TASKS.md`.
+3. **Check for existing work before building** (reuse map below, `docs/LEDGER.md`). Do not rebuild something that exists.
+4. Claim your task (row in `docs/LEDGER.md` "Active claims"; commit it). If a claim overlaps yours or is older than 3 working days with no commits, ask the human.
 
-## After every task (not only at the end of a session; Walker's instruction, 10 Oct)
-A task (a run, a script, a verification, a decision) is NOT finished until its documentation is. Before you report it done, in this order:
-1. The experiment record in `docs/EXPERIMENT_REGISTER.md` is complete (result with numbers and intervals, meaning, what it does NOT show, verification, files) and its status row is updated.
-2. Any deviation, error, limitation or artefact found is a row in `docs/DEVIATIONS.md` (next number is written at its end).
-3. `results/README.md` lists every new result file; `docs/STATUS.md` (sections 2, 3, 5, 6 and the "last updated" line), `docs/ROADMAP.md` (milestone status and evidence), `docs/PAPER_OUTLINE.md` (claims and caveats), `docs/TASKS.md` and `docs/PHASES.md` (a decision line) are updated; the narrative documents that state numbers (`RESEARCH_PLAN.md`, `METHODS_AND_STATISTICS.md`, `docs/LEDGER.md` state snapshot, `docs/RQA_WORDING.md`) are re-read and corrected, not just appended to.
-4. A ledger entry exists (`python -m wallet_linking.ledger new ...`) with what was verified and what was not.
-5. `pytest` passes, including `tests/test_docs_in_sync.py` (it fails when status date, decision, deviation or experiment numbers disagree).
-Never report a result to Walker before the register entry exists. If a document cannot be updated, say which and why.
+## While working (D60: minimal documentation, one place per fact)
+- **Before running a test:** open its record in `docs/EXPERIMENT_REGISTER.md` (status proposed): why, what each outcome would mean, exploratory or confirmatory (`docs/RECORD_KEEPING_STANDARD.md`). Nothing runs on locked data without the protocol, the tag and Walker's go.
+- **When it is done, update only these:** the register entry (result with numbers and intervals, meaning, what it does not show, verification, files; status row), `docs/DEVIATIONS.md` for any departure, error or limitation (the next number is at its end), `docs/PHASES.md` for a decision (next number at the end of its log), `results/README.md` for a new result file, and the narrative of the **current milestone file** (`docs/milestones/`). **Do not copy numbers into any other document**; cite the register ID.
+- `pytest` passes, including `tests/test_docs_in_sync.py` (status date, next numbers, existing references) and `tests/test_record_keeping.py` (register format).
+- Never report a result to Walker before its register entry exists, and say plainly what was not verified.
+
+## At milestone close-out (when the exit criteria are met)
+Four files, listed in `docs/milestones/README.md`: the milestone file (findings and meaning), the status cell in `docs/ROADMAP.md`, the headline row in `docs/STATUS.md` (and its next steps and open decisions), the claim rows in `docs/PAPER_OUTLINE.md`. Refresh `results/provenance.md` (`python scripts/capture_provenance.py`) at freezes and confirmatory runs.
 
 ## End of every session
-0. **Complete the experiment record(s)** (`docs/EXPERIMENT_REGISTER.md`), add any deviation (`docs/DEVIATIONS.md`), update the claim map (`docs/PAPER_OUTLINE.md`) and the milestone status (`docs/ROADMAP.md`), refresh `results/provenance.md` (`python scripts/capture_provenance.py`) at freezes and confirmatory runs, then **update `docs/STATUS.md`** (sections 2, 3, 5, 6: what was done, the results register, what is next, open decisions) and `results/README.md` if a result file was added or changed. A reader who was not in the session must be able to continue from these two files and the ledger entry.
-1. Remove your claim; write a ledger entry (`python -m wallet_linking.ledger new --who "<person> + <agent>" --task <ID> --title "..."`)
-   and fill every section honestly: what changed, how it was verified (commands and numbers), what was NOT verified, next steps.
-2. Update the task status in `docs/TASKS.md`; log decisions in `docs/PHASES.md` (next is D60).
+1. Remove your claim; write **one** ledger entry for the session (`python -m wallet_linking.ledger new --who "<person> + <agent>" --task <ID> --title "..."`) with what changed, how it was verified (commands and numbers), what was NOT verified, next steps.
+2. Update `docs/TASKS.md` (task status). Update `docs/STATUS.md` only if the headline results, the next steps or the open decisions changed.
 3. Commit under the human's own git identity. **Do not add Claude or Co-Authored-By lines to commits** (owner's instruction).
    **Push only when the human says so.** Never force-push, never change the remote, repo settings or collaborators unasked.
 
@@ -66,8 +60,8 @@ Never report a result to Walker before the register entry exists. If a document 
 - `ledger.py`: the ledger helper. Scripts: `validate_data`, `verify_pnl`, `verify_edges`, `reproduce_melt_features`, `signal_gate`,
   `whale_case_studies`, `kol_overlap` (all documented in their docstrings and in `docs/GETTING_STARTED.md`).
 - `parse/denylist.py` (hubs and exchange accounts; `scripts/build_denylist.py`, per window); `parse/templates.py` (template-bot filter; v2 density rule is the default, v1 failed, see ledger; `scripts/build_template_filter.py`). Built (RQ-a): `baselines/b1.py` (graph heuristic), `baselines/b2.py` (gradient boosting, 16-configuration grid), `eval/heldout.py` (ten modelling cells by configuration and wallet-disjoint folds), `eval/pairfeatures.py`; scripts `pair_features_dev_read.py [--window val]`, `model_dev_read.py`, `ablation_dev_read.py`, `ablation_mechanism_check.py`, `model_val_read.py`, `rqa_sensitivity_read.py`, `rqa_offset_check.py`, `rqa_failure_analysis.py`, `rqa_test_prep.py` (locked-test preparation, labels and counts only, E-033), `rqa_locked_test_run.py` (the guarded single locked-test run, E-034, done once 20 Oct and not to be rerun; `--window val` is its rehearsal, E-035), `rqa_test_secondary.py` (the locked-test secondary analyses, E-036, done once, go-guarded), each with a `verify_*` script (`rqa_validation_log.csv` logs the validation reads; spec and wording: `docs/PAIR_FEATURES_SPEC.md`, `docs/RQA_WORDING.md`). Planned, not built yet: the per-candidate null model, `eval/metrics.py` (metrics live in `eval/pairsets.py`), `llm/`.
-- Docs: `docs/TASKS.md` (plan), `docs/LEDGER.md` + `docs/ledger/entries/` (what happened and handoffs), `docs/PHASES.md` (gates,
-  decisions, weekly log), `docs/EVAL_SPEC.md` and `docs/PREREGISTRATION.md` (evaluation design), `docs/KOL_SEEDS.md`,
+- Docs: `docs/TASKS.md` (plan), `docs/LEDGER.md` + `docs/ledger/entries/` (what happened and handoffs), `docs/PHASES.md` (gates and the
+  decision log), `docs/README.md` (map of all documents), `docs/milestones/` (one file per milestone), `docs/EVAL_SPEC.md` and `docs/PREREGISTRATION.md` (evaluation design), `docs/KOL_SEEDS.md`,
   `docs/plan-documents/` (Word plan, one editor at a time; read its README).
 
 ## Setup and commands

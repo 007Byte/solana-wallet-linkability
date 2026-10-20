@@ -1,6 +1,6 @@
 # Paper outline and claim-to-evidence map
 
-The paper is written from the record, not from memory. Every claim below names the experiment-register entries that support it, the strength of the evidence (confirmatory, exploratory, audit), and the caveat that must travel with it. A claim without an entry here, or whose entries are not finished, does not go in the paper. Written 9 Oct 2026 (D43); updated whenever a result lands. Venue not chosen (task for Walker); structure follows the usual empirical security/privacy paper (introduction, background, threat model and data, methods, pre-registration, results, discussion, limitations, ethics and availability).
+The paper is written from the record, not from memory. Every claim below names the experiment-register entries that support it, the strength of the evidence (confirmatory, exploratory, audit), and the caveat that must travel with it. A claim without an entry here, or whose entries are not finished, does not go in the paper. Written 9 Oct 2026 (D43); updated at milestone close-out (D60), not mid-milestone. Venue not chosen (task for Walker); structure follows the usual empirical security/privacy paper (introduction, background, threat model and data, methods, pre-registration, results, discussion, limitations, ethics and availability).
 
 ## Structure and sources
 | Section | Content | Source documents |

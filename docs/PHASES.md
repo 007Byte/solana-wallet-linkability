@@ -1,28 +1,9 @@
 # Phase map and decisions log
 
 Mirrors detailed plan v2 and the approved v3 update (`docs/PLAN_v3.md`). Phases 1-4 are committed before 1 Dec 2026, P5 (WalletLM) is stretch work since 9 Oct (D22);
-6-8 are roadmap. Update the status column every week with the gate result, hours spent and any cuts.
+6-8 are roadmap. Gate results are updated when a milestone closes.
 
-| Phase | Window | Owner | Code lives in | Status (20 Oct) |
-|---|---|---|---|---|
-| P1 Foundation | Oct 5-18 | both | `ingest/`, `config.py`, `eval/` | Data layer, PnL and edge tables, evaluation windows and lookahead audit done and verified (G1 passes on real data for dev and val). KOL seed lists imported (175 wallets). Eval spec drafted; the H1 part of the pre-registration is frozen (tag `prereg-frozen`); G0 treated as agreed informally (initials blank). The 3-page proposal is complete (Walker, 9 Oct). |
-| P2 Parser + B0 | Oct 12-25 | Ninad | `parse/`, `signals/`, `baselines/` | PnL and signals library done; G1 passes on real data (dev, val). Deny-list v1 and template filter v2 drafted by Walker + agent, awaiting Ninad's review; the deny-list for the locked test was built once (D35). B0 not started. |
-| P3 Null model + B1 | Oct 19-Nov 1 | Ninad | `baselines/` | RQ-b stage 1 is done on its own design (matched placebo anchors, placebo-fitted size-adjusted statistic; `scripts/threshold_sweep.py`, D28, D29). Baseline B1 (graph heuristic) is built and read (E-028); the per-candidate null model W2-03 is not started and needs reconciling with that design (see `docs/STATUS.md` section 5). |
-| P4 Validation: RQ-a, held-out protocol, locked test for H1 | Oct 26-Nov 8 | Walker | `eval/` | H1 stage 1 confirmatory validation run DONE (D34: primary cell deficit -0.193, tier none, robust; `results/validation_run.md`). Locked-test run for H1 done once (D37). **RQ-a (M7, M8 done):** baselines, features, B1 and B2 reads and robustness checks done on dev and validation (E-024 to E-032, D39 to D50); locked-test protocol accepted (D53), prepared (E-033), frozen and tagged `rqa-locked-test-protocol` (D56), run once and verified on 20 Oct (E-034, D57): **H2 supported for transfer only**, not for funder or bundle; secondary analyses done (E-036, D58). Left for P4: the report wording and the RQ-c simulation (M9). |
-| P5 WalletLM (stretch) | Nov 2-22 | Ninad | `llm/` | Stretch work, only if weeks 1 to 6 are on time (D22). Not started. Compute gate G5 only if it runs. |
-
-## Weeks and phases
-
-The brief and `TASKS.md` count in weeks; plan v2 counts in phases. They overlap: Week 1 is P1; Week 2 ends P1 and starts P2;
-Week 3 is P2 and P3; Week 4 is P3 and P4; Week 5 is P4 and starts P5; Weeks 6-7 are P5; Week 8 is presentation prep.
-
-## Weekly log (add one row per sync)
-
-| Week | Gate status | Hours Walker | Hours Ninad | Cuts or changes | Blockers |
-|---|---|---|---|---|---|
-| 1 (5-11 Oct) | G1 passes in tests (real-data audit pending). G0 not yet agreed. G-KOL criterion met on the data (80 wallets against 30), go decision pending. | not logged | not logged | Added exploratory proxy tests, deny-list and template filter ahead of B0 (they inform the spec). Seed lists come from archived snapshots, so no API key needed. | Week 1 tasks W1-01 to W1-09 are still open (Ninad onboarding, review, sync slot, seed-file sharing); hours not logged, so the tempo check has no data |
-| 2 (9 Oct, work done ahead of schedule) | G1 passes on real data (dev, val). G-KOL criterion met, go decision not yet recorded. H1 stage 1 done on all three windows (validation confirmatory, locked test once; D34, D37). G0 treated as agreed informally (D24). | not logged | not logged | H1 pipeline redesigned around matched placebos and a placebo-fitted statistic (D28, D29); stages 2 and 3 not run (tier none); swap tier a labelled case (D24); exploration agent (W2-21) on hold | Hours log still missing (tempo check W2-05 has no data); Ninad's reviews not documented by him; W1-02 to W1-09 statuses not confirmed by their owners |
-| 3 (10 to 20 Oct) | M7 done 10 Oct (D50). M8 done 20 Oct: RQ-a protocol accepted (D53), prepared (E-033), frozen and tagged (D56), locked test run once and verified (E-034, D57), secondary analyses (E-036, D58). G-H1 RQ-a part met. Second Claude session lost (D56): follow-up tests F-01 to F-03 provisional, branch untouched. | not logged | not logged | Protocol text corrected before any score (X-31, X-32); stopped first attempt of two secondary parts disclosed (X-33); H2 outcome: transfer only | Hours log still missing; Ninad's independent read of the RQ-a code and approval on Walker's word only (X-21, W2-30); M9 not started |
+Phase and weekly status are no longer kept here (D60): milestone status is in `docs/ROADMAP.md`, tasks in `docs/TASKS.md`, hours in `docs/HOURS_LOG.md`. The old phase table and weekly log are in `docs/archive/PHASES_2026-10-20.md`.
 
 ## Gates
 
@@ -87,7 +68,10 @@ Week 3 is P2 and P3; Week 4 is P3 and P4; Week 5 is P4 and starts P5; Weeks 6-7 
 | D57 | **RQ-a locked test run once and verified (E-034, 20 Oct), on Walker's go:** H2 is supported for transfer only (configuration C +0.604, Holm-adjusted p 0.021); funder (+0.278, adjusted p 0.322) and bundle (+0.168, adjusted p 0.275) are not supported because the restricted evaluation does not exclude zero; 4 of 9 family cells pass. Verifier passed (0 mismatches). The result is reported as the protocol's rule gives it: no rerun, no cell dropped, no wording beyond protocol section 7. Next: secondary analyses (protocol section 6), report wording. | 20 Oct |
 | D58 | **RQ-a locked-test secondary analyses done and verified (E-036, 20 Oct), on Walker's go:** transfer is stable across the eight floor and template variants and the sampler offset; funder and bundle are fragile by the rule of E-030 (positive point estimates everywhere, lower bounds and size move with the population) and offset-free; the failure analysis repeats the validation pattern; funder and bundle gains are smaller on the test than on validation, transfer larger. No class of E-034 changes. X-33 records the stopped first attempt of two parts. Next: report wording and the remaining board items (M9, M10, W2-30). | 20 Oct |
 | D59 | **Documentation audit after M8 (20 Oct, Walker's instruction):** every document that states a status was re-read against the register, the results files and the git history and corrected: README (status, layout, test count), STATUS, ROADMAP (M8 done), PHASES (phase table, gate G-H1 RQ-a part met, weekly log), TASKS (W2-37 done; new W2-41 report wording, W2-42 replay determinism, W2-43 this audit), RESEARCH_PLAN (H2 row, families, multiplicity), METHODS (locked-test inference), PREREGISTRATION (Amendment B), EVAL_SPEC, PAPER_OUTLINE (claims C20, C21; the colliding C13 and C14 numbers of the first insertion removed), RQA_WORDING, GETTING_STARTED, CLAUDE.md, the technical-document prompt, `results/provenance.md` regenerated. **Not done:** the technical document (needs pandoc, LibreOffice and Graphviz, not installed here; it still states the position of commit 117acf5, 10 Oct) and `docs/TEAM_BRIEF.pdf` (W2-38) are stale and flagged. | 20 Oct |
+| D60 | **Documentation tree simplified (20 Oct, Walker's decision; supersedes the 'after every task' rule of D49):** documents are of four kinds, static (frozen specs, protocols, proposal; amended only by dated amendments), append-only evidence (experiment register, deviation log, decision log, ledger entries, `results/`), live (only `docs/STATUS.md` one page, `docs/TASKS.md`, `CLAUDE.md`) and derived (ROADMAP overview, PAPER_OUTLINE, README, technical document; updated at milestone close-out). Each milestone has one file in `docs/milestones/` that collects its purpose, work, results, findings and open items; during a milestone only that file, the register and (if needed) the deviation log change; at close-out four files are updated (checklist in `docs/milestones/README.md`). The next decision number is stated at the end of this log, not in CLAUDE.md. The long STATUS, ROADMAP, PHASES and the ledger snapshot are kept verbatim in `docs/archive/`; `docs/README.md` maps every document. | 20 Oct |
 | D45 | (next decision goes here) | |
+
+**Next number D61.**
 
 ## Rules
 

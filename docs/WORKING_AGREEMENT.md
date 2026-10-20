@@ -56,7 +56,7 @@ Ethics and the agent security boundary are Walker's; compute operations (Mac, Ex
 - `docs/TASKS.md` is the single task board. Nothing is started unless it is on the board. Claim a task by setting its status to
   `In progress` and committing; one owner per task. If you are blocked, set `Blocked` and say on what.
 - **Weekly 30-minute sync** (proposed: Mondays; pick the slot and write it here: ______). Agenda: gate status, hours spent,
-  cuts made, blockers. Log the outcome in the weekly log at the top of `docs/PHASES.md`.
+  cuts made, blockers. Log the outcome in the session's ledger entry (the weekly log of `docs/PHASES.md` was retired, D60).
 - **Decisions** go in the decisions log in `docs/PHASES.md` (next is D24). Technical questions go on the pull request or a GitHub issue.
 - **Hours:** each of us logs hours per week in `docs/PHASES.md`. At the end of Week 2 we compare against the 10-20 h/week plan
   and decide cuts (stretch work first, then RQ-c; the H1 outcome is never cut).

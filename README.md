@@ -29,7 +29,7 @@ Primary result: the outcome of H1 (strong, partial or none, against a base-rate 
 
 **How the research is documented:** `docs/RECORD_KEEPING_STANDARD.md`, `docs/RESEARCH_PLAN.md`, `docs/ROADMAP.md`, `docs/EXPERIMENT_REGISTER.md`.
 
-**Where we are (20 Oct 2026).** Read `docs/STATUS.md` first (what was done, the results register with each result's status, what is next); `results/README.md` indexes every result file. **RQ-b / H1 (primary result):** no support; at equal size, KOL anchors have *fewer* recurrers than matched placebos on the pre-registered validation window (-0.193, 95% interval -0.265 to -0.125, tier none, robust; the window had earlier been inspected by exploratory tests, see `docs/DEVIATIONS.md` X-01) and in the never-inspected locked test (-0.230, underpowered, grid-dependent): three windows agree. **RQ-a / H2:** a strong label-free baseline (similarity of activity and trade size) sets the bar; on the locked test, run once on 20 Oct under a protocol tagged before any score (`docs/RQA_LOCKED_TEST_PROTOCOL.md`, E-034), a gradient-boosting model on behavioural pair features beat that baseline for **transfer-linked pairs only** (AUPRC difference +0.604, Holm-adjusted p 0.021) and did **not** do so for funder-linked (+0.278, adjusted p 0.322) or bundle-linked (+0.168, 0.275) pairs. Secondary analyses (E-036): transfer is stable across the activity floor, the template filter and the negative sampler; funder and bundle are positive but fragile. Labels are public-signal links, a proxy for common control, not owners. **Next:** RQ-c evasion simulation (M9, 15 Nov), freeze and clean-checkout regeneration (M10, 20 Nov), report wording. Records: experiment register E-001 to E-036, deviations X-01 to X-33, decisions D1 to D58, 93 tests.
+**Where we are.** Read `docs/STATUS.md` first (one page: the headline results with their evidence and caveats, where we are, what is next, open decisions); `docs/README.md` maps every document and `docs/milestones/` holds one file per milestone; `results/README.md` indexes every result file. In short: the primary question (RQ-b, hypothesis H1) gave **no support**; at equal size, KOL anchors have *fewer* recurring early wallets than matched placebos, on the pre-registered validation window and the locked test. For RQ-a (hypothesis H2), a model on behavioural pair features beat a strong label-free baseline (similarity of activity and trade size) on the single locked-test run for **transfer-linked pairs only**, not for funder- or bundle-linked pairs. Labels are public-signal links, a proxy for common control, never owners. RQ-c (evasion simulation) is next.
 
 **More:** where our data comes from now and later: `docs/DATA_SOURCES.md`; lessons from prior work: `docs/PRIOR_WORK.md`; dataset counts: `results/dataset_summary.md`.
 
@@ -49,7 +49,7 @@ src/wallet_linking/
   eval/lookahead_audit.py  injects future data and checks nothing changes (done)
   eval/            pair sets, pair features, held-out configurations, metrics, exploration log (done)
   llm/             WalletLM, QLoRA, inference                     (P5, planned)
-tests/             pytest suite (93 tests)
+tests/             pytest suite
 scripts/
   validate_data.py           completeness, integrity and alignment checks on the converted data
   reproduce_melt_features.py runs MELT's own feature code on our data and compares to its published features
