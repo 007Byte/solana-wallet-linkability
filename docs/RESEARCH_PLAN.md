@@ -40,7 +40,7 @@ Umbrella question (EVAL_SPEC section 1): *how consistently public on-chain behav
 | Pair features and their verification (E-027) | Make sure the model inputs are computed correctly, point in time, with the qualifying-token artefact and leakage controlled, before any model is read | Failure would block every model result; pass is a precondition |
 | B1 and B2 dev and validation reads, ablation (E-028, E-029) | Learn, before the confirmatory protocol, whether behaviour beyond activity and size separates linked pairs, how large the gain is, which groups carry it and whether construction artefacts bite | Gain in C that survives the restricted and wallet-disjoint evaluations: H2 supported exploratorily; gain only through contaminated groups or only in A and B: artefact, reported as such |
 | Sensitivity, calibration, failure analysis (E-030 to E-032, done 10 Oct) | Show the model result does not hinge on the floor, the template filter or the sampling offset, and learn what the model gets wrong | Fragility would limit the claim; found: stable, offset-free, and errors at the extremes of self-similarity |
-| Confirmatory RQ-a on the locked test (M8, to come) | Test H2 | See H2 row |
+| Confirmatory RQ-a on the locked test (M8; run once 20 Oct, E-034, D57: H2 supported for transfer only) | Test H2 | See H2 row |
 | RQ-c simulation (to come) | Test H3 | See H3 row |
 
 ## 6. Threats to validity, and the exposure of each window
@@ -49,7 +49,7 @@ Umbrella question (EVAL_SPEC section 1): *how consistently public on-chain behav
 |---|---|---|---|
 | Development | everything (exploratory; 1,921 logged tests on 10 Oct; the KOL contrast seen) | none (exploratory) | proxies, baselines, pair features, B1 and B2 (out of fold) and the ablation read here |
 | Validation | **yes**: the 7 Oct old-H3 anchored test (dev and validation), proxy models scored on validation, deny-list and anchor counts (DEVIATIONS X-01) | run once (E-021), but the window is not blind for H1 | proxy transfer tests (E-007); **from 10 Oct the B1 and B2 hold-out and the choice of one of 3 configurations per cell (E-028 step 2b, X-28): tuned on, no longer clean for RQ-a**; the RQ-a reads of validation are logged in `rqa_validation_log.csv` |
-| Locked test | no (only counts, preparation and the deny-list) | run once (E-023), the only window never inspected for H1; underpowered | pair sets and counts built for the preparation only (E-033, 10 Oct; labels and counts, no feature, no model, no score); never scored; the only window left for a confirmatory RQ-a claim |
+| Locked test | no (only counts, preparation and the deny-list) | run once (E-023), the only window never inspected for H1; underpowered | pair sets and counts built for the preparation only (E-033, 10 Oct; labels and counts, no feature, no model, no score); scored once on 20 Oct 2026 (E-034, D57; B2 and the baselines, protocol `RQA_LOCKED_TEST_PROTOCOL.md`); no further confirmatory RQ-a claim is possible on this window |
 
 **Threats (and what we do).**
 - *Construct:* positives are public-signal links, not same-owner (proxy); negatives are co-traders (hard, but co-active by construction). We call results "recovery of signal-linked pairs", never owner accuracy; we report B0's finding that the hard negatives make co-entry uninformative.

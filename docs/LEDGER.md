@@ -35,10 +35,10 @@ Read recent entries with `python -m wallet_linking.ledger recent 5`; see the cla
 <!-- CLAIMS START -->
 | Task | Who (person + agent) | Branch | Since | Notes |
 |---|---|---|---|---|
-| F-01 to F-05 H1/RQ-a exploratory follow-up tests (D51) | Walker + second Claude Code session | `explore/h1-followups` | 2026-10-10 | Own files only: `docs/followups/`, `followup_results/`. Main session does not touch them and does not run these tests; integration is by Walker. |
+| F-01 to F-05 H1/RQ-a exploratory follow-up tests (D51; suspended 20 Oct, D56: the second session lost its memory; F-01 to F-03 stay provisional; branch not to be touched) | Walker (second session lost) | `explore/h1-followups` | 2026-10-10 | Own files only: `docs/followups/`, `followup_results/`. Main session does not touch them and does not run these tests; integration is by Walker. |
 <!-- CLAIMS END -->
 
-## State snapshot (10 Oct 2026; keep current; the fuller picture is `docs/STATUS.md`)
+## State snapshot (20 Oct 2026; keep current; the fuller picture is `docs/STATUS.md`)
 
 **Data (not in git; rebuild per `docs/GETTING_STARTED.md`):** MELT converted to Parquet: 30,833,764 launch-phase trades and 187,697,213
 first-hour-after-migration trades; 7,023,839 distinct wallets. Validation: 19 checks pass, 2 explained warnings, 0 failures.
@@ -80,7 +80,9 @@ RQ-a ablation (E-029, D47; `results/ablation_dev_read.md`, `results/ablation_mec
 
 RQ-a robustness (E-030 to E-032, D50; `results/rqa_sensitivity_read.md`, `results/rqa_offset_check.md`, `results/rqa_failure_analysis.md`; validation, exploratory): B2's gain is STABLE across the activity floor (1 to 10) and the template filter (AUPRC difference +0.27 to +0.55, every interval above 0); independent of the bucket offset of the negatives (AUC differences 0.001 or less); errors at the extremes of self-similarity: top negatives are near-twins of linked pairs, bottom positives are asymmetric or uncovered, so B2 measures same-script similarity. Verified by `scripts/verify_rqa_sensitivity.py`, `verify_rqa_offset_check.py`, `verify_rqa_failure_analysis.py`. Milestone M7 exit criteria met.
 
-**Not built yet:** the per-candidate null model (W2-03; matched controls exist in the H1 design), the RQ-a confirmatory protocol (W2-37), `eval/metrics.py` (metrics live in `eval/pairsets.py`), WalletLM, RQ-c simulation, a one-command pipeline. (The lookahead audit on real data passes for the edge builders on dev and val, `results/lookahead_audit_real.md`; the PnL table and the downstream RQ-b scripts are not covered by it.)
+RQ-a locked test (E-034, D56, D57; `results/rqa_locked_test_run.md`; confirmatory, run once 20 Oct at tag `rqa-locked-test-protocol`): H2 supported for transfer only (configuration C AUPRC +0.604 over the best label-free baseline, Holm-adjusted p 0.021); funder (+0.278, adjusted p 0.322) and bundle (+0.168, adjusted p 0.275) not supported because the restricted evaluation does not exclude zero; 4 of 9 family cells pass; verified by `scripts/verify_rqa_locked_test_run.py --window test` (0 mismatches). Secondary analyses (protocol section 6) not yet run.
+
+**Not built yet:** the per-candidate null model (W2-03; matched controls exist in the H1 design), `eval/metrics.py` (metrics live in `eval/pairsets.py`), WalletLM, RQ-c simulation, a one-command pipeline. (The lookahead audit on real data passes for the edge builders on dev and val, `results/lookahead_audit_real.md`; the PnL table and the downstream RQ-b scripts are not covered by it.)
 
 **Waiting on Ninad (review, not yet done; the RQ-a code `eval/pairfeatures.py`, `eval/heldout.py`, `baselines/b1.py`, `b2.py` and the register E-001 to E-032 are also unreviewed, W2-30, X-21):** (the H1 design decisions are approved by Ninad per Walker, D31; W2-23 request kept in `docs/NINAD_REVIEW_REQUEST.md`) the submitted 3-page proposal and the detailed v7 in `docs/proposal/` (W2-16, sent 9 Oct); `parse/denylist.py` (W2-01), `parse/templates.py` (W2-08), `scripts/feature_ablation.py` (W2-09); the KOL seed files (W1-09); initialling `docs/EVAL_SPEC.md` and `docs/PREREGISTRATION.md` (G0).
 

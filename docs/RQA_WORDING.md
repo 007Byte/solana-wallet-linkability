@@ -16,6 +16,7 @@ Purpose: the RQ-a numbers (B1, B2, baselines) are easy to over-read. This file f
 | What carries it | "For funder and transfer the gain is spread over redundant behaviour groups (trade size, token overlap, time of day, activity); for bundle trade size carries it." | E-029, exploratory |
 | Robustness | "The gain over the label-free baseline does not depend on the activity floor (1 to 10) or the template filter, nor on the 30-second bucket offset used to sample the negatives." | E-030, E-031, exploratory |
 | What a score means | "A high B2 score means the two wallets behave like one script (similar activity, trade size and daily schedule); linked wallets with different roles score low and unlinked look-alike co-traders score high." | E-032, exploratory |
+| Locked test (confirmatory) | "In the locked-test window, a gradient-boosting model on behavioural pair features, fixed beforehand, separated transfer-linked pairs from hard co-trader negatives better than the best label-free baseline in configuration C (AUPRC difference +0.604; Holm-adjusted p 0.021). For funder-linked and bundle-linked pairs the difference was positive but not supported by the pre-registered rule (adjusted p 0.322 and 0.275)." | E-034, confirmatory |
 | Graph heuristic | "A heuristic that uses only edges of other signals (B1) is far below the label-free baseline for funder, transfer and bundle." | E-028, exploratory |
 
 ## 3. Sentences that may NOT be used
@@ -23,7 +24,7 @@ Purpose: the RQ-a numbers (B1, B2, baselines) are easy to over-read. This file f
 - "B2 recovers X% of linked wallets" (the metric is a ranking of pairs against hard negatives, not a recovery rate of owners).
 - Any swap number as a behavioural result: swap positives share one transaction, so every behaviour group separates them by construction (X-27). Swap is reported only as a labelled case, never pooled and never in a headline.
 - Any configuration A or B gain as a behavioural gain: edge features of other signals are inflated by the negative sampler (X-26). Configuration C is the clean behavioural read.
-- "Confirmed" or "significant" for RQ-a: nothing is confirmatory until the locked-test protocol (M8) is run once; the validation window has been used for model choice (X-28).
+- "Confirmed" or "significant" for RQ-a funder or bundle: the locked test (E-034) did not support H2 for them. Only transfer is supported, and only in configuration C. The validation window was used for model choice (X-28).
 - Comparing AUPRC levels between development (ratio about 3:1, X-25) and validation (10:1); compare differences against the baseline on the same pairs.
 
 ## 4. Mandatory qualifiers (travel with every RQ-a number)
