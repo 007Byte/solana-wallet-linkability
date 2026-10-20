@@ -176,7 +176,7 @@ Any sufficiency claim is exploratory until the full-market null model (W2-03) ex
 
 ## 9. Exploratory proxy tests already run (disclosed; not confirmatory)
 
-All on development and validation windows only; the locked test has not been touched. Details in `results/` and `docs/ledger/entries/`.
+All on development and validation windows only (written 9 Oct; the locked test was later scored once for RQ-a under `docs/RQA_LOCKED_TEST_PROTOCOL.md`, E-034, 20 Oct). Details in `results/` and `docs/ledger/entries/`.
 
 | Test | Script | What it showed | Population |
 |---|---|---|---|

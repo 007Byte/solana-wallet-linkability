@@ -15,7 +15,7 @@ python3 -m venv .venv                      # Python 3.11 or newer
 source .venv/bin/activate                  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 pip install -e .
-pytest                                     # expect: 17 passed
+pytest                                     # expect: 93 passed (20 Oct 2026; the number grows with the project)
 cp .env.example .env                       # then edit the paths (section 2)
 ```
 

@@ -29,7 +29,7 @@ Primary result: the outcome of H1 (strong, partial or none, against a base-rate 
 
 **How the research is documented:** `docs/RECORD_KEEPING_STANDARD.md`, `docs/RESEARCH_PLAN.md`, `docs/ROADMAP.md`, `docs/EXPERIMENT_REGISTER.md`.
 
-**Where we are (9 Oct 2026).** Read `docs/STATUS.md` first (what was done, the results register with each result's status, what is next); `results/README.md` indexes every result file. Headline: H1 stage 1 (RQ-b) gave **no support**; at equal size, KOL anchors have *fewer* recurrers than matched placebos on the pre-registered validation window (-0.193, 95% interval -0.265 to -0.125, tier none, robust; the window had earlier been inspected by exploratory tests, see `docs/DEVIATIONS.md` X-01) and in the never-inspected locked test (-0.230, underpowered, grid-dependent): three windows agree. RQ-a (link recovery) has exploratory proxy results only; its baselines, held-out protocol and locked test are still to do.
+**Where we are (20 Oct 2026).** Read `docs/STATUS.md` first (what was done, the results register with each result's status, what is next); `results/README.md` indexes every result file. **RQ-b / H1 (primary result):** no support; at equal size, KOL anchors have *fewer* recurrers than matched placebos on the pre-registered validation window (-0.193, 95% interval -0.265 to -0.125, tier none, robust; the window had earlier been inspected by exploratory tests, see `docs/DEVIATIONS.md` X-01) and in the never-inspected locked test (-0.230, underpowered, grid-dependent): three windows agree. **RQ-a / H2:** a strong label-free baseline (similarity of activity and trade size) sets the bar; on the locked test, run once on 20 Oct under a protocol tagged before any score (`docs/RQA_LOCKED_TEST_PROTOCOL.md`, E-034), a gradient-boosting model on behavioural pair features beat that baseline for **transfer-linked pairs only** (AUPRC difference +0.604, Holm-adjusted p 0.021) and did **not** do so for funder-linked (+0.278, adjusted p 0.322) or bundle-linked (+0.168, 0.275) pairs. Secondary analyses (E-036): transfer is stable across the activity floor, the template filter and the negative sampler; funder and bundle are positive but fragile. Labels are public-signal links, a proxy for common control, not owners. **Next:** RQ-c evasion simulation (M9, 15 Nov), freeze and clean-checkout regeneration (M10, 20 Nov), report wording. Records: experiment register E-001 to E-036, deviations X-01 to X-33, decisions D1 to D58, 93 tests.
 
 **More:** where our data comes from now and later: `docs/DATA_SOURCES.md`; lessons from prior work: `docs/PRIOR_WORK.md`; dataset counts: `results/dataset_summary.md`.
 
@@ -44,12 +44,12 @@ src/wallet_linking/
   seeds/           KOL seed import from saved leaderboard pages and stable KOL_nnn ids (addresses are NOT in git)
   ledger.py        team ledger helper: recent entries, who is working on what, new entry
   parse/           deny-list, co-occurrence graph                 (P2, planned)
-  baselines/       null model, graph heuristic, classifier        (P3-P4, planned)
+  baselines/       B0, B1 (graph heuristic), B2 (gradient boosting), pseudo-pair matcher (done); null model (planned)
   eval/splits.py   dev / validation / locked-test windows on event time (done)
   eval/lookahead_audit.py  injects future data and checks nothing changes (done)
-  eval/            held-out-signal evaluation                     (P4, planned)
+  eval/            pair sets, pair features, held-out configurations, metrics, exploration log (done)
   llm/             WalletLM, QLoRA, inference                     (P5, planned)
-tests/             pytest suite (26 tests)
+tests/             pytest suite (93 tests)
 scripts/
   validate_data.py           completeness, integrity and alignment checks on the converted data
   reproduce_melt_features.py runs MELT's own feature code on our data and compares to its published features
@@ -58,9 +58,12 @@ scripts/
   signal_gate.py             size, agreement and known-negative checks for the four linking signals
   verify_edges.py            independent check of the saved wallet-pair edge tables
   kol_overlap.py             cross-references public KOL leaderboard lists with our data (counts and pseudonymous ids only)
+  threshold_sweep.py         RQ-b stage 1 (H1); --window val / test are the single guarded confirmatory runs (done, do not rerun)
+  rqa_*.py, model_*_read.py  RQ-a: baselines, features, B1 and B2 reads, robustness; rqa_locked_test_run.py is the single guarded locked-test run (E-034, done 20 Oct)
+  verify_*.py                an independent recomputation for every table and result (each shown to fail on corrupted input)
 notebooks/         exploration
 configs/           experiment configs
-results/           small result files (data_validation, signal_gate, whale_case_studies, kol_overlap)
+results/           small result files and logs (index: results/README.md)
 CLAUDE.md, AGENTS.md  read first, people and coding agents: start and end of session routine, hard rules, reuse map
 docs/TEAM_BRIEF.docx / .pdf  two-page brief for the team: scope, milestones, resources, risks, next steps (start here)
 docs/PLAN_v3.md    approved scope, architecture, schedule and gates (full detail)
@@ -75,7 +78,7 @@ docs/PHASES.md     phase map, gates, decisions log, ground rules
 docs/DATA_NOTES.md data rules and traps found in MELT (read before writing a parser)
 ```
 
-## Status (as of 7 Oct 2026)
+## Data and signal checks (verified 7 Oct 2026; the current status is in `docs/STATUS.md`)
 
 Verified: the MELT data is converted to Parquet (30.8M pre-migration and 187.7M post-migration trades, 7.0M wallets) and
 passes 19 integrity and alignment checks with 0 failures (2 warnings, both explained in `docs/DATA_NOTES.md`). MELT's own feature code reproduces its published features

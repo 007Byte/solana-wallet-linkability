@@ -1,4 +1,4 @@
-# Pre-registration (v1.0 for the H1 design, frozen in git tags `pre-minactivity`, `prereg-frozen`, `validation-protocol`, `locked-test-protocol`; the RQ-a parts remain a draft; gate G0 is treated as agreed informally, D24, initials blank; the file also records the outcome of each confirmatory run)
+# Pre-registration (v1.0 for the H1 design, frozen in git tags `pre-minactivity`, `prereg-frozen`, `validation-protocol`, `locked-test-protocol`; the RQ-a confirmatory protocol is `docs/RQA_LOCKED_TEST_PROTOCOL.md`, tagged `rqa-locked-test-protocol` (D56), and its outcome is E-034 (D57); the other RQ-a parts remain a draft; gate G0 is treated as agreed informally, D24, initials blank; the file also records the outcome of each confirmatory run)
 
 Written before any confirmatory run. Numbers marked "starting point" can be changed before we agree it and not after; any
 later change goes in the deviations log with the reason and the date.
@@ -166,6 +166,10 @@ transfer rows 2-20 wallets; bundles at most 20 wallets; bootstrap 1,000 repetiti
 | Date | What changed | Why | Before or after seeing results |
 |---|---|---|---|
 | | | | |
+
+## Amendment B (20 Oct 2026, D56, D57, D58): the RQ-a confirmatory protocol, its outcome and its secondary analyses
+
+H2 was fixed for the locked test in a separate protocol, `docs/RQA_LOCKED_TEST_PROTOCOL.md`, written after the validation read and tagged `rqa-locked-test-protocol` (commit `651e990`) before any locked-test score existed. It states the statistic (AUPRC of B2 minus the best label-free baseline), the Holm family of nine cells, the larger-of-two p rule, the small-cell rule, the frozen model choices and the secondary analyses. Corrections made before any test score existed are X-31 and X-32. **Outcome (E-034, run once 20 Oct, verified):** H2 supported for transfer only (configuration C +0.604, Holm-adjusted p 0.021); funder (+0.278, 0.322) and bundle (+0.168, 0.275) not supported. **Secondary analyses (E-036, exploratory, after the outcome):** transfer stable across floor, template filter and sampler offset; funder and bundle positive but fragile. The refinement of H2 in the table above (better than the best label-free baseline, D41) was the statistic tested. The locked-test window is used up for RQ-a.
 
 ## Agreed by (internal gate G0; no outside approval needed)
 

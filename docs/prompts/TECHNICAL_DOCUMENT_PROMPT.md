@@ -56,7 +56,7 @@ Use real Word headings (Heading 1 to 3, numbered), a generated table of contents
 1. End-to-end data and analysis pipeline (raw MELT -> Parquet -> PnL/edge tables -> windows -> H1 branch and RQ-a branch -> results -> verification -> register/ledger).
 2. Evaluation windows and exposure timeline (development, validation, locked test; what was looked at in each, when; the X-01 and X-28 events).
 3. H1 design flow (anchors -> placebos -> size-adjusted statistic -> null calibration -> class and tier -> conditional stages).
-4. RQ-a pipeline (pair sets: positives, hard negatives -> features and leakage matrix -> configurations A/B/C -> B1/B2 -> dev out of fold -> validation hold-out -> locked test, not yet run).
+4. RQ-a pipeline (pair sets: positives, hard negatives -> features and leakage matrix -> configurations A/B/C -> B1/B2 -> dev out of fold -> validation hold-out -> locked test, run once on 20 Oct 2026: H2 supported for transfer only (E-034), then the secondary analyses (E-036); read the status from `docs/STATUS.md` and `docs/ROADMAP.md`, not from this sentence).
 5. The record-keeping and governance loop (register entry before run -> run -> verify script -> deviation log -> ledger -> STATUS; tags and go-string guards).
 6. Leakage matrix as a coloured grid (feature group x signal), with the swap caveat (X-27).
 7. Decision and gate flow (G0, G1, G-KOL, G-H1, G-FREEZE) with their status.

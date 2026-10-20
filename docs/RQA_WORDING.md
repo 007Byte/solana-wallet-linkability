@@ -29,7 +29,7 @@ Purpose: the RQ-a numbers (B1, B2, baselines) are easy to over-read. This file f
 - Comparing AUPRC levels between development (ratio about 3:1, X-25) and validation (10:1); compare differences against the baseline on the same pairs.
 
 ## 4. Mandatory qualifiers (travel with every RQ-a number)
-Proxy labels in a bot-heavy population; hard co-trader negatives stratified on the less active wallet's activity only; one data source and period; the gain is an association with strongly self-similar (script-like) wallet pairs, not evidence about owners; dev numbers are optimistic by the grid selection; the model fitting is verified by determinism only.
+Proxy labels in a bot-heavy population; the confirmatory result is for one window (locked test, 14 Feb to 2 Mar 2025, a regime shift at its end) and holds for transfer only (E-034); configurations A and B do not count for the verdict (X-26); hard co-trader negatives stratified on the less active wallet's activity only; one data source and period; the gain is an association with strongly self-similar (script-like) wallet pairs, not evidence about owners; dev numbers are optimistic by the grid selection; the model fitting is verified by determinism only.
 
 ## 5. When this file must be updated
-After the sensitivity analyses (floor, template filter, calibration, failure analysis) and after the locked-test run for RQ-a: add the confirmatory sentence and its status, and re-check section 3.
+After the sensitivity analyses (floor, template filter, calibration, failure analysis) and after the locked-test run for RQ-a: add the confirmatory sentence and its status, and re-check section 3. **Done 20 Oct (E-034, E-036): the locked-test and robustness sentences are in section 2.**
