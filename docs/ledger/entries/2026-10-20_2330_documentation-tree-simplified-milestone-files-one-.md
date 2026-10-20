@@ -24,6 +24,9 @@
 ## Later the same day (backup, W2-45)
 - Walker granted the OneDrive folder; a backup of the locked-test artefacts, `private/` and a git bundle of all refs was written to `CS6983/Solana_Project_Backup/2026-10-20/`; every copy compared by sha256 (27 files, 0 mismatches). M8 was reopened to 'not closed' at Walker's request. The follow-up branch push to GitHub was blocked by the permission classifier and is left to Walker.
 
+## Later the same day (follow-up verification, W2-46)
+- Six stale board statuses corrected. The three follow-up verifiers (`verify_followup_group_recurrence.py`, `verify_followup_followers.py`, `verify_followup_turnover.py`) were re-run read-only from the follow-up worktree after the crash of the second session: all pass (F-01: 84 logged cells recomputed; F-02: 22; F-03: classification recomputed). The worktree was clean; the intermediates were intact. F-04 and F-05 are the remaining follow-ups.
+
 ## Handoff: next steps for whoever picks this up
 - Work under the new workflow (`CLAUDE.md`): register entry plus current milestone file while working; close-out checklist at the end. Walker and Claude to confirm they are on the same page before M9 starts.
 
