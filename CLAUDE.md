@@ -30,7 +30,7 @@ Never report a result to Walker before the register entry exists. If a document 
 0. **Complete the experiment record(s)** (`docs/EXPERIMENT_REGISTER.md`), add any deviation (`docs/DEVIATIONS.md`), update the claim map (`docs/PAPER_OUTLINE.md`) and the milestone status (`docs/ROADMAP.md`), refresh `results/provenance.md` (`python scripts/capture_provenance.py`) at freezes and confirmatory runs, then **update `docs/STATUS.md`** (sections 2, 3, 5, 6: what was done, the results register, what is next, open decisions) and `results/README.md` if a result file was added or changed. A reader who was not in the session must be able to continue from these two files and the ledger entry.
 1. Remove your claim; write a ledger entry (`python -m wallet_linking.ledger new --who "<person> + <agent>" --task <ID> --title "..."`)
    and fill every section honestly: what changed, how it was verified (commands and numbers), what was NOT verified, next steps.
-2. Update the task status in `docs/TASKS.md`; log decisions in `docs/PHASES.md` (next is D56).
+2. Update the task status in `docs/TASKS.md`; log decisions in `docs/PHASES.md` (next is D57).
 3. Commit under the human's own git identity. **Do not add Claude or Co-Authored-By lines to commits** (owner's instruction).
    **Push only when the human says so.** Never force-push, never change the remote, repo settings or collaborators unasked.
 

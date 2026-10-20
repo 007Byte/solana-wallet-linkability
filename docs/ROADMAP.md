@@ -13,7 +13,7 @@ Each milestone says **what it proves or tests**, which hypothesis it serves, wha
 | M5 | Scientific-record infrastructure and reproducibility capture | all | 12 Oct | **In progress** (D43) |
 | M6 | Reviews and approvals: Ninad's second reading, ethics determination, terms of use | all | 16 Oct | Open |
 | M7 | RQ-a models: B1, B2, held-out-signal protocol code, dev reads | H2 | 1 Nov | **Done** 10 Oct (exploratory; features, B1/B2 dev and validation reads, ablation, sensitivity, calibration and failure analysis, all verified) |
-| M8 | RQ-a confirmatory evaluation: protocol, validation choice, locked test once (gate G-H1, RQ-a part) | H2 | 8 Nov | In progress: protocol decisions accepted (D53), preparation done (E-033), run script and rehearsal done (E-035), protocol to be tagged after Ninad's read |
+| M8 | RQ-a confirmatory evaluation: protocol, validation choice, locked test once (gate G-H1, RQ-a part) | H2 | 8 Nov | In progress: protocol decisions accepted (D53), preparation done (E-033), run script and rehearsal done (E-035), protocol frozen and tagged `rqa-locked-test-protocol` 20 Oct (D56); locked test run awaits Walker's go |
 | M9 | RQ-c evasion simulation | H3 | 15 Nov | Not started |
 | M10 | Freeze: clean-checkout regeneration, provenance, artifact (gate G-FREEZE) | all | 20 Nov | Not started |
 | M11 | Paper draft, presentation, final report | all | 1 Dec / 15 Dec | Not started |
