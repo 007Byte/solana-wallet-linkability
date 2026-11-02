@@ -45,6 +45,9 @@
 - `466d9b4` (E-043) pushed. E-044 opened as proposed with reading rules declared in advance, then run on the saved artefacts: all six cells (transfer, funder, bundle) reproduce the logged drops exactly. The artefact of E-043 does not reproduce for rotation or fresh wallet (the shared-token set can only shrink); the transfer rotation rise sits in pairs with 5 or more addresses and is unexplained; funder and bundle drops run through fewer shared tokens (intended effect). `scripts/rqc_artefact_check.py`, `scripts/verify_rqc_artefact_check.py` (ALL CHECKS PASSED, `--corrupt` fails). Two script faults (bundle model lacks some feature groups) stopped the first runs before any report; fixed.
 - **Not verified:** the qualifying-token rule directly for rotation; the unexplained transfer rotation rise.
 
+## Later the same day (hand-offs done by Walker)
+- Walker shared the OneDrive folder `Ninad_Handoff_2026-11-02` with Ninad and pushed the follow-up branch himself (`c7e6f24..108ef36`, a fast-forward; confirmed with `git ls-remote`).
+
 ## Handoff: next steps for whoever picks this up
 - Walker's eight decisions on the M9 protocol (due 4 Nov); then register entry, script, verifier, rehearsal, tag, one run (due 15 Nov). Remaining gating items for M8 close-out: hours log and contributions (W2-31), prompt archive decision (W2-32), the follow-up branch push. Not blocking: Ninad's read (W2-30), human-subjects and terms-of-use reviews, technical document and team brief (tools missing).
 
