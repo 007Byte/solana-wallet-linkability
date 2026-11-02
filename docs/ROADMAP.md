@@ -18,7 +18,7 @@ Each milestone says **what it proves or tests**, which hypothesis it serves, wha
 | M6 | Reviews and approvals: Ninad's second reading, ethics determination, terms of use | all | 16 Oct | Open | M06_reviews_and_approvals.md |
 | M7 | RQ-a models: B1, B2, held-out-signal protocol, dev and validation reads, robustness | H2 | 1 Nov | **Done** 10 Oct (exploratory) | M07_rqa_models.md |
 | M8 | RQ-a confirmatory evaluation: protocol, locked test once, secondary analyses (gate G-H1, RQ-a part) | H2 | 8 Nov | **Results obtained and verified 20 Oct (H2 supported for transfer only); NOT closed:** backup of unversioned artefacts, replay check and report wording are open (W2-45, W2-42, W2-41) | M08_rqa_confirmatory.md |
-| M9 | RQ-c evasion simulation | H3 | 15 Nov | Not started (next) | M09_rqc_simulation.md |
+| M9 | RQ-c evasion simulation | H3 | 15 Nov | Done 2 Nov (E-042; replay not completed, X-42) | M09_rqc_simulation.md |
 | M10 | Freeze: clean-checkout regeneration, provenance, artifact (gate G-FREEZE) | all | 20 Nov | Not started | M10_freeze.md |
 | M11 | Paper draft, presentation, final report | all | 1 Dec / 15 Dec | Not started | M11_paper.md |
 | MX | Optional and stretch (labelled exploratory): cause of the H1 deficit; WalletLM; collector checks | H4 / H1 | only if on time | Partly done: follow-ups E-037 to E-041 (dev, exploratory); WalletLM and collector checks on hold | MX_optional_and_stretch.md |

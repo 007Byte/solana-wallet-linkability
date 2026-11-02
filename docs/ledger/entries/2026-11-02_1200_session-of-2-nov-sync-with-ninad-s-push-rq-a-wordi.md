@@ -32,11 +32,16 @@
 - `scripts/rqc_simulation.py`, `scripts/verify_rqc_simulation.py` and `tests/test_rqc_simulation_guard.py` written and committed. Faults found and fixed on the way: a heavy SQL entry-rank join (replaced by a sorted-array lookup); the rotation maximum biased upward (amended to the mean, D64); the output files rounded numbers and turned integer strengths into floats (seed mismatch in the verifier); the verifier's self-test corruptions were too narrow (made broad, three checks must fail); and the full-size rehearsal stopped at the identity gate because the copies had the pair in a different order (a last-bit difference in P22 flipped 8 of 10,000 pairs across a tree threshold): orientation kept, then all nine identity gates are exact.
 - Full-size rehearsal (all three signals, never logged): control reproduces E-028 step 2b, identity gates exact, verifier ALL CHECKS PASSED (720 sampled evaders, 324 pairs' features, 43 result rows, 8 bootstrap cells), self-test passes. The protocol was committed and tagged `rqc-simulation-protocol`. Per Walker's Option A the run waits for his review of the rehearsal report and his explicit go. The tag has not been pushed.
 
+## Later the same day (M9 run and close-out)
+- Walker approved the rehearsal review and said "Do it": `main` and the tag `rqc-simulation-protocol` (`b22dd88`) pushed, then the single run. The first launch used the wrong Python (no duckdb) and failed before any computation; the run was paused at Walker's request (stopped, nothing written), then rerun with the project's venv and completed (about 33 minutes). The report equals the rehearsal line for line except the title; `verify_rqc_simulation.py` ALL CHECKS PASSED. The replay was killed by the system for low memory (X-42); Walker chose to close M9 without it. E-042 completed, M09 file, ROADMAP, STATUS, PAPER_OUTLINE C14, results index updated; provenance refreshed.
+- Walker's decisions: LLM stretch GO (D66; Northeastern GPU access, details to be shared later, no credentials in the repo; Ninad is on the setup); ethics: the X-41 override is now noted in W2-17 so the determination is told about it.
+- **Not verified:** the replay; the cause of the delayed-entry reversal.
+
 ## Handoff: next steps for whoever picks this up
 - Walker's eight decisions on the M9 protocol (due 4 Nov); then register entry, script, verifier, rehearsal, tag, one run (due 15 Nov). Remaining gating items for M8 close-out: hours log and contributions (W2-31), prompt archive decision (W2-32), the follow-up branch push. Not blocking: Ninad's read (W2-30), human-subjects and terms-of-use reviews, technical document and team brief (tools missing).
 
 ## Do not redo
-- Do not run any part of the M9 simulation before the protocol is tagged and Walker gives the go.
+- Do not rerun the M9 simulation to refresh a file: it was a single logged run (E-042). Use the project's `.venv` Python for every script.
 
 ## Open questions
 - Window, strengths and the rotation scoring rule (protocol section 2); who has the second machine for the M10 clean-checkout regeneration; the go or no-go for the LLM stretch work (gate G5 is due now).

@@ -1,28 +1,29 @@
 # M9: RQ-c evasion simulation
 
-- **Status (20 Oct 2026):** Protocol accepted by Walker 2 Nov 2026 (`docs/RQC_SIMULATION_PROTOCOL.md`, D63, D64), frozen by the tag `rqc-simulation-protocol` after a full-size rehearsal and its verification; register entry E-042 proposed; the confirmatory run waits for Walker's go
-- **Serves:** H3. **Due:** 15 Nov.
+- **Status (2 Nov 2026):** DONE (E-042). Protocol accepted 2 Nov (`docs/RQC_SIMULATION_PROTOCOL.md`, D63, D64), frozen by the tag `rqc-simulation-protocol` (`b22dd88`), single logged run on Walker's go, independently verified. The replay was not completed (X-42).
+- **Serves:** H3. **Due:** 15 Nov (finished 13 days early).
 
 ## Purpose and exit criteria (from the roadmap)
 
 - **Tests H3:** replays of evasion practices on held-out data; effect size per practice under configuration C; clearly labelled a simulation.
-
-## Protocol status (2 Nov 2026)
-
-Draft with recommended decisions in `docs/RQC_SIMULATION_PROTOCOL.md` (section 2). Recommendation in short: run on the validation window (exposed, exploratory), configuration C only, transfer as the primary cell, rotation scored by the mean over the evader's addresses (amended 2 Nov, D64), four practices (size jitter, delayed entry, periodic address rotation, fresh wallet) at one declared primary strength each with a dose grid, one wallet per positive pair evades, effect = drop in AUPRC against an unperturbed control, Holm over the four practices; single guarded run after the protocol is tagged `rqc-simulation-protocol`. Not frozen; not run. Timeline in section 7 of the protocol (due 15 Nov).
+- Met: four practices at declared strengths with dose grids, effect size and interval per practice, labelled a simulation throughout.
 
 ## Findings and what they mean
 
-(to be written when the milestone closes)
+- **H3 is not supported for three of the four practices.** Transfer pairs, configuration C, drop in AUPRC from 0.826: size jitter +0.006 (supported, Holm-adjusted p 0.004, but tiny), delayed entry -0.017 (reversed: recovery rises), address rotation -0.017 (not supported), fresh wallet +0.004 (not supported). Intervals and dose grids: E-042.
+- **The model reacts to unusual profiles in general, not to a linked pair being disguised:** perturbing one wallet of every negative pair as well costs +0.11 (delay, rotation) and +0.21 (fresh wallet), against about zero in the primary design.
+- **Delayed entry raising recovery is unexplained.** Reported as an artefact check as the protocol says; it needs a separate exploratory diagnosis before the paper relies on that row (open item).
+- **Funder and bundle are descriptive only;** a fresh wallet hurts bundle pairs most, partly because their pair counts shrink.
+- **How to say it:** "in this simulation, four simple practices do not lower the recovery of this frozen model in this window"; not "evasion does not work". Scope limits travel with it: one platform and period, bot-heavy subset, proxy labels, an already-exposed window (X-28), no re-fit, assumed practices and strengths.
 
 ## Results register rows
 
-(none yet)
+E-042.
 
 ## Work done, in order, with decisions
 
-(none yet)
+Protocol with eight decisions (D62, D63), mean over addresses for rotation (D64), script and independent verifier, full-size rehearsal (identity gate failed once because pair order flipped a last-bit feature; orientation kept, recorded in protocol section 3a), tag, push, single run, verifier on the real output. Replay stopped by the system for low memory (X-42). First launch attempt failed at an import with the wrong Python interpreter before any computation (nothing logged; the go string was not used up).
 
 ## Open items
 
-See `docs/STATUS.md` and `docs/TASKS.md`.
+See `docs/STATUS.md` and `docs/TASKS.md`. M9-specific: diagnose the delayed-entry reversal (exploratory); the replay may be repeated on a quiet machine.
