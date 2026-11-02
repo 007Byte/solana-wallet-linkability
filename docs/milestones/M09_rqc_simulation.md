@@ -1,6 +1,6 @@
 # M9: RQ-c evasion simulation
 
-- **Status (20 Oct 2026):** Protocol accepted by Walker 2 Nov 2026 (`docs/RQC_SIMULATION_PROTOCOL.md`, D63), register entry E-042 proposed; nothing has been run
+- **Status (20 Oct 2026):** Protocol accepted by Walker 2 Nov 2026 (`docs/RQC_SIMULATION_PROTOCOL.md`, D63, D64), frozen by the tag `rqc-simulation-protocol` after a full-size rehearsal and its verification; register entry E-042 proposed; the confirmatory run waits for Walker's go
 - **Serves:** H3. **Due:** 15 Nov.
 
 ## Purpose and exit criteria (from the roadmap)

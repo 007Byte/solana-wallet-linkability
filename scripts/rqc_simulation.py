@@ -170,8 +170,11 @@ def apply_practice(ps, inst: pd.DataFrame, evb: pd.DataFrame, st: pd.DataFrame, 
     else:
         act_new = pd.Series(act_arr[inst.set_index("iid").loc[keys["iid"], "ev_wid"].to_numpy()], index=keys["wid_new"].to_numpy())
     pairs = keys.merge(inst[["iid", "partner_wid", "key", "ia", "ib"]], on="iid")
-    pairs["pa"] = np.minimum(pairs["partner_wid"], pairs["wid_new"])
-    pairs["pb"] = np.maximum(pairs["partner_wid"], pairs["wid_new"])
+    # keep the pair's orientation: the copy takes the evader's slot (a or b), so the order-dependent last bit of features such as P22 equals the control's (found by the identity gate: swapping the order flipped
+    # 8 of 10,000 pairs across a tree-split threshold of the model)
+    ev_is_a = (pairs["ia"].to_numpy(np.int64) == inst.set_index("iid").loc[pairs["iid"], "ev_wid"].to_numpy(np.int64))
+    pairs["pa"] = np.where(ev_is_a, pairs["wid_new"], pairs["partner_wid"]).astype(np.int64)
+    pairs["pb"] = np.where(ev_is_a, pairs["partner_wid"], pairs["wid_new"]).astype(np.int64)
     draws = Xk[["iid", "block", "wid_new", "ev_wid", "mint", "ts", "slot", "ss", "ls", "er", "n", "fk", "ns", "draw", "shift"]].copy()
     draws["slot_new"] = draws["slot"].to_numpy(np.int64) + draws["shift"].to_numpy(np.int64)       # the slot of the perturbed row (slot is the base slot)
     return rows, srows, pairs, act_new, draws, inst, len(keys)

@@ -27,7 +27,7 @@ Milestones M0 to M4 and M7 are done; MX (optional work) is partly done, with the
 
 ## 4. Next, in order
 **Before M9 starts (Walker, 20 Oct: M8 is not closed and nothing proceeds until these are done):** (a) back up what git does not hold, W2-45: **offline copy done 20 Oct** (OneDrive, hashes verified); still open: the follow-up branch to GitHub as a branch only (the locked-test artefacts and `private/` never go to GitHub); (b) replay check of E-034 and E-036, W2-42: **done 20 Oct, both replays identical to the logged results**; (c) RQ-a report wording and tables, W2-41: **done 2 Nov** (approved by Walker); (d) hours log and the prompt-archive decision, W2-31, W2-32. **Done 20 Oct:** the follow-ups F-01 to F-05 (W2-46, D61). **Not blocking for now (Walker, 20 Oct):** Ninad's independent read, W2-30 and X-21; it stays tracked.
-1. **M9 RQ-c evasion simulation** (due 15 Nov): protocol drafted 2 Nov (`docs/RQC_SIMULATION_PROTOCOL.md`, D62) and accepted by Walker (D63), E-042 open as proposed; next: script, verifier, rehearsal, tag, one run.
+1. **M9 RQ-c evasion simulation** (due 15 Nov): protocol accepted by Walker and frozen by the tag `rqc-simulation-protocol` (D62 to D64), script, verifier and full-size rehearsal done, E-042 proposed; next: Walker's go for the single run, verifier, replay, close-out.
 2. (see the list above for the RQ-a close-out items)
 3. The hours log (W2-31).
 4. M10 freeze: clean-checkout regeneration on a second machine (20 Nov); technical document and team brief to regenerate when pandoc, LibreOffice and Graphviz are available (W2-38, W2-43).

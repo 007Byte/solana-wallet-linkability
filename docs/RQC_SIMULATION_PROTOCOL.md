@@ -1,6 +1,6 @@
 # RQ-c evasion simulation: protocol (M9; hypothesis H3)
 
-**Status: decisions accepted by Walker on 2 Nov 2026 (all eight as recommended, decision D63). NOT yet frozen.** Nothing described here has been run. The file is committed and tagged `rqc-simulation-protocol` only after the script and its independent verifier exist and the checks of section 5 pass in a rehearsal (section 7); after the tag any change is a dated deviation (`docs/DEVIATIONS.md`), never an edit. Written in the shape of `docs/RQA_LOCKED_TEST_PROTOCOL.md` so the protocols read the same way. Due date of M9: 15 Nov 2026.
+**Status: decisions accepted by Walker on 2 Nov 2026 (all eight as recommended, decisions D63 and D64). FROZEN by the tag `rqc-simulation-protocol` on 2 Nov 2026 after the full-size rehearsal and its verification.** The confirmatory run (E-042) has not been made; it waits for Walker's explicit go. The file was committed and tagged `rqc-simulation-protocol` after the script and its independent verifier existed and the checks of section 5 passed in a rehearsal (section 7); after the tag any change is a dated deviation (`docs/DEVIATIONS.md`), never an edit. Written in the shape of `docs/RQA_LOCKED_TEST_PROTOCOL.md` so the protocols read the same way. Due date of M9: 15 Nov 2026.
 
 ## 1. What is being tested, in plain words
 H2 showed (for transfer-linked pairs) that behaviour alone separates pairs that a public signal links from look-alike strangers. H3 asks the next question: **if the operator of a linked pair changes how one of the two wallets behaves, how much of that separation disappears?** We replay four practices on real trade records, re-compute the pair features, re-score the pairs with the models that were fixed before (nothing is re-fitted) and measure the drop in recovery against an unperturbed control.
@@ -41,6 +41,7 @@ The feature pipeline works on wallet-token rows (first-buy time and block slot, 
 - **Periodic address rotation:** blocks of k consecutive tokens (by first-buy time) become separate addresses with their own wallet-token rows, block-slot rows and swap-count total (activity); a block with fewer than 5 swaps stays in and is counted in the coverage table.
 - **Fresh wallet:** token-level cut: the evader's tokens whose first buy is before the cut time (fraction q of the validation window's time span) are removed; the new wallet's activity is the swap-count total of the tokens kept.
 - **Identity (strength zero)** passes the same code path with no change and must reproduce the control rows of the evader pairs exactly (gate G1).
+- **Pair orientation and slot rows (found by the rehearsal, before the tag):** the evader's copy takes the evader's slot (a or b) in the pair, so the pair keeps the control's orientation; with the partner always first, a feature that is mathematically symmetric but order-dependent in the last bit (P22) moved 8 of 10,000 identity pairs across a tree-split threshold and the identity gate stopped the rehearsal (score difference 0.35) until the orientation was kept. Block slots of tokens whose first buy lies outside the window go to the first address in rotation and are dropped in the fresh wallet; they are untouched in jitter and delay.
 
 ## 4. Statistic, decision rule, secondaries
 - **Statistic:** drop = AUPRC(control) minus AUPRC(perturbed), per practice at the primary strength, per signal; AUC drop alongside. 95% percentile interval and one-sided p = (1 + number of resamples with drop <= 0) / (resamples + 1).
@@ -62,9 +63,9 @@ Simulation of four simple practices chosen by us, not observed behaviour; the mo
 |---|---|---|---|
 | 1 | Walker accepts or changes the decisions of section 2 | Walker | **done 2 Nov (all accepted as recommended, D63)** |
 | 2 | Open the register entry (proposed) with the final rules; add the decision line | Claude | **done 2 Nov (E-042 proposed, D63)** |
-| 3 | Write `scripts/rqc_simulation.py` (guards, perturbation harness, control, bootstrap), `scripts/verify_rqc_simulation.py` (independent rebuild, self-test) and the guard tests | Claude | 5 to 9 Nov |
-| 4 | Rehearsal on the validation window (different go string, never logged): G1 to G4 pass | Claude | 9 to 10 Nov |
-| 5 | Commit, push, tag `rqc-simulation-protocol` (the text frozen) | Claude on Walker's word | 10 Nov |
+| 3 | Write `scripts/rqc_simulation.py` (guards, perturbation harness, control, bootstrap), `scripts/verify_rqc_simulation.py` (independent rebuild, self-test) and the guard tests | Claude | **done 2 Nov** |
+| 4 | Rehearsal on the validation window (different go string, never logged): G1 to G4 pass | Claude | **done 2 Nov (full size, all three signals; control reproduced, nine identity gates exact, verifier passes with its self-test; the code and the data are deterministic, so the real run reproduces the rehearsal's numbers)** |
+| 5 | Commit, push, tag `rqc-simulation-protocol` (the text frozen) | Claude on Walker's word | **tag created 2 Nov; the push waits for Walker** |
 | 6 | Walker's go; run once; verifier; replay with `--no-log` | Claude | 11 to 13 Nov |
 | 7 | Close-out: milestone file, ROADMAP, STATUS, PAPER_OUTLINE; wording sentence | Claude | 14 to 15 Nov |
 If the harness for one practice (most likely delayed entry, which needs entry ranks and slots recomputed) is not verified in time, that practice is dropped from the confirmatory family before the tag and reported as not done, never run unverified.
