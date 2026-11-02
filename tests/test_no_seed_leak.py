@@ -33,6 +33,8 @@ def test_no_seed_address_in_tracked_text_files():
     needles = {n for a in _seed_addresses() for n in (a, a[:8])}
     leaks = []
     for rel in filter(None, tracked):
+        if rel.startswith("docs/ninad_handoff/"):      # the one allowed exception (Walker's override of 2 Nov 2026, D65, X-41): the hand-off folder for Ninad in the PRIVATE repository
+            continue
         path = ROOT / rel
         if path.suffix.lower() in {".docx", ".pdf", ".png", ".jpg", ".zip", ".parquet"} or not path.is_file():
             continue

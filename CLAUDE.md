@@ -31,11 +31,11 @@ Four files, listed in `docs/milestones/README.md`: the milestone file (findings 
 ## Hard rules (ethics and safety; non-negotiable)
 - Wallet-to-wallet links only, **never real-world identities**. Never search for who owns a wallet or for a person's associates.
 - **No names or handles** of influencers anywhere: repo, docs, results, prompts, commit messages, slides. KOLs appear only as `KOL_nnn`.
-- **KOL seed wallet addresses are NOT stored in git** (decision 7 Oct 2026; the automated safety check blocked committing them).
+- **KOL seed wallet addresses are NOT stored in git** (decision 7 Oct 2026; the automated safety check blocked committing them). **One exception, by Walker's explicit override of 2 Nov 2026 (D65, X-41):** the hand-off folder `docs/ninad_handoff/` (the 5 seed files and the 8 locked-test artefacts of E-033 and E-034) is tracked in the PRIVATE repository so that Ninad can start his part; nothing else from `private/` or `data/` may be added, and the repository must stay private with only Walker and Ninad as collaborators.
   They live in the git-ignored `private/` folder on Walker's machine. Never commit seed addresses, saved leaderboard pages (they
   contain names), API keys or the `private/` folder. Results show seed wallets only as `KOL_nnn` (and 8-char prefixes of ordinary
   wallets are fine). `tests/test_no_seed_leak.py` fails if a seed address appears in tracked files (it needs `private/`).
-- Data (`data/`) is never committed. No private keys anywhere. No real-time output. We release the method, not a lookup tool.
+- Data (`data/`) is never committed (exception: the hand-off folder above). No private keys anywhere. No real-time output. We release the method, not a lookup tool.
 - Never unpickle a MELT `.pkl` with plain `pickle.load`; use `load_pickle` in `scripts/validate_data.py` (allow-list).
 - Some wallet addresses are vanity strings with offensive text; do not print or paste them into docs or slides.
 - Results are statistical relationships between wallets at a stated evidence tier, never a verdict about a person.

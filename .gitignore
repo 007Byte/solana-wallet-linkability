@@ -32,3 +32,6 @@ Thumbs.db
 
 # KOL seed raw data and the name table: never in git (docs/KOL_SEEDS.md)
 private/
+
+# Ninad hand-off (D65, X-41): the only place where seed files and locked-test artefacts are tracked, by Walker's explicit decision of 2 Nov 2026
+!docs/ninad_handoff/locked_test_artifacts/*.parquet
