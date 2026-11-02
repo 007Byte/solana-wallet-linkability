@@ -33,6 +33,15 @@ This is a **simulation**. It measures how a model trained on unperturbed behavio
 - **Seeds.** All random draws use `eval/matching.cell_seed` with names that include the practice, the strength, the signal and the pair key; the bootstrap seed namespace is `rqc_boot`.
 - **Control and paired difference.** Control and perturbed readings use the same negatives (negatives untouched in the primary design) and the same positives; the drop is computed on the same pairs and resampled together.
 
+### 3a. Operational clarifications (2 Nov 2026, written before any code and before any run; they fix how the four practices act on the data, they do not change a decision of section 2)
+The feature pipeline works on wallet-token rows (first-buy time and block slot, total SOL spent, swap count, last sell time, entry rank and token buyer count) and a table of the block slots in which a wallet traded. The practices therefore act as follows.
+- **Unit of perturbation.** The evader's wallet-token rows and its block-slot rows (token by token). Only the pairs that contain an evader are re-scored; negatives, partners and every other wallet keep their control rows and control scores, so the paired drop is computed on the same negatives.
+- **Size jitter:** the multiplicative noise is applied to each wallet-token total of SOL spent (the unit of the size features), one independent draw per wallet-token.
+- **Delayed entry:** one independent delay per wallet-token; the evader's first buy, last sell and all its trades in that token move by the same delay (block slots by delay / 0.4 s). The evader's own entry rank in the token is recomputed against the unchanged first-buy keys of all other wallets; other wallets' ranks and the token's buyer count stay as in the control (second-order effects on partners are ignored and stated).
+- **Periodic address rotation:** blocks of k consecutive tokens (by first-buy time) become separate addresses with their own wallet-token rows, block-slot rows and swap-count total (activity); a block with fewer than 5 swaps stays in and is counted in the coverage table.
+- **Fresh wallet:** token-level cut: the evader's tokens whose first buy is before the cut time (fraction q of the validation window's time span) are removed; the new wallet's activity is the swap-count total of the tokens kept.
+- **Identity (strength zero)** passes the same code path with no change and must reproduce the control rows of the evader pairs exactly (gate G1).
+
 ## 4. Statistic, decision rule, secondaries
 - **Statistic:** drop = AUPRC(control) minus AUPRC(perturbed), per practice at the primary strength, per signal; AUC drop alongside. 95% percentile interval and one-sided p = (1 + number of resamples with drop <= 0) / (resamples + 1).
 - **Family:** four practices in the transfer cell (configuration C), Holm at 0.05. A practice is **supported** (recovery lowered), **not supported** (interval includes zero or the drop is not positive), or **reversed** (recovery rises: reported as an artefact check, not as a finding).
