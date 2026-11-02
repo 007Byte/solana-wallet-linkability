@@ -10,9 +10,8 @@ Do not copy it out of this repository, do not paste or email any of it, do not m
 4. Check your copies against `MANIFEST_sha256.txt` (sha256; the E-034 hashes are also in `docs/milestones/M08_rqa_confirmatory.md`).
 5. Do not edit or delete the tracked copies here; tell Walker when you have your own copies so this folder can be removed from the tip of `main` (it stays in the git history).
 
-## What is NOT here (needed to run the verifiers end to end)
-- The rest of `data/derived` (about 1.3 GB) and `data/parquet/pre_migration_tx` (about 3 GB): "Route B" in `docs/GETTING_STARTED.md`; too large for GitHub, shared by OneDrive.
-- The E-036 secondary-analysis artefacts (`verify_rqa_sec_*`, about 500 MB): ask Walker.
+## The rest of the data (about 7.3 GB, not in GitHub)
+Too large for GitHub; Walker shares it by OneDrive in the folder `Ninad_Handoff_2026-11-02` (same layout as the repository): `data/derived/` (188 files, 4.3 GB), `data/parquet/pre_migration_tx/` (16 files, 3.0 GB), with `MANIFEST_data_sha256.txt` (204 files). Copy them into the same paths of your clone (they are git-ignored). With them the verifiers of E-033, E-034 and E-036 run end to end. The raw MELT download (about 96 GB) is only needed to rebuild the tables from scratch (`docs/GETTING_STARTED.md`).
 
 ## Context
 `docs/STATUS.md` (one page), `docs/milestones/M08_rqa_confirmatory.md`, `docs/TASKS.md` rows W1-09 and W2-30, `docs/DEVIATIONS.md` X-41.
