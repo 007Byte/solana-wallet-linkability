@@ -1,6 +1,6 @@
 # RQ-c evasion simulation: protocol (M9; hypothesis H3)
 
-**Status: DRAFT of 2 Nov 2026 with recommendations. NOT frozen.** Nothing described here has been run. The file is committed and tagged `rqc-simulation-protocol` only after Walker has accepted or changed the decisions of section 2 and the preparation checks of section 7 are done; after the tag any change is a dated deviation (`docs/DEVIATIONS.md`), never an edit. Written in the shape of `docs/RQA_LOCKED_TEST_PROTOCOL.md` so the protocols read the same way. Due date of M9: 15 Nov 2026.
+**Status: decisions accepted by Walker on 2 Nov 2026 (all eight as recommended, decision D63). NOT yet frozen.** Nothing described here has been run. The file is committed and tagged `rqc-simulation-protocol` only after the script and its independent verifier exist and the checks of section 5 pass in a rehearsal (section 7); after the tag any change is a dated deviation (`docs/DEVIATIONS.md`), never an edit. Written in the shape of `docs/RQA_LOCKED_TEST_PROTOCOL.md` so the protocols read the same way. Due date of M9: 15 Nov 2026.
 
 ## 1. What is being tested, in plain words
 H2 showed (for transfer-linked pairs) that behaviour alone separates pairs that a public signal links from look-alike strangers. H3 asks the next question: **if the operator of a linked pair changes how one of the two wallets behaves, how much of that separation disappears?** We replay four practices on real trade records, re-compute the pair features, re-score the pairs with the models that were fixed before (nothing is re-fitted) and measure the drop in recovery against an unperturbed control.
@@ -9,7 +9,7 @@ This is a **simulation**. It measures how a model trained on unperturbed behavio
 
 **Hypothesis (frozen text, `docs/PREREGISTRATION.md`):** each simulated practice lowers recovery under configuration C; the effect size per practice is the result.
 
-## 2. Decisions for Walker, with recommendations
+## 2. Decisions (all eight accepted by Walker as recommended, 2 Nov 2026, D63)
 | # | Decision | Recommendation and why |
 |---|---|---|
 | 1 | **Window for the simulation** | **Validation (15 Jan to 14 Feb 2025).** It is already exposed (model choice, X-28), so a simulation there cannot spoil a clean window, and it is labelled exploratory. The locked test is used up for H2 (no further confirmatory claim is possible on it); re-reading it would blur that result. The models stay exactly those of E-034 (trained on development, validation-chosen configurations), so the control reproduces E-028 step 2b. |
@@ -51,8 +51,8 @@ Simulation of four simple practices chosen by us, not observed behaviour; the mo
 ## 7. Before the run: tasks and time
 | Step | Task | Who | When |
 |---|---|---|---|
-| 1 | Walker accepts or changes the decisions of section 2 | Walker | by 4 Nov |
-| 2 | Open the register entry (proposed) with the final rules; add the decision line | Claude | 4 Nov |
+| 1 | Walker accepts or changes the decisions of section 2 | Walker | **done 2 Nov (all accepted as recommended, D63)** |
+| 2 | Open the register entry (proposed) with the final rules; add the decision line | Claude | **done 2 Nov (E-042 proposed, D63)** |
 | 3 | Write `scripts/rqc_simulation.py` (guards, perturbation harness, control, bootstrap), `scripts/verify_rqc_simulation.py` (independent rebuild, self-test) and the guard tests | Claude | 5 to 9 Nov |
 | 4 | Rehearsal on the validation window (different go string, never logged): G1 to G4 pass | Claude | 9 to 10 Nov |
 | 5 | Commit, push, tag `rqc-simulation-protocol` (the text frozen) | Claude on Walker's word | 10 Nov |
