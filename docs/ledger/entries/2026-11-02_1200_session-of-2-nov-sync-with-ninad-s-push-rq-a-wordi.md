@@ -1,0 +1,29 @@
+# Session of 2 Nov: sync with Ninad's push, RQ-a wording approved, M9 protocol drafted
+
+- **When:** 2026-11-02_1200
+- **Who:** Walker Yturbides + Claude
+- **Task:** W2-47
+- **Commits:** the commit recording this entry; earlier today a6f40c5 and c0ca03d (wording fixes) were pushed
+
+## What changed
+- After an interruption the repo was checked: Ninad had pushed on 31 Oct (`93ef82d`: `docs/ENVIRONMENT_GPU.md`, `envs/walletlm_requirements.txt`, deviation X-40: LoRA in fp16 instead of QLoRA on Explorer's P100 and V100 cards, H4 not run). My one local commit was rebased on it without conflict; 93 tests pass; next deviation number X-41. STATUS and the MX milestone file now record his work.
+- The RQ-a report wording (W2-41) was reviewed with a self-check (two overclaims fixed: "every number recomputed" and "most of what separates linked from unlinked pairs") and approved by Walker with the default choices: Table 6 kept in full with a footnote, swap rows moved to an appendix note, the plain-words paragraph and first discussion bullet kept, Figure 8 left as data. W2-41 is done.
+- M9 (RQ-c): `docs/RQC_SIMULATION_PROTOCOL.md` drafted with eight decisions and recommendations (validation window, configuration C with transfer as the primary cell, four practices at declared strengths with dose grids, one evader per positive pair, drop in AUPRC with Holm over four practices, maximum score over rotated addresses, single guarded run). Decision line D62; task W2-47; the M9 milestone file and STATUS point to it. DRAFT, not frozen, nothing run.
+
+## How it was verified
+- `pytest` 93 passed after the rebase; `tests/test_docs_in_sync.py` passes after each edit. The protocol contains no number from any new run; the figures it quotes (validation window dates, pair counts, the status of H2) come from existing records.
+
+## Not verified
+- The perturbation harness does not exist yet: feasibility of the four practices (above all delayed entry, which needs entry ranks and block slots recomputed) is an engineering estimate, not a test. The primary strengths are assumptions declared before any run.
+
+## State left behind
+- Committed locally; pushed only on Walker's word. The follow-up branch is still not on GitHub (a bundle copy is on OneDrive).
+
+## Handoff: next steps for whoever picks this up
+- Walker's eight decisions on the M9 protocol (due 4 Nov); then register entry, script, verifier, rehearsal, tag, one run (due 15 Nov). Remaining gating items for M8 close-out: hours log and contributions (W2-31), prompt archive decision (W2-32), the follow-up branch push. Not blocking: Ninad's read (W2-30), human-subjects and terms-of-use reviews, technical document and team brief (tools missing).
+
+## Do not redo
+- Do not run any part of the M9 simulation before the protocol is tagged and Walker gives the go.
+
+## Open questions
+- Window, strengths and the rotation scoring rule (protocol section 2); who has the second machine for the M10 clean-checkout regeneration; the go or no-go for the LLM stretch work (gate G5 is due now).

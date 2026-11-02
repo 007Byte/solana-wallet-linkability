@@ -1,11 +1,15 @@
 # M9: RQ-c evasion simulation
 
-- **Status (20 Oct 2026):** Not started
+- **Status (20 Oct 2026):** Protocol drafted 2 Nov 2026 (`docs/RQC_SIMULATION_PROTOCOL.md`), waiting for Walker's decisions; nothing has been run
 - **Serves:** H3. **Due:** 15 Nov.
 
 ## Purpose and exit criteria (from the roadmap)
 
 - **Tests H3:** replays of evasion practices on held-out data; effect size per practice under configuration C; clearly labelled a simulation.
+
+## Protocol status (2 Nov 2026)
+
+Draft with recommended decisions in `docs/RQC_SIMULATION_PROTOCOL.md` (section 2). Recommendation in short: run on the validation window (exposed, exploratory), configuration C only, transfer as the primary cell, four practices (size jitter, delayed entry, periodic address rotation, fresh wallet) at one declared primary strength each with a dose grid, one wallet per positive pair evades, effect = drop in AUPRC against an unperturbed control, Holm over the four practices; single guarded run after the protocol is tagged `rqc-simulation-protocol`. Not frozen; not run. Timeline in section 7 of the protocol (due 15 Nov).
 
 ## Findings and what they mean
 

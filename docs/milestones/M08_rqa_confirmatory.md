@@ -29,9 +29,9 @@
 
 19. **RQ-a locked test run (E-034, D57; 20 Oct):** run once at the tagged commit on Walker's go and verified by `scripts/verify_rqa_locked_test_run.py --window test` (0 mismatches). **H2 is supported for transfer only** (configuration C +0.604 AUPRC over the best label-free baseline, Holm-adjusted p 0.021). Funder (+0.278, adjusted p 0.322) and bundle (+0.168, adjusted p 0.275) are not supported: positive in the full evaluation but the restricted interval includes 0. 4 of 9 family cells pass. Reported as the protocol gives it; no rerun. **Secondary analyses (E-036, D58, X-33; done and verified 20 Oct):** transfer stable across the eight floor and template variants, funder and bundle fragile by E-030's rule (positive everywhere), the sampler offset does not matter (offset-free), the failure pattern repeats validation; funder and bundle gains are smaller on the test than on validation, transfer larger. No class changes.
 
-## Paper text and tables for RQ-a (W2-41; DRAFT written 20 Oct 2026, for Walker's review)
+## Paper text and tables for RQ-a (W2-41; written 20 Oct 2026, approved by Walker with the default choices on 2 Nov 2026)
 
-Uses only the sentences of `docs/RQA_WORDING.md` (section 2) and carries its mandatory qualifiers (section 4). Table numbers are copied from `results/rqa_locked_test_run.md` and `results/rqa_test_secondary.md`; nothing is retyped. Placement: `docs/PAPER_OUTLINE.md` section 7 (Results: RQ-a), claims C20 and C21. Not to be quoted before Walker approves it.
+Uses only the sentences of `docs/RQA_WORDING.md` (section 2) and carries its mandatory qualifiers (section 4). Table numbers are copied from `results/rqa_locked_test_run.md` and `results/rqa_test_secondary.md`; nothing is retyped. Placement: `docs/PAPER_OUTLINE.md` section 7 (Results: RQ-a), claims C20 and C21. Approved by Walker (2 Nov).
 
 ### 7.1 Design (methods sentences)
 Positives are wallet pairs linked by a public on-chain signal (shared funder, token transfer, shared bundle; pairs that share a multi-wallet swap are reported only as a small labelled case). They are a proxy for common control, not proven same-owner pairs; the linkable population is small (about 12% of wallets) and bot-heavy. Negatives are hard co-trader pairs: both wallets first bought the same token within the same 30-second bucket and no signal links them; they are drawn at 10:1 and stratified by the activity decile of the less active wallet. Three held-out configurations are evaluated: A (the labelling signal's edges removed), B (the whole evidence tier removed) and C (behaviour only, no edge feature). Only configuration C counts as a behavioural result, because the edge features of the other signals are inflated by the negative sampler (X-26). The metric is a ranking of pairs against hard negatives (AUPRC and AUC), not a recovery rate of owners.
@@ -67,7 +67,9 @@ In words for readers: the model is clearly better than the simple activity-and-s
 | B:tier1 | transfer | +0.473 [+0.306, +0.508] | +0.357 [+0.106, +0.412] | 0.0005 | 0.0045 | **supported** |
 | B:bundle | bundle | +0.143 [-0.031, +0.527] | +0.139 [-0.055, +0.540] | 0.1074 | 0.3223 | **not supported** |
 
-**Table 5. The same difference in the three windows, configuration C** (copied from `results/rqa_test_secondary.md`, section 4; development is out of fold at about 3:1, X-25, validation and locked test are 10:1, so compare differences only, never AUPRC levels across windows; positives in brackets; swap is the labelled case, not a result):
+*Footnote to Table 6:* the table shows the full pre-registered family of nine cells. Configurations A and B are not behavioural results (their edge features are inflated by the negative sampler, X-26); only the configuration C cells decide H2.
+
+**Table 5. The same difference in the three windows, configuration C** (copied from `results/rqa_test_secondary.md`, section 4; development is out of fold at about 3:1, X-25, validation and locked test are 10:1, so compare differences only, never AUPRC levels across windows; positives in brackets; the swap rows are in the appendix note below):
 
 | cell, evaluated on, subset | development | validation | locked test |
 |---|---|---|---|
@@ -75,10 +77,15 @@ In words for readers: the model is clearly better than the simple activity-and-s
 | C:bundle, bundle, restricted | +0.209 [+0.170, +0.268] (7,677) | +0.308 [+0.282, +0.343] (8,615) | +0.164 [-0.016, +0.554] (8,800) |
 | C:funder, funder, full | +0.165 [+0.130, +0.211] (10,000) | +0.334 [+0.278, +0.388] (10,000) | +0.278 [+0.155, +0.432] (10,000) |
 | C:funder, funder, restricted | +0.146 [+0.097, +0.213] (5,780) | +0.319 [+0.254, +0.389] (4,951) | +0.140 [-0.052, +0.311] (6,868) |
-| C:swap, swap, full | +0.120 [+0.105, +0.134] (10,000) | +0.228 [+0.199, +0.256] (3,721) | +0.177 [+0.063, +0.581] (2,397) |
-| C:swap, swap, restricted | +0.119 [+0.105, +0.134] (9,885) | +0.223 [+0.194, +0.245] (3,592) | +0.176 [+0.045, +0.568] (2,146) |
 | C:transfer, transfer, full | +0.204 [+0.103, +0.343] (10,000) | +0.406 [+0.184, +0.491] (10,000) | +0.604 [+0.228, +0.627] (5,468) |
 | C:transfer, transfer, restricted | +0.127 [+0.012, +0.276] (7,383) | +0.296 [+0.140, +0.428] (6,085) | +0.569 [+0.024, +0.625] (2,916) |
+
+*Appendix note to Table 5 (labelled case, not a result):* pairs that share a multi-wallet swap share one transaction, so every behaviour group separates them by construction (X-27). They are shown for completeness only and are never pooled or used in a headline.
+
+| cell, evaluated on, subset | development | validation | locked test |
+|---|---|---|---|
+| C:swap, swap, full | +0.120 [+0.105, +0.134] (10,000) | +0.228 [+0.199, +0.256] (3,721) | +0.177 [+0.063, +0.581] (2,397) |
+| C:swap, swap, restricted | +0.119 [+0.105, +0.134] (9,885) | +0.223 [+0.194, +0.245] (3,592) | +0.176 [+0.045, +0.568] (2,146) |
 
 The funder and bundle differences are smaller on the locked test than on validation and the transfer difference is larger; this is descriptive, with no pooled inference.
 
@@ -119,7 +126,7 @@ Proxy labels in a bot-heavy population; the confirmatory result is for one windo
 
 - W2-42 replay determinism of E-034 and E-036: **done 20 Oct (Walker's go)**: result text, jsons and scores identical, pair tables within 5.3e-15; originals restored and re-hashed.
 - W2-30 Ninad's independent read of the RQ-a code, the run scripts and the protocol (X-21): not blocking for now (Walker, 20 Oct), still tracked.
-- W2-41 report wording and tables: **draft written 20 Oct** (section 'Paper text and tables for RQ-a' above); waiting for Walker's review.
+- W2-41 report wording and tables: **done 2 Nov** (Walker reviewed the draft and chose the defaults: Table 6 kept in full with a footnote, swap rows moved to an appendix note, the plain-words paragraph and the first discussion bullet kept, Figure 8 left as data until paper time).
 - W2-45 backup: **offline copy made 20 Oct 2026** in `OneDrive - Northeastern University/Documents/School/MS_CyberSecurity/Fall 2026/CS6983/Solana_Project_Backup/2026-10-20/` (22 locked-test artefacts, `private/`, and a git bundle of every ref including `explore/h1-followups`; 27 files compared by sha256 against their sources, 0 mismatches, the 22 artefact hashes equal to the table below; `MANIFEST_sha256.txt` and `README.txt` there). This is OneDrive (Walker's Northeastern account, cloud-synced): the wallet-level artefacts and the seed lists must stay in that private location. **Still open:** the follow-up branch on GitHub (the push was blocked by the permission classifier; Walker to run `git push origin explore/h1-followups` or approve it). Original wording: the unversioned artefacts listed at the end of this file: they hold wallet-level locked-test data and must NOT go to GitHub (hard rule: data is never committed); copy offline and compare the hashes. `private/` (KOL seeds) likewise offline only. The follow-up branch goes to GitHub as a branch, never merged to `main`.
 - Open questions of wording: how to word the funder and bundle non-support (`docs/RQA_WORDING.md`).
 
