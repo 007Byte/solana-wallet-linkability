@@ -22,4 +22,4 @@
 
 ## Open items
 
-See `docs/STATUS.md` (open decisions) and `docs/TASKS.md`.
+See `docs/STATUS.md` (open decisions) and `docs/TASKS.md`. **H4 is a go (D66) but has no protocol yet (W2-48):** the pre-registered text (`docs/PREREGISTRATION.md`, H4: ambiguous pairs with no tier-1 evidence, agreement on the locked test) does not fit the label design that RQ-a ended up with, and the locked test has already been opened once. The protocol, tag and register entry come before the first scored run; `src/wallet_linking/llm/` is still empty.

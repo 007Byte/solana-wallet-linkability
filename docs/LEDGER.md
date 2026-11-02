@@ -35,7 +35,6 @@ Read recent entries with `python -m wallet_linking.ledger recent 5`; see the cla
 <!-- CLAIMS START -->
 | Task | Who (person + agent) | Branch | Since | Notes |
 |---|---|---|---|---|
-| F-01 to F-05 H1/RQ-a exploratory follow-up tests (D51; suspended 20 Oct, D56: the second session lost its memory; F-01 to F-03 stay provisional; branch not to be touched) | Walker (second session lost) | `explore/h1-followups` | 2026-10-10 | Own files only: `docs/followups/`, `followup_results/`. Main session does not touch them and does not run these tests; integration is by Walker. |
 <!-- CLAIMS END -->
 
 ## Static facts (the results and the current state are in `docs/STATUS.md`; the long snapshot of 20 Oct is in `docs/archive/LEDGER_state_snapshot_2026-10-20.md`)
