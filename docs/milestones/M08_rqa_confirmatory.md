@@ -109,7 +109,7 @@ Proxy labels in a bot-heavy population; the confirmatory result is for one windo
 
 ### 7.7 Discussion sentences (draft)
 - The model identifies transfer-linked wallet pairs much better than a check on similar activity and trade size, so behaviour alone leaks a measurable link signal for wallets that move tokens between each other. For wallets that share a funder or a bundle we could not show a gain over the simple check at our pre-registered bar.
-- Most of what separates linked from unlinked pairs is that bot-like wallets behave alike; a high score means "the same script", and cannot distinguish common ownership from shared tooling beyond what the size-matched check (E-040) addresses.
+- A high score means two wallets behave like one script (E-032). The score cannot tell common ownership from shared tooling; the size-matched check (E-040) rules out similar median trade size as the cause of the gain but not other shared behaviour.
 - Do not write: that wallets can be identified or attributed; that the model recovers X% of linked wallets; any swap number as a result; any configuration A or B gain as a behavioural gain; "confirmed" or "significant" for funder or bundle.
 
 ### Traceability
