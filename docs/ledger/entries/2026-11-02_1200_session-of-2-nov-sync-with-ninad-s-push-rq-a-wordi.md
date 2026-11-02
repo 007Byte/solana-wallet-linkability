@@ -37,6 +37,10 @@
 - Walker's decisions: LLM stretch GO (D66; Northeastern GPU access, details to be shared later, no credentials in the repo; Ninad is on the setup); ethics: the X-41 override is now noted in W2-17 so the determination is told about it.
 - **Not verified:** the replay; the cause of the delayed-entry reversal.
 
+## Later the same day (E-043: the delayed-entry reversal diagnosed)
+- Walker had the close-out commit pushed (`30ae266`) and asked to diagnose the reversal. E-043 opened as proposed with four readings declared in advance (lead-lag expected), then run on the saved artefacts of E-042: gates exact, group attribution and a split by shared-token count (added after the group table, labelled). Result: the rise comes entirely from the 22.6% of pairs whose shared-token set grows when the delay stops the qualifying token being excluded (spec 6.1); lead-lag works against it; no fault in the recomputation. Recorded as X-43; E-042, M09, STATUS, outline and task rows updated. `scripts/rqc_delay_diagnosis.py`, `scripts/verify_rqc_delay_diagnosis.py` (ALL CHECKS PASSED, `--corrupt` fails).
+- **Not verified:** the mechanism token by token (inferred); the other rows of E-042.
+
 ## Handoff: next steps for whoever picks this up
 - Walker's eight decisions on the M9 protocol (due 4 Nov); then register entry, script, verifier, rehearsal, tag, one run (due 15 Nov). Remaining gating items for M8 close-out: hours log and contributions (W2-31), prompt archive decision (W2-32), the follow-up branch push. Not blocking: Ninad's read (W2-30), human-subjects and terms-of-use reviews, technical document and team brief (tools missing).
 

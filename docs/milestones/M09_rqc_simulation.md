@@ -10,9 +10,9 @@
 
 ## Findings and what they mean
 
-- **H3 is not supported for three of the four practices.** Transfer pairs, configuration C, drop in AUPRC from 0.826: size jitter +0.006 (supported, Holm-adjusted p 0.004, but tiny), delayed entry -0.017 (reversed: recovery rises), address rotation -0.017 (not supported), fresh wallet +0.004 (not supported). Intervals and dose grids: E-042.
+- **H3 is not supported for three of the four practices.** Transfer pairs, configuration C, drop in AUPRC from 0.826: size jitter +0.006 (supported, Holm-adjusted p 0.004, but tiny), delayed entry -0.017 (reversed: recovery rises, an artefact, E-043), address rotation -0.017 (not supported), fresh wallet +0.004 (not supported). Intervals and dose grids: E-042.
 - **The model reacts to unusual profiles in general, not to a linked pair being disguised:** perturbing one wallet of every negative pair as well costs +0.11 (delay, rotation) and +0.21 (fresh wallet), against about zero in the primary design.
-- **Delayed entry raising recovery is unexplained.** Reported as an artefact check as the protocol says; it needs a separate exploratory diagnosis before the paper relies on that row (open item).
+- **Delayed entry raising recovery is a construction artefact (E-043).** It comes entirely from the 22.6% of pairs whose shared-token count grows when the delay stops the pair's qualifying token being excluded (spec 6.1); on the 73% not touched that way there is no detectable effect, and lead-lag works against the rise. Not a finding about evasion; X-43.
 - **Funder and bundle are descriptive only;** a fresh wallet hurts bundle pairs most, partly because their pair counts shrink.
 - **How to say it:** "in this simulation, four simple practices do not lower the recovery of this frozen model in this window"; not "evasion does not work". Scope limits travel with it: one platform and period, bot-heavy subset, proxy labels, an already-exposed window (X-28), no re-fit, assumed practices and strengths.
 
@@ -26,4 +26,4 @@ Protocol with eight decisions (D62, D63), mean over addresses for rotation (D64)
 
 ## Open items
 
-See `docs/STATUS.md` and `docs/TASKS.md`. M9-specific: diagnose the delayed-entry reversal (exploratory); the replay may be repeated on a quiet machine.
+See `docs/STATUS.md` and `docs/TASKS.md`. M9-specific: the replay may be repeated on a quiet machine; optionally re-run delayed entry with the qualifying token pinned (exploratory, not started); check whether the exclusion rule touches the rotation and fresh-wallet rows.
