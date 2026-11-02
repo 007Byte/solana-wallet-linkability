@@ -18,6 +18,8 @@
 - **E-040 (F-04):** matching the unlinked negatives to the positives on trade-size gap removes the size baseline and B2's gain over the label-free baselines survives (funder +0.331, transfer +0.332, bundle +0.274 against +0.165, +0.204, +0.207); transfer loses the most AUC (0.959 to 0.917).
 **What they mean together:** the H1 deficit is not explained by address-level counting, general scarcity of repeat wallets or a transient crowd, and its cause remains open; the H1 null excludes large recurring groups and is silent about small or rotating ones. For RQ-a, the gain is not produced by similar trade size. Full records: `docs/followups/FOLLOWUP_REGISTER.md`.
 
+**LLM stretch (H4), status 2 Nov 2026:** Ninad has access to Northeastern Explorer through the CS6983 classroom allocation (`courses-gpu` partition: P100 and V100-SXM2 cards) and rebuilt a working GPU environment on 25 Oct, documented in `docs/ENVIRONMENT_GPU.md` with the exact pins in `envs/walletlm_requirements.txt`. The cards (compute capability 6.0 and 7.0) rule out 4-bit quantisation and bfloat16, so the stretch uses LoRA in fp16 on a 7B model (Qwen2.5-7B fits at about 15 GB of 32 GB): deviation X-40. No H4 result exists. The comparison against the gradient-boosting model is unchanged (ambiguous pairs, configuration C, paired bootstrap). The separate Explorer email drafted on 20 Oct to the Research Computing help desk may be unnecessary now; whether it was sent is not recorded.
+
 ## Open items
 
 See `docs/STATUS.md` (open decisions) and `docs/TASKS.md`.
