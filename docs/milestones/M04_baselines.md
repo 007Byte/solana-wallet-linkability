@@ -7,7 +7,7 @@
 
 ## Purpose, exit criteria and status (from the roadmap)
 
-- **Proves:** the bar for any pair-linking model: label-free activity and size similarity separate signal-linked pairs from co-traders (AUC 0.78 to 0.98) and co-entry (B0) adds nothing beyond coverage.
+- **Proves:** the bar for any pair-linking model: label-free activity and size similarity separate signal-linked pairs from co-traders (AUC 0.78 to 0.91 for funder, transfer and bundle; swap, a labelled case only, reaches 0.98) and co-entry (B0) adds nothing beyond coverage.
 - **Evidence:** E-024 to E-026. **Limitation:** dev only; proxy labels.
 
 ## Results register rows
@@ -23,7 +23,7 @@
 
 8. **G-KOL go recorded (D38)** and **RQ-a started with B0 (D39, D40)**: B0, the early-buyer co-occurrence baseline, has a first exploratory development read: weak (AUC 0.56 to 0.62 against hard co-trader negatives) and clearly below an activity-only score (0.77 to 0.96); a follow-up diagnostic shows its AUC comes from coverage (linked pairs more often share at least 3 tokens), not from co-entry: among pairs where B0 is defined it is at or below chance (0.25 to 0.47). The bar for the next baselines is activity-only and size-only (section 3).
 
-9. **Baselines first (D41, D42):** the activity-only, size-only and combined baselines A0, S0, AS0 are written and read on the development window on the same pair sets as B0: the combined baseline reaches AUC 0.78 to 0.98 against hard co-trader negatives, far above B0 (0.56 to 0.62). They are the bar for B1 and B2.
+9. **Baselines first (D41, D42):** the activity-only, size-only and combined baselines A0, S0, AS0 are written and read on the development window on the same pair sets as B0: the combined baseline reaches AUC 0.78 to 0.91 for funder, transfer and bundle (swap, a labelled case only, reaches 0.98) against hard co-trader negatives, far above B0 (0.56 to 0.62). They are the bar for B1 and B2.
 
 ## Open items
 

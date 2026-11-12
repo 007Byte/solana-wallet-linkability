@@ -37,7 +37,7 @@ Uses only the sentences of `docs/RQA_WORDING.md` (section 2) and carries its man
 Positives are wallet pairs linked by a public on-chain signal (shared funder, token transfer, shared bundle; pairs that share a multi-wallet swap are reported only as a small labelled case). They are a proxy for common control, not proven same-owner pairs; the linkable population is small (about 12% of wallets) and bot-heavy. Negatives are hard co-trader pairs: both wallets first bought the same token within the same 30-second bucket and no signal links them; they are drawn at 10:1 and stratified by the activity decile of the less active wallet. Three held-out configurations are evaluated: A (the labelling signal's edges removed), B (the whole evidence tier removed) and C (behaviour only, no edge feature). Only configuration C counts as a behavioural result, because the edge features of the other signals are inflated by the negative sampler (X-26). The metric is a ranking of pairs against hard negatives (AUPRC and AUC), not a recovery rate of owners.
 
 ### 7.2 Baselines (exploratory, development window)
-"Similarity of activity and typical trade size alone separates signal-linked pairs from hard co-trader negatives (AUC 0.78 to 0.98 on development)." (E-026)
+"Similarity of activity and typical trade size alone separates signal-linked pairs from hard co-trader negatives (AUC 0.78 to 0.91 on development for funder, transfer and bundle; swap, a labelled case only, reaches 0.98)." (E-026)
 "Early-buyer co-occurrence adds nothing beyond coverage against co-trader negatives: its AUC is a coverage effect." (E-024, E-025)
 "A heuristic that uses only edges of other signals (B1) is far below the label-free baseline for funder, transfer and bundle." (E-028)
 

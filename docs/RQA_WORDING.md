@@ -10,7 +10,7 @@ Purpose: the RQ-a numbers (B1, B2, baselines) are easy to over-read. This file f
 ## 2. Sentences that may be used (with evidence)
 | Claim | Wording | Evidence, status |
 |---|---|---|
-| Label-free similarity | "Similarity of activity and typical trade size alone separates signal-linked pairs from hard co-trader negatives (AUC 0.78 to 0.98 on development)." | E-026, exploratory |
+| Label-free similarity | "Similarity of activity and typical trade size alone separates signal-linked pairs from hard co-trader negatives (AUC 0.78 to 0.91 on development for funder, transfer and bundle; swap, a labelled case only, reaches 0.98)." | E-026, exploratory |
 | Co-entry | "Early-buyer co-occurrence adds nothing beyond coverage against co-trader negatives: its AUC is a coverage effect." | E-024, E-025, exploratory |
 | Model gain | "A gradient-boosting model on behavioural pair features separates signal-linked pairs from hard negatives better than the best label-free baseline on development (out of fold) and on the later validation window: configuration C AUC 0.962 to 0.966 for funder, transfer and bundle against 0.739 to 0.884 for activity-and-size similarity; the gain holds in the co-trading-restricted evaluation and for pairs of wallets not seen in training." | E-028 steps 1 and 2b, exploratory hold-out (validation tuned on, X-28) |
 | What carries it | "For funder and transfer the gain is spread over redundant behaviour groups (trade size, token overlap, time of day, activity); for bundle trade size carries it." | E-029, exploratory |
