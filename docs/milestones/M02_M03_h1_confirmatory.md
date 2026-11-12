@@ -19,7 +19,7 @@
 | **Locked test, same cell** (a regime-shift stress test, once) | locked test | **C** | **-0.230 (-0.421 to -0.056)**, 49 seed anchors; class deficit, tier none, **grid-dependent** (14 of 18 cells deficit, the four m = 4 cells not distinguishable); equivalence not allowed (MDE 1.325); pool fit flagged in every cell | `verify_sweep.py --window test` |
 | Same cell on dev | development | E | -0.181 (-0.251 to -0.113), same class | `verify_sweep.py` |
 | Secondaries on validation | validation | C (descriptive) | per-slot -0.276; raw count -0.029 (-0.148 to +0.082, would classify as equivalent within 25% alone); crowd arm -0.177 | same |
-| Pool-fit stability (log recurrers on events and crowd) | val, test vs dev | P | validation stable (max change 0.08); **test flagged in every cell** (b_crowd 0.25 to 0.62 vs 0.73 to 0.80 on development; 0.69 is the lowest validation value) | same |
+| Pool-fit stability (log recurrers on events and crowd) | val, test vs dev | P | validation stable (max change 0.08); **test flagged in every cell** (b_crowd 0.25 to 0.62 vs 0.72 to 0.80 on development; validation 0.66 to 0.76, primary cell 0.69) | same |
 | Seed anchors eligible (primary cell) | dev / val / test | P | 70 / 83 / **49 (underpowered)** | same |
 | Entry timing and functional form as causes of the gap | dev | E | do not explain it (timing predicts -0.001 of -0.181; quadratic fit -0.184) | `verify_gap_diagnostics.py` |
 | Stage 2b specificity (is the recurring group KOL-specific?) | dev | E | group is as early before placebo anchors as before its own anchor; no KOL-specific group | `verify_specificity_2b.py` |
