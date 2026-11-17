@@ -1,0 +1,37 @@
+Terms of Use
+Welcome to Kolscan! By using our website, you agree to comply with these Terms of Use. Please read them carefully before accessing or using our services.
+
+1. Scope of Use
+Kolscan provides tools to track wallets on the Solana blockchain and aggregates the data to display for users. The service is intended for informational purposes only and should not be used for financial or investment advice.
+
+2. User Responsibilities
+Users are responsible for:
+
+Accessing only wallets they legitimately own or have permission to track.
+Refraining from using bots, automation, or other means to take advantage of the website’s functionality.
+Ensuring their use of the site complies with applicable laws and regulations.
+3. Prohibited Activities
+You agree not to engage in any of the following activities:
+
+Hacking, reverse engineering, or otherwise attempting to interfere with the site’s functionality.
+Using the site for fraudulent or unlawful purposes.
+Impersonating others or submitting fake wallet addresses.
+Scraping, data mining, or excessive querying that may degrade site performance.
+Uploading harmful or malicious content, such as viruses or malware.
+4. Liability Disclaimer
+Kolscan provides data as-is, sourced from the Solana blockchain. We do not guarantee the accuracy, completeness, or timeliness of the information. You agree to use the site at your own risk and acknowledge that we are not liable for any direct or indirect damages resulting from your use of the service.
+
+5. Modifications to the Service
+We reserve the right to modify, suspend, or discontinue any part of the site or these Terms of Use at any time without notice. Continued use of the site constitutes acceptance of such changes.
+
+6. Governing Law
+These Terms of Use are governed by the laws of the United States. Any disputes arising from the use of Kolscan will be subject to the jurisdiction of the courts in the applicable region.
+
+7. Termination
+We reserve the right to terminate your access to Kolscan for any violation of these Terms of Use or any other reason at our sole discretion.
+
+8. Contact Us
+If you have any questions about these Terms of Use, please contact us at contact@kolscan.io.
+
+Last Updated: January 17, 2025
+
