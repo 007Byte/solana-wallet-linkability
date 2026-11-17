@@ -34,4 +34,4 @@ Thumbs.db
 private/
 
 # Ninad hand-off (D65, X-41): the only place where seed files and locked-test artefacts are tracked, by Walker's explicit decision of 2 Nov 2026
-!docs/ninad_handoff/locked_test_artifacts/*.parquet
+# (removed from the tip 17 Nov 2026, D68; no exception remains)

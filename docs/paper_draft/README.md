@@ -1,4 +1,8 @@
-# Paper draft v0 (revision 193, 12 Nov 2026)
+# Paper drafts
+
+**Latest: Version 2 (17 Nov 2026) in `draft_v2/` (`paper_draft_v2.pdf`, `paper_draft_v2.docx`).** Draft v1 (14 Nov) is kept unchanged in `draft_v1/`; the files below in this folder are draft v0.
+
+## Paper draft v0 (revision 193, 12 Nov 2026)
 
 "Do Separate Wallets Mean Separate Identities? Evidence from Solana", Walker Yturbides and Ninad Rao, CS 6983 Fall 2026. Draft v0, not final.
 

@@ -18,7 +18,7 @@ use them as anchors. We do not identify the owner of any wallet ourselves. A see
 |---|---|---|
 | Wallets KOLs publish themselves | Highest provenance | No terms issue; manual collection; coverage unknown |
 | Solana Tracker KOL API (`/v2/pnl/leaderboard/kols`, `/period`, `/calendar`, `/date`) | Wallet address, `identity.name`, `identity.twitter`, PnL, win rate; period endpoint takes `start` and `end` dates | Needs an API key (`x-api-key`). ToS does not explicitly allow academic use; prohibits scraping outside the API and redistribution of raw data without written authorization. Plan pricing, number of KOLs and Dec 2024 to Feb 2025 coverage are not documented; we find out when we pull. |
-| GMGN KOL tags, Kolscan | Labels and leaderboards | **Terms not yet read (task W2-10, open since plan bake-off test 7).** We already use saved copies of a Kolscan leaderboard page: the current page and three Wayback Machine snapshots (20 Feb, 8 Mar, 19 Mar 2025). Only addresses are extracted; names and saved pages stay out of git. The review must say what we may use, whether archived copies change that, and what a live capture would need |
+| GMGN KOL tags, Kolscan | Labels and leaderboards | **Terms read 17 Nov 2026 (W2-10, D68): see the terms-of-use review below.** We already use saved copies of a Kolscan leaderboard page: the current page and three Wayback Machine snapshots (20 Feb, 8 Mar, 19 Mar 2025). Only addresses are extracted; names and saved pages stay out of git. The review must say what we may use, whether archived copies change that, and what a live capture would need |
 
 **Dating caveat (found 9 Oct in the proposal review):** all three snapshots and the current page POST-DATE the development (ends 15 Jan) and validation (ends 14 Feb) windows; the 20 Feb snapshot falls inside the locked-test window (14 Feb to 2 Mar) and the 8 and 19 Mar snapshots fall after the data ends (1 Mar). Leaderboards rank by recent success, so using a snapshot to pick anchors for an earlier window selects wallets on later performance (look-ahead). **Decision D23:** collect snapshots dated before each window where they exist; otherwise use the available snapshots, report results separately by snapshot date and state the limitation. Task W2-13 collects earlier snapshots.
 
@@ -88,3 +88,15 @@ must not be shared at all; the lists and registry are enough.
 - Does the Solana Tracker API return Dec 2024 to Feb 2025 period data, and on which plan?
 - Do the GMGN and Kolscan terms allow research use?
 - Roughly how many KOL wallets exist in these sources, and how many trade on the Pump.fun curve?
+
+## Terms-of-use review (task W2-10, done 17 Nov 2026, D68)
+
+Read from saved copies in the untracked folder `Terms_of_use/` (Kolscan terms last updated 17 Jan 2025; Internet Archive terms of 31 Dec 2014; GMGN terms last updated 2 Oct 2026). This is a reading of the terms by the authors, not legal advice.
+
+| Source | What the terms say | Our use | Reading |
+|---|---|---|---|
+| Kolscan (current page and the boards shown in the three archived snapshots) | Informational use; users are responsible for "accessing only wallets they legitimately own or have permission to track" and for not using "bots, automation"; prohibited: "scraping, data mining, or excessive querying that may degrade site performance" | One current page and three archived pages saved by hand in a browser; addresses extracted offline from the saved files; no bots, no repeated queries, no load on the site; names never kept | No automation and no load, so the scraping clause (aimed at loads that degrade the site) is not engaged. The "own or have permission to track" clause is the open tension: we analyzed wallets we do not own. The paper states this as a limitation. |
+| Internet Archive (Wayback Machine) | Access "for scholarship and research purposes only"; users agree "(d) not to collect or store personal data about anyone"; research that results in a publication should list the Archive in the bibliography | Three archived leaderboard pages, research use only; only wallet addresses kept, under pseudonymous ids, names discarded | Research use fits. Clause (d): an address taken from a page that named its owner can be argued to be personal data; we keep addresses only, pseudonymized, never published, never linked to names. The paper cites the Internet Archive. |
+| GMGN | License only for "personal or internal business purposes" (2.1); prohibits robots, scrapers and other automated extraction (8.8) | Not used: no GMGN data entered the study | Stays unused; nothing to report. |
+
+Further collection from Kolscan or GMGN (stretch task S2, live capture) would need written permission first.

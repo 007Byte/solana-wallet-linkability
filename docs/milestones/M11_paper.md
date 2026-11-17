@@ -17,7 +17,7 @@
 
 ## Work done, in order, with decisions
 
-(none yet)
+- 17 Nov 2026 (D68): paper draft v1 markers answered; two late development-window measurements added for the paper, E-045 (cost of linking) and E-046 (H1 by leaderboard list).
 
 ## Open items
 
