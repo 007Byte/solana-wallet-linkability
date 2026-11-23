@@ -33,6 +33,10 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 
 FAILS: list[str] = []
 ADDR = re.compile(r"[1-9A-HJ-NP-Za-km-z]{32,44}")
+FPR_POINTS = (1e-2, 1e-3)
+PRECISION_POINTS = (0.90, 0.95)
+K_POINTS = (100, 1000)
+PAUC_MAX_FPR = 0.01
 
 
 def check(ok: bool, msg: str) -> None:
@@ -84,6 +88,96 @@ def redo_boot(y, sa, sb, pos_comp, seed, reps):
     return d
 
 
+def redo_operating_points(y: np.ndarray, s: np.ndarray) -> dict:
+    """Operating-point metrics by cumulative counting over the sorted scores."""
+    y = np.asarray(y).astype(int)
+    s = np.asarray(s, float)
+    P, N = int(y.sum()), int((1 - y).sum())
+
+    order = np.argsort(-s, kind="stable")
+    ys, ss = y[order], s[order]
+    tp = np.cumsum(ys)
+    fp = np.cumsum(1 - ys)
+
+    # a threshold may only fall at the end of a run of equal scores
+    ends = np.nonzero(np.r_[ss[:-1] != ss[1:], True])[0]
+    tp_e, fp_e = tp[ends], fp[ends]
+    fpr_e, tpr_e = fp_e / N, tp_e / P
+    k_e = tp_e + fp_e
+
+    out: dict = {}
+
+    # partial AUC over the low-FPR region, normalised by its width
+    m = fpr_e <= PAUC_MAX_FPR
+    if m.sum() >= 1:
+        f = np.r_[0.0, fpr_e[m]]
+        t = np.r_[0.0, tpr_e[m]]
+        if f[-1] < PAUC_MAX_FPR:
+            f = np.r_[f, PAUC_MAX_FPR]
+            t = np.r_[t, np.interp(PAUC_MAX_FPR, np.r_[0.0, fpr_e], np.r_[0.0, tpr_e])]
+        out[f"pauc_fpr{PAUC_MAX_FPR:g}"] = float(np.trapezoid(t, f) / PAUC_MAX_FPR)
+    else:
+        out[f"pauc_fpr{PAUC_MAX_FPR:g}"] = None
+
+    for target in FPR_POINTS:
+        ok = np.nonzero(fpr_e <= target)[0]
+        if ok.size == 0 or k_e[ok[-1]] == 0:
+            out[f"precision_at_fpr{target:g}"] = None
+        else:
+            i = ok[-1]
+            out[f"precision_at_fpr{target:g}"] = float(tp_e[i] / k_e[i])
+
+    for k in K_POINTS:
+        if k > len(ys):
+            out[f"precision_at_{k}"] = None
+            continue
+        j = int(np.searchsorted(k_e, k, side="left"))
+        if j >= len(k_e):
+            out[f"precision_at_{k}"] = None
+        elif k_e[j] == k or j == 0:
+            out[f"precision_at_{k}"] = float(tp_e[j] / k)
+        else:
+            span = k_e[j] - k_e[j - 1]
+            frac = (k - k_e[j - 1]) / span if span > 0 else 0.0
+            out[f"precision_at_{k}"] = float((tp_e[j - 1] + frac * (tp_e[j] - tp_e[j - 1])) / k)
+
+    prec_e = tp_e / k_e
+    for target in PRECISION_POINTS:
+        ok = prec_e >= target
+        out[f"recall_at_precision{target:g}"] = float(tpr_e[ok].max()) if ok.any() else 0.0
+
+    return out
+
+
+def check_operating_points(res: dict, sc, check) -> None:
+    """Recompute every logged operating-point metric and compare.
+
+    `res` is the parsed result file, `sc` the saved score table, `check` the
+    verifier's own PASS/FAIL helper.
+    """
+    y = sc["label"].to_numpy().astype(int)
+    bad = []
+    for row in res.get("metrics", []):
+        m = row["model"]
+        if m not in sc.columns:
+            bad.append(f"{m}: no scores")
+            continue
+        got = redo_operating_points(y, sc[m].to_numpy())
+        for k, v in got.items():
+            if k not in row:
+                continue
+            logged = row[k]
+            if (logged is None) != (v is None):
+                bad.append(f"{m}.{k}: defined/undefined disagree")
+            elif logged is not None and abs(float(logged) - v) > 1e-4:
+                bad.append(f"{m}.{k}: logged {logged} vs {v:.5f}")
+        if "distinct_scores" in row:
+            if int(np.unique(sc[m].to_numpy()).size) != row["distinct_scores"]:
+                bad.append(f"{m}.distinct_scores")
+    check(not bad, "operating-point metrics recomputed independently equal the logged values"
+                   + (f"; mismatches: {bad[:6]}" if bad else ""))
+
+
 def verify(result_path: Path, adapter: Path | None, train: Path | None,
            pairs: Path | None, rescore: int) -> None:
     res = json.loads(result_path.read_text())
@@ -107,6 +201,7 @@ def verify(result_path: Path, adapter: Path | None, train: Path | None,
             bad.append(f"{m} AUC")
     check(not bad, f"AUPRC and AUC recomputed with sklearn equal the logged metrics ({len(res['metrics'])} rows)"
                    + (f"; mismatches: {bad}" if bad else ""))
+    check_operating_points(res, sc, check)
 
     # 4. bootstrap re-implemented
     if "primary" in res and "b2" in sc.columns:
@@ -201,6 +296,7 @@ def selftest() -> None:
         "positives tampered": lambda r: {**r, "positives": r["positives"] + 7},
         "bound tampered": lambda r: {**r, "primary": {**r["primary"], "one_sided_95_lower": r["primary"]["one_sided_95_lower"] + 0.2}},
         "verdict tampered": lambda r: {**r, "primary": {**r["primary"], "verdict": "supported" if r["primary"]["verdict"] != "supported" else "not better than B2"}},
+	"operating point tampered": lambda r: {**r, "metrics": [{**r["metrics"][0], "precision_at_100": 0.99}] + r["metrics"][1:]},
     }
     ok = True
     for name, f in cases.items():
