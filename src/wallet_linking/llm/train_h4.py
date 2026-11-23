@@ -42,11 +42,11 @@ CONFIG = {
     "lora_r": 16,
     "lora_alpha": 32,
     "lora_dropout": 0.05,
-    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],   # attention only (memory, X-40)
     "learning_rate": 1e-4,
     "max_epochs": 2,
-    "batch_size": 8,
-    "grad_accum": 4,
+    "batch_size": 2,
+    "grad_accum": 16,
     "warmup_ratio": 0.03,
     "max_grad_norm": 1.0,
     "early_stopping_patience": 2,      # evaluations without improvement
@@ -172,7 +172,8 @@ def main() -> None:
         dtype=torch.float16, attn_implementation=CONFIG["attn_implementation"],
     ).cuda()
     model.config.pad_token_id = tok.pad_token_id
-    model.gradient_checkpointing_enable()
+    model.config.use_cache = False
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.enable_input_require_grads()
 
     model = get_peft_model(model, LoraConfig(
