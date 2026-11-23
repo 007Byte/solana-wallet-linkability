@@ -32,12 +32,15 @@ def log(msg: str) -> None:
     print(f"  [{time.time() - T0:5.0f}s] {msg}", flush=True)
 
 
-def sha(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for blk in iter(lambda: f.read(1 << 20), b""):
-            h.update(blk)
-    return h.hexdigest()
+def sha(path) -> str:
+    """sha256 of the file. Text files are hashed on their LINE-ENDING
+    NORMALISED content (W2-52), so a value computed on Windows reproduces on
+    macOS and Linux; binary files are hashed on raw bytes."""
+    data = Path(path).read_bytes()
+    if Path(path).suffix.lower() in {".md", ".csv", ".txt", ".json", ".py",
+                                      ".yml", ".yaml", ".cfg", ".toml"}:
+        data = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def restricted_count(con, pairs: np.ndarray) -> int:

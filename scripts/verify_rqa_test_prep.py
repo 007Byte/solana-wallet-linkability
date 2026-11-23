@@ -15,6 +15,7 @@ Not covered: the construction of the window edges (their own verifiers: verify_e
 """
 import csv
 import hashlib
+from pathlib import Path
 import json
 import sys
 
@@ -38,11 +39,14 @@ def check(ok: bool, msg: str) -> None:
 
 
 def sha(path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for blk in iter(lambda: f.read(1 << 20), b""):
-            h.update(blk)
-    return h.hexdigest()
+    """sha256 of the file. Text files are hashed on their LINE-ENDING
+    NORMALISED content (W2-52), so a value computed on Windows reproduces on
+    macOS and Linux; binary files are hashed on raw bytes."""
+    data = Path(path).read_bytes()
+    if Path(path).suffix.lower() in {".md", ".csv", ".txt", ".json", ".py",
+                                      ".yml", ".yaml", ".cfg", ".toml"}:
+        data = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def load_log():
