@@ -54,6 +54,7 @@ Record fields: **Q** question and hypothesis served; **Why** the reason for runn
 | E-044 | 2 Nov | Does the construction artefact of E-043 also drive the rotation and fresh-wallet rows of E-042? (H3) | E | H3, M9 | val (saved artefacts of E-042) | done |
 | E-045 | 17 Nov | Cost of linking: compute time and memory per scored pair for the behavior model (X-45) | E | H2, M11 | dev | done 17 Nov: 39 s for 110,000 pairs on a laptop, 0 API calls |
 | E-046 | 17 Nov | H1 primary statistic split by leaderboard list and snapshot date of the seeds (X-47) | E | H1, M11 | dev | done 17 Nov: deficit for every list; no snapshot-date effect detected |
+| E-047 | 24 Nov | H4 language-model comparison, single logged run | E | H4 | val (transfer) | done |
 
 ## Records
 
@@ -306,6 +307,51 @@ Record fields: **Q** question and hypothesis served; **Why** the reason for runn
 - **Meaning:** the deficit appears for the seeds of every list, and it is not smaller for the seeds on the board dated inside the data period: if anything it is larger there, though the difference between the groups is not distinguishable from zero. So there is no sign that seeds found only on later boards produce the deficit. It does not remove hindsight selection: every list post-dates the development window, the groups are small and overlap heavily, and it is development only, after the H1 contrast had been seen (X-09); it cannot change a class of E-021 or E-023.
 - **Verified:** `scripts/verify_h1_by_source.py`: recomputes the pool fit (normal equations), the per-anchor log-ratios (pandas merge), the memberships (own parser of the seed files), every count, mean and interval and the difference, and the E-016 reproduction; no address-like string; `--corrupt` (one printed mean changed) is detected. **Files:** `results/h1_by_source.md`. **Commit/tag:** this session (17 Nov).
 - **Related:** X-18, X-47, D68, W2-13, W2-54. **Reviewed by:** pending.
+
+
+### E-047 H4 language-model comparison, single logged run (done)
+
+- **Q:** H4: does a language model, fine-tuned on the same training pairs and shown the same
+  information as B2, separate transfer-linked pairs from hard co-trader negatives better than B2?
+- **Why:** Stretch work (D22). The protocol was accepted and tagged `h4-llm-protocol` on 23 Nov
+  (X-56); the comparison is exploratory by design because validation is already exposed (X-28).
+- **Method:** `src/wallet_linking/llm/train_h4.py`, `score_h4_one.py`, `combine_h4.py`.
+  Qwen2.5-7B, revision `d149729398750b98c0af14eb82c78cfe92750796`, Apache 2.0, released Sept 2024
+  so before the data window. LoRA fp16 per decision 5 (rank 16, alpha 32, attention-only targets,
+  micro-batch 2, accumulation 16, `use_cache=False`, wallet-disjoint stopping fold, seed
+  20261103). Trained on the 31,433 development `C:transfer` pairs, early stopped at step 1400 with
+  the best checkpoint at step 1000 (stopping-fold loss 0.14624), 5 h 39 m on a V100-SXM2-32GB.
+  Adapter sha256 `a661c0c82cdc15e4d61e1599736588874a8c0b468c08214c6349d6ccc2703f6d`. Scored the
+  full 110,000 validation transfer pairs for each comparator (decision 8), one job each.
+  Go string `RUN-H4-LLM-ONCE`, clean tree, HEAD at the tag, result written once.
+- **Result:** AUPRC: fine-tuned 0.8040, zero-shot 0.1787, structured prompt 0.1412, B2 0.8260.
+  AUC 0.9638 / 0.7049 / 0.6717 / 0.9655. Recall at 90% precision 0.3359 / 0.0000 / 0.0000 /
+  0.4338. Precision at FPR 1e-3 0.9495 / 0.0594 / 0.0755 / 0.9588. Primary: AUPRC difference
+  (fine-tuned minus B2) **-0.0113**, two-sided interval -0.0480 to +0.0472, one-sided 95% lower
+  bound **-0.0441**, 1,000 resamples, seed 20261103. **Verdict: not better than B2.** Every one of
+  the eight secondary operating-point metrics points the same way, with every interval including
+  zero.
+- **Meaning:** A tie, not a loss: the interval is wide relative to the gap and the verdict does not
+  depend on the metric. Fine-tuning moves the model from near chance (floor 0.0909 at 10:1) to
+  parity with B2; the structured prompt is worse than no prompt, which is the Luo et al. lesson
+  decision 6 was built to test. Limits: one training run, and its variance is the size of the gap
+  (the 13 Nov rehearsal, same configuration and seed, gave 0.8151 against 0.8040 here, a spread of
+  0.0111 against a measured gap of 0.0113), so the deficit cannot be distinguished from retraining
+  noise. fp16 quantisation leaves the model 841 distinct scores against B2's 109,719, and heavy
+  ties penalise AUPRC; this was not measured. Cost about 5 h 39 m training plus 7 GPU-hours
+  scoring, against minutes for B2.
+- **Verified:** `src/wallet_linking/llm/verify_h4_llm.py`: 10 of 10 checks pass, including the
+  operating-point metrics recomputed by an independent route, the bootstrap re-implemented, G2 and
+  G3. `--selftest` passes (G5): the clean case stays clean and six corruptions are each caught.
+  The adapter re-scoring and sha256 checks were skipped because the adapter was not transferred
+  from the cluster.
+- **Files:** `results/h4_llm_run.json`, `results/h4_llm_run.scores.parquet`; score and pair tables
+  in `data/derived/` (not committed, decision 10); ledger entry of 24 Nov.
+- **Commit/tag:** `h4-llm-protocol`.
+- **Related:** D22, D66, D67; X-40 (LoRA instead of QLoRA), X-54 (B2's early-stopping split, which
+  differs from the wallet-disjoint fold used here), X-56 (the protocol replaces the frozen
+  PREREGISTRATION text), X-57 (the first tag pointed at a training script that contradicted
+  decision 5).
 
 ## Template for new records
 Copy this block, assign the next ID, set status `proposed` before running, and complete every field on the day it finishes.

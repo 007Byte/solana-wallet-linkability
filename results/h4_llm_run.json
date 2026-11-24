@@ -1,0 +1,176 @@
+{
+  "pairs": 110000,
+  "positives": 10000,
+  "metrics": [
+    {
+      "model": "ft",
+      "distinct_scores": 841,
+      "auc": 0.96377,
+      "pauc_fpr0.01": 0.35669,
+      "precision_at_fpr0.01": 0.83631,
+      "realised_fpr0.01": 0.00998,
+      "precision_at_fpr0.001": 0.94952,
+      "realised_fpr0.001": 0.001,
+      "precision_at_100": 0.99,
+      "precision_at_1000": 0.98215,
+      "auprc": 0.80399,
+      "recall_at_precision0.9": 0.3359,
+      "recall_at_precision0.95": 0.1829
+    },
+    {
+      "model": "zs",
+      "distinct_scores": 87,
+      "auc": 0.70491,
+      "pauc_fpr0.01": 0.01244,
+      "precision_at_fpr0.01": 0.21169,
+      "realised_fpr0.01": 0.00823,
+      "precision_at_fpr0.001": 0.05941,
+      "realised_fpr0.001": 0.00095,
+      "precision_at_100": 0.05889,
+      "precision_at_1000": 0.21109,
+      "auprc": 0.17865,
+      "recall_at_precision0.9": 0.0,
+      "recall_at_precision0.95": 0.0
+    },
+    {
+      "model": "sp",
+      "distinct_scores": 81,
+      "auc": 0.67168,
+      "pauc_fpr0.01": 0.0037,
+      "precision_at_fpr0.01": 0.06926,
+      "realised_fpr0.01": 0.00981,
+      "precision_at_fpr0.001": 0.07547,
+      "realised_fpr0.001": 0.00098,
+      "precision_at_100": 0.08,
+      "precision_at_1000": 0.069,
+      "auprc": 0.14122,
+      "recall_at_precision0.9": 0.0,
+      "recall_at_precision0.95": 0.0
+    },
+    {
+      "model": "b2",
+      "distinct_scores": 109719,
+      "auc": 0.96552,
+      "pauc_fpr0.01": 0.41623,
+      "precision_at_fpr0.01": 0.8515,
+      "realised_fpr0.01": 0.01,
+      "precision_at_fpr0.001": 0.95881,
+      "realised_fpr0.001": 0.001,
+      "precision_at_100": 1.0,
+      "precision_at_1000": 0.993,
+      "auprc": 0.82603,
+      "recall_at_precision0.9": 0.4338,
+      "recall_at_precision0.95": 0.2675
+    }
+  ],
+  "operating_points": {
+    "fpr": [
+      0.01,
+      0.001
+    ],
+    "precision": [
+      0.9,
+      0.95
+    ],
+    "k": [
+      100,
+      1000
+    ],
+    "pauc_max_fpr": 0.01
+  },
+  "head": "4553f2aa1a09a017e907e6ad5b48c705cd6bd223",
+  "go": "RUN-H4-LLM-ONCE",
+  "score_files": [
+    "h4_scores_ft.parquet",
+    "h4_scores_zs.parquet",
+    "h4_scores_sp.parquet"
+  ],
+  "primary": {
+    "difference": -0.0113,
+    "ci95_two_sided": [
+      -0.048,
+      0.0472
+    ],
+    "one_sided_95_lower": -0.04408,
+    "usable_resamples": 1000,
+    "metric": "AUPRC(ft) - AUPRC(b2)",
+    "reps": 1000,
+    "seed": 20261103,
+    "verdict": "not better than B2"
+  },
+  "secondary_operating_points": {
+    "auc": {
+      "difference": -0.00116,
+      "ci95_two_sided": [
+        -0.00445,
+        0.00309
+      ],
+      "one_sided_95_lower": -0.00415,
+      "usable_resamples": 1000
+    },
+    "pauc_fpr0.01": {
+      "difference": -0.04174,
+      "ci95_two_sided": [
+        -0.13287,
+        0.07327
+      ],
+      "one_sided_95_lower": -0.12342,
+      "usable_resamples": 1000
+    },
+    "precision_at_fpr0.01": {
+      "difference": -0.00515,
+      "ci95_two_sided": [
+        -0.04911,
+        0.08
+      ],
+      "one_sided_95_lower": -0.04273,
+      "usable_resamples": 1000
+    },
+    "precision_at_fpr0.001": {
+      "difference": -0.00903,
+      "ci95_two_sided": [
+        -0.04341,
+        0.0191
+      ],
+      "one_sided_95_lower": -0.03286,
+      "usable_resamples": 1000
+    },
+    "precision_at_100": {
+      "difference": -0.0137,
+      "ci95_two_sided": [
+        -0.06,
+        0.0
+      ],
+      "one_sided_95_lower": -0.04,
+      "usable_resamples": 1000
+    },
+    "precision_at_1000": {
+      "difference": -0.0097,
+      "ci95_two_sided": [
+        -0.07424,
+        0.09601
+      ],
+      "one_sided_95_lower": -0.06198,
+      "usable_resamples": 1000
+    },
+    "recall_at_precision0.9": {
+      "difference": -0.08984,
+      "ci95_two_sided": [
+        -0.26056,
+        0.07461
+      ],
+      "one_sided_95_lower": -0.24341,
+      "usable_resamples": 1000
+    },
+    "recall_at_precision0.95": {
+      "difference": -0.08319,
+      "ci95_two_sided": [
+        -0.20278,
+        0.03233
+      ],
+      "one_sided_95_lower": -0.18632,
+      "usable_resamples": 1000
+    }
+  },
+  "secondary_note": "Reported, not used to decide H4: the verdict rests on AUPRC alone, as pre-registered in decision 7. Precision figures are measured at the evaluation ratio of 10:1; the deployment prior over all wallet pairs is far thinner, so they are upper bounds on what an operator would see. Precision here is precision at recovering public-signal links, a proxy for common control, not common control itself."
+}

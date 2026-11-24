@@ -206,10 +206,11 @@ def verify(result_path: Path, adapter: Path | None, train: Path | None,
     # 4. bootstrap re-implemented
     if "primary" in res and "b2" in sc.columns:
         p = res["primary"]
+        mean_key = "difference" if "difference" in p else "auprc_difference"
         pc = comp_labels(sc.loc[sc["label"] == 1, ["ia", "ib"]].to_numpy())
         d = redo_boot(y, sc["ft"].to_numpy(), sc["b2"].to_numpy(), pc, p["seed"], p["reps"])
         lo = float(np.quantile(d, 0.05))
-        check(abs(float(np.mean(d)) - p["auprc_difference"]) < 2e-3,
+        check(abs(float(np.mean(d)) - p[mean_key]) < 2e-3,
               "the bootstrap mean difference is reproduced")
         check(abs(lo - p["one_sided_95_lower"]) < 2e-3,
               "the one-sided 95% lower bound is reproduced")
