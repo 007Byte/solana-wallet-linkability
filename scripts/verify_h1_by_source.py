@@ -57,6 +57,7 @@ def main(text: str) -> None:
     adj = an.set_index("wallet")["adj"]
     m = pl.merge(adj.rename("padj"), left_on="placebo", right_index=True).groupby("kol")["padj"].mean()
     r = (adj[m.index] - m).rename("ratio").reset_index()
+    r = r.rename(columns={r.columns[0]: "kol"})          # the index keeps adj's name ("wallet")
     full = boot(r["ratio"], seed("sweep", 15, "events", "adj", 5))
     check(abs(full[0] + 0.181) < 0.0005 and abs(full[1] + 0.251) < 0.0005 and abs(full[2] + 0.113) < 0.0005, f"full sample reproduces E-016: {full[0]:+.3f} ({full[1]:+.3f}, {full[2]:+.3f}), {len(r)} anchors")
     lines = text.splitlines()
