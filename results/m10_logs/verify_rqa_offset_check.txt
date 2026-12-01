@@ -1,0 +1,10 @@
+PASS logged offset_cell tests found: 20 of 20
+PASS AUC, AUPRC, KS, differences, quantiles and the offset-free flag recomputed for 20 logged cells (0 mismatches)
+PASS the logged verdict equals the rule applied to the cells (all offset-free: True)
+PASS 8,000 sampled negatives (all cells and offset sets): both wallets first bought a common token in one 30-second bucket at an offset of the set (0 do not)
+PASS none of the sampled negatives is in an edge of any signal (0 are)
+PASS all sampled negatives have both wallets with at least 5 swap trades and off the deny-list (0 violations)
+PASS the positives and the 'primary (0 and 15)' negatives equal the saved primary validation pairs in all cells (0 differ)
+PASS the scores of 370,931 primary pairs equal the saved validation hold-out scores of E-028 step 2b (0 differ)
+
+ALL CHECKS PASSED

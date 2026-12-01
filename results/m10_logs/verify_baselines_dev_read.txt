@@ -1,0 +1,7 @@
+PASS standard deviations over 260,599 eligible wallets recomputed: ln activity 0.9848, median ln spend 1.7279
+PASS all 4,487 sampled wallets are eligible (at least 5 swap trades in the window, not deny-listed): 0 not
+PASS A0, S0 and AS0 recomputed from the PnL rows for 2,400 sampled pairs (0 mismatches)
+PASS the positive and the 10:1 negative pair sets are identical to those of the B0 read (440,000 pairs)
+PASS 12 logged primary rows (10:1) recomputed from the saved pair table with an independent AUC, average precision and recall (0 mismatches)
+
+ALL CHECKS PASSED

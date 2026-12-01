@@ -1,0 +1,19 @@
+PASS the positives of every signal equal the primary table's positives (keys)
+PASS no negative is a duplicate (0) or a positive of its signal (0)
+PASS no negative is an edge of any signal (0 of 392,833)
+PASS the positives' feature rows equal the saved primary rows (1e-9, NaN where NaN)
+PASS the size-gap KS distance of every signal recomputed from the saved P05 equals the logged one (2e-3)
+PASS matched negatives per decile of the positives' size gap are within 25% of the overall ratio (signals with no shortfall)
+PASS for the signals with no shortfall the matched negatives are exactly 10 per positive in every activity decile (deciles recomputed from the PnL table)
+PASS for the signals with a shortfall no decile exceeds 10 per positive and the missing negatives sum to the logged shortfall
+PASS the folds of the positive pairs of every cell recomputed with the project's fold helper equal the saved matched folds
+PASS 48 logged f04_cell rows found
+PASS the best baseline of every logged row recomputed (0 mismatches)
+PASS counts, AUPRC, AUC and the difference of every logged cell (both arms) recomputed with sklearn (48 rows, 0 mismatches)
+PASS the control arm's point estimates equal the logged E-028 development rows (0 mismatches)
+PASS the paired bootstrap intervals of the three configuration C cells, both arms, re-implemented (0 mismatches)
+PASS the matched C:bundle out-of-fold scores are reproduced by an independent refit (largest difference 0.0e+00)
+PASS the logged classification equals the rules applied to the recomputed numbers ({'bundle': 'survives', 'funder': 'survives', 'transfer': 'survives'})
+PASS the report contains no identifier-like string
+
+ALL CHECKS PASSED

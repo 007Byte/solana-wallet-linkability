@@ -1,0 +1,14 @@
+PASS tokens, events and median entry rank of all 10,201 saved anchors match a recount
+PASS every saved anchor meets the floors (tokens >= 20, events >= 15), is not a deny-listed non-seed and has crowd > 0 (7 dropped for crowd = 0)
+PASS placebo list refers only to eligible KOL anchors (70 eligible KOL anchors)
+PASS every placebo is eligible, not a seed, not deny-listed, used once
+PASS all 280 placebo assignments sit in their KOL's tokens, events and entry-rank cell under the plain rank rule (0 mismatches)
+PASS first-half recurrer counts match for all 27 sampled anchors (including those dropped for crowd = 0, which have none) (0 mismatches)
+PASS crowd recomputed event by event for the sampled anchors, and for all 7 anchors dropped for crowd = 0 (0 mismatches)
+PASS second-half before/after counts of group members match for all 10 sampled KOL anchors (0 mismatches)
+     m=4: recomputed own 0.6538 other 0.6375 placebo 0.6535 own-other +0.0163 own-placebo +0.0003 | logged own 0.6538 other 0.6375
+     m=5: recomputed own 0.6734 other 0.6516 placebo 0.6745 own-other +0.0219 own-placebo -0.0011 | logged own 0.6734 other 0.6516
+     m=6: recomputed own 0.6914 other 0.6617 placebo 0.6847 own-other +0.0298 own-placebo +0.0067 | logged own 0.6914 other 0.6617
+PASS 3 logged cells recomputed from the saved tables with independently bootstrapped intervals (0 mismatches)
+
+ALL CHECKS PASSED

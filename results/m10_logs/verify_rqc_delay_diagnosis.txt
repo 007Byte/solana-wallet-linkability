@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/ninad/m10_check/scripts/verify_rqc_delay_diagnosis.py", line 36, in <module>
+    J = json.load(open(D / "verify_rqc_delay_diagnosis.json"))
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/ninad/m10_check/data/derived/verify_rqc_delay_diagnosis.json'

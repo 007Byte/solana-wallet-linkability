@@ -1,0 +1,3 @@
+swap: independent 7 hubs, saved 7, only-independent 0, only-saved 0
+transfer: independent 477 hubs, saved 477, only-independent 0, only-saved 0
+PASS

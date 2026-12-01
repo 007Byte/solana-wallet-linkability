@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Users/ninad/m10_check/scripts/verify_rqc_simulation.py", line 348, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ninad/m10_check/scripts/verify_rqc_simulation.py", line 334, in main
+    run(suffix, quick)
+    ~~~^^^^^^^^^^^^^^^
+  File "/Users/ninad/m10_check/scripts/verify_rqc_simulation.py", line 113, in run
+    R = json.loads((D / f"verify_rqc_results{suffix}.json").read_text())
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/ninad/m10_check/data/derived/verify_rqc_results.json'

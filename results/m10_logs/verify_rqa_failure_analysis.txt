@@ -1,0 +1,7 @@
+PASS 16 logged group_statistics rows found (16)
+PASS every extreme group has 100 pairs (0 do not)
+PASS the top-negative groups hold the highest scores among negatives and the bottom-positive groups the lowest among positives (0 violations)
+PASS every logged group statistic recomputed in numpy (0 mismatching values)
+PASS the report contains no identifier-like string
+
+ALL CHECKS PASSED

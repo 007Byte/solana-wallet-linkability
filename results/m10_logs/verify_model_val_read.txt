@@ -1,0 +1,7 @@
+PASS the three configurations of every cell are the development rank 1 to 3 (0 cells differ)
+PASS the chosen configuration is the best of the three by validation AUPRC and `b2` is its column (0 wrong picks, 0 wrong columns) in 10 cells
+PASS logged validation model_cell tests found: 36
+PASS 36 logged validation cells recomputed with sklearn (full, restricted, wallet-disjoint rebuilt from addresses) (0 count and 0 value mismatches)
+PASS the validation log holds only validation rows (['val'])
+
+ALL CHECKS PASSED

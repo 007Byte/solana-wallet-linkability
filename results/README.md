@@ -77,3 +77,9 @@ The exploratory follow-up tests E-037 to E-041 (D61) write to the top-level fold
   95% lower bound -0.0441, verdict not better than B2.
 - `h4_llm_run.scores.parquet` (E-047): the per-pair scores behind that result, one column per
   comparator plus the label and the numeric pair ids.
+
+- `m10_regeneration.md` (E-048): the M10 clean-checkout regeneration on a second machine, pass or
+  fail per verifier with the differences listed.
+- `m10_regeneration_digests.json` (E-048): the environment of that run and content digests of
+  every derived table, for comparison by content rather than by file hash.
+- `m10_logs/` (E-048): the captured output of each verifier from that run.

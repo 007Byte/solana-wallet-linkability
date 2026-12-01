@@ -1,0 +1,62 @@
+PASS (a) placebo sets identical to the frozen sweep (1,658 rows)
+     (b) 258,782 earlier-buyer slots of 20 sampled anchors; burn-in day 20073.05
+PASS (b) KOL_152 burn: events 72, slots 12034, first-time 1045, <= 2 prior 2301
+PASS (b) KOL_152 noburn: events 87, slots 16173, first-time 1943, <= 2 prior 4029
+PASS (b) KOL_079 burn: events 99, slots 12225, first-time 886, <= 2 prior 1952
+PASS (b) KOL_079 noburn: events 136, slots 14923, first-time 1377, <= 2 prior 2961
+PASS (b) KOL_054 burn: events 40, slots 1772, first-time 211, <= 2 prior 331
+PASS (b) KOL_054 noburn: events 44, slots 1862, first-time 221, <= 2 prior 358
+PASS (b) KOL_022 burn: events 37, slots 8465, first-time 1067, <= 2 prior 2101
+PASS (b) KOL_022 noburn: events 43, slots 10130, first-time 1345, <= 2 prior 2671
+PASS (b) KOL_158 burn: events 62, slots 6423, first-time 558, <= 2 prior 1183
+PASS (b) KOL_158 noburn: events 98, slots 9006, first-time 937, <= 2 prior 1934
+PASS (b) KOL_084 burn: events 19, slots 5029, first-time 543, <= 2 prior 1170
+PASS (b) KOL_084 noburn: events 23, slots 6514, first-time 806, <= 2 prior 1677
+PASS (b) KOL_166 burn: events 283, slots 57372, first-time 4927, <= 2 prior 11029
+PASS (b) KOL_166 noburn: events 358, slots 69950, first-time 6816, <= 2 prior 15127
+PASS (b) KOL_067 burn: events 57, slots 9516, first-time 810, <= 2 prior 1831
+PASS (b) KOL_067 noburn: events 77, slots 13638, first-time 1672, <= 2 prior 3454
+PASS (b) KOL_087 burn: events 84, slots 14873, first-time 1390, <= 2 prior 2913
+PASS (b) KOL_087 noburn: events 98, slots 17046, first-time 1953, <= 2 prior 3948
+PASS (b) KOL_053 burn: events 48, slots 14187, first-time 1589, <= 2 prior 3216
+PASS (b) KOL_053 noburn: events 59, slots 17316, first-time 2326, <= 2 prior 4611
+PASS (b) BY7FByZo burn: events 12, slots 824, first-time 77, <= 2 prior 141
+PASS (b) BY7FByZo noburn: events 12, slots 824, first-time 77, <= 2 prior 141
+PASS (b) 78FnsefA burn: events 23, slots 8280, first-time 1509, <= 2 prior 2887
+PASS (b) 78FnsefA noburn: events 25, slots 8823, first-time 1639, <= 2 prior 3125
+PASS (b) 9AxJXjbq burn: events 10, slots 1560, first-time 166, <= 2 prior 342
+PASS (b) 9AxJXjbq noburn: events 16, slots 2874, first-time 419, <= 2 prior 804
+PASS (b) 8oghpdGh burn: events 15, slots 1700, first-time 115, <= 2 prior 240
+PASS (b) 8oghpdGh noburn: events 15, slots 1700, first-time 115, <= 2 prior 240
+PASS (b) 2iFQw1Zr burn: events 46, slots 9235, first-time 824, <= 2 prior 1738
+PASS (b) 2iFQw1Zr noburn: events 46, slots 9235, first-time 824, <= 2 prior 1738
+PASS (b) 9fMWi3Tn burn: events 244, slots 26390, first-time 2760, <= 2 prior 5469
+PASS (b) 9fMWi3Tn noburn: events 253, slots 27286, first-time 2993, <= 2 prior 5800
+PASS (b) 829nsg4c burn: events 8, slots 834, first-time 86, <= 2 prior 144
+PASS (b) 829nsg4c noburn: events 37, slots 8500, first-time 1534, <= 2 prior 3271
+PASS (b) 4FVJGTcy burn: events 32, slots 10606, first-time 918, <= 2 prior 2056
+PASS (b) 4FVJGTcy noburn: events 32, slots 10606, first-time 918, <= 2 prior 2056
+PASS (b) 77GVbCe2 burn: events 33, slots 8126, first-time 971, <= 2 prior 2036
+PASS (b) 77GVbCe2 noburn: events 41, slots 10375, first-time 1393, <= 2 prior 2830
+PASS (b) 27uNtUcn burn: events 11, slots 2001, first-time 344, <= 2 prior 634
+PASS (b) 27uNtUcn noburn: events 11, slots 2001, first-time 344, <= 2 prior 634
+PASS (c) fit burn e=15 first_time
+PASS (c) turnover burn e=15 events first_time adj: -0.0115 (-0.0168, -0.0062)
+PASS (c) turnover burn e=15 events first_time raw: -0.0132 (-0.0190, -0.0073)
+PASS (c) fit burn e=15 le2
+PASS (c) turnover burn e=15 events le2 adj: -0.0150 (-0.0247, -0.0065)
+PASS (c) fit noburn e=15 first_time
+PASS (c) turnover noburn e=15 events first_time adj: -0.0091 (-0.0158, -0.0025)
+PASS (c) fit burn e=15 first_time
+PASS (c) turnover burn e=15 crowd first_time adj: -0.0078 (-0.0119, -0.0033)
+PASS (c) fit burn e=10 first_time
+PASS (c) turnover burn e=10 events first_time adj: -0.0162 (-0.0245, -0.0092)
+PASS (c) fit burn e=20 first_time
+PASS (c) turnover burn e=20 events first_time adj: -0.0128 (-0.0180, -0.0078)
+PASS (c) h1_plain_sub: -0.1801 (-0.2505, -0.1146)
+PASS (c) h1_turnover_cov: -0.2143 (-0.2835, -0.1492)
+PASS (c) h1_turnover_minus_plain: -0.0342 (-0.0493, -0.0186)
+PASS (c) classification recomputed: lower turnover
+PASS (c) reproduction gate logged as passed
+
+ALL CHECKS PASSED

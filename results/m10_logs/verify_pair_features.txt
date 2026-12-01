@@ -1,0 +1,11 @@
+PASS the feature sets of all configurations and labels equal the independently written leakage matrix (0 mismatches)
+PASS every positive carries its own signal's edge indicator (0 not) and no negative carries any (0 do)
+PASS P01 to P30 recomputed from the PnL rows and the raw trades for 480 sampled pairs (0 mismatching values)
+PASS the qualifying token is excluded exactly for the pairs that have a shared token within 30 s (431 of 480 sampled pairs; 0 disagreements)
+PASS G05 and G06 recomputed from the edge lists for 5 allowed-signal variants and 480 sampled pairs (0 mismatches)
+
+ALL CHECKS PASSED
+/Users/ninad/m10_check/scripts/verify_pair_features.py:127: RuntimeWarning: divide by zero encountered in log2
+  kl = lambda x, y: float(np.sum(np.where(x > 0, x * np.log2(x / np.where(y > 0, y, 1)), 0.0)))
+/Users/ninad/m10_check/scripts/verify_pair_features.py:127: RuntimeWarning: invalid value encountered in multiply
+  kl = lambda x, y: float(np.sum(np.where(x > 0, x * np.log2(x / np.where(y > 0, y, 1)), 0.0)))

@@ -1,0 +1,4 @@
+PASS entry percentile and log age recomputed event by event for 30 sampled anchors (2,612 events): 0 mismatches
+PASS 15 logged diagnostics recomputed from the saved tables with independent fits and bootstrap seeds (0 mismatches); 70 KOL anchors, 10,131 pool anchors
+
+ALL CHECKS PASSED

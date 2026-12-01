@@ -1,0 +1,6 @@
+PASS all variants of a cell score the same pairs (0 variants differ)
+PASS the `all` variant reproduces the E-028 out-of-fold scores in all 10 cells (0 differ)
+PASS logged ablation fits found: 356
+PASS 356 logged ablation fits recomputed with sklearn from the saved scores (0 mismatches)
+
+ALL CHECKS PASSED

@@ -1,0 +1,203 @@
+PASS (a) no edge has a deny-listed end
+PASS (a) main: 191,385 wallets in 35,887 groups, partition and sizes identical to the saved labels
+PASS (a) nocap: 293,413 wallets in 36,129 groups, partition and sizes identical to the saved labels
+PASS (a) funder: 151,568 wallets in 27,340 groups, partition and sizes identical to the saved labels
+PASS (a) bundle: 52,185 wallets in 7,717 groups, partition and sizes identical to the saved labels
+PASS (a) transfer: 93,931 wallets in 12,804 groups, partition and sizes identical to the saved labels
+PASS (d) placebo sets identical to the frozen sweep (1,658 rows, events and crowd arms)
+PASS (c) identity: R(m), group crowd and the crowd used by the fit follow from the saved histogram for all 12,300 anchors
+PASS (c) main: R(m), group crowd and the crowd used by the fit follow from the saved histogram for all 12,300 anchors
+PASS (c) own_excl: R(m), group crowd and the crowd used by the fit follow from the saved histogram for all 12,300 anchors
+PASS (c) nocap: R(m), group crowd and the crowd used by the fit follow from the saved histogram for all 12,300 anchors
+PASS (c) addr_crowd: R(m), group crowd and the crowd used by the fit follow from the saved histogram for all 12,300 anchors
+PASS (c) funder: R(m), group crowd and the crowd used by the fit follow from the saved histogram for all 12,300 anchors
+PASS (c) bundle: R(m), group crowd and the crowd used by the fit follow from the saved histogram for all 12,300 anchors
+PASS (c) transfer: R(m), group crowd and the crowd used by the fit follow from the saved histogram for all 12,300 anchors
+PASS (c) drop_top10: R(m), group crowd and the crowd used by the fit follow from the saved histogram for all 12,300 anchors
+PASS (c) identity grouping: group crowd equals the address-level crowd
+PASS (b) KOL_152: 87 events
+PASS (b) KOL_152 identity: group crowd 185.90, R5 200 recomputed event by event
+PASS (b) KOL_152 main: group crowd 183.14, R5 203 recomputed event by event
+PASS (b) KOL_152 own_excl: group crowd 183.14, R5 203 recomputed event by event
+PASS (b) KOL_079: 136 events
+PASS (b) KOL_079 identity: group crowd 109.73, R5 321 recomputed event by event
+PASS (b) KOL_079 main: group crowd 108.27, R5 327 recomputed event by event
+PASS (b) KOL_079 own_excl: group crowd 108.27, R5 327 recomputed event by event
+PASS (b) KOL_054: 44 events
+PASS (b) KOL_054 identity: group crowd 42.32, R5 16 recomputed event by event
+PASS (b) KOL_054 main: group crowd 41.02, R5 17 recomputed event by event
+PASS (b) KOL_054 own_excl: group crowd 41.02, R5 17 recomputed event by event
+PASS (b) KOL_022: 43 events
+PASS (b) KOL_022 identity: group crowd 235.58, R5 87 recomputed event by event
+PASS (b) KOL_022 main: group crowd 230.42, R5 90 recomputed event by event
+PASS (b) KOL_022 own_excl: group crowd 230.42, R5 90 recomputed event by event
+PASS (b) KOL_158: 98 events
+PASS (b) KOL_158 identity: group crowd 91.90, R5 121 recomputed event by event
+PASS (b) KOL_158 main: group crowd 90.63, R5 124 recomputed event by event
+PASS (b) KOL_158 own_excl: group crowd 90.63, R5 124 recomputed event by event
+PASS (b) KOL_084: 23 events
+PASS (b) KOL_084 identity: group crowd 283.22, R5 31 recomputed event by event
+PASS (b) KOL_084 main: group crowd 280.30, R5 33 recomputed event by event
+PASS (b) KOL_084 own_excl: group crowd 280.30, R5 33 recomputed event by event
+PASS (b) KOL_166: 358 events
+PASS (b) KOL_166 identity: group crowd 195.39, R5 1931 recomputed event by event
+PASS (b) KOL_166 main: group crowd 193.56, R5 1978 recomputed event by event
+PASS (b) KOL_166 own_excl: group crowd 193.56, R5 1978 recomputed event by event
+PASS (b) KOL_067: 77 events
+PASS (b) KOL_067 identity: group crowd 177.12, R5 176 recomputed event by event
+PASS (b) KOL_067 main: group crowd 175.19, R5 180 recomputed event by event
+PASS (b) KOL_067 own_excl: group crowd 175.19, R5 180 recomputed event by event
+PASS (b) KOL_087: 98 events
+PASS (b) KOL_087 identity: group crowd 173.94, R5 230 recomputed event by event
+PASS (b) KOL_087 main: group crowd 172.40, R5 235 recomputed event by event
+PASS (b) KOL_087 own_excl: group crowd 172.40, R5 235 recomputed event by event
+PASS (b) KOL_053: 59 events
+PASS (b) KOL_053 identity: group crowd 293.49, R5 159 recomputed event by event
+PASS (b) KOL_053 main: group crowd 290.36, R5 169 recomputed event by event
+PASS (b) KOL_053 own_excl: group crowd 290.36, R5 169 recomputed event by event
+PASS (b) BY7FByZo: 12 events
+PASS (b) BY7FByZo identity: group crowd 68.67, R5 7 recomputed event by event
+PASS (b) BY7FByZo main: group crowd 67.17, R5 7 recomputed event by event
+PASS (b) BY7FByZo own_excl: group crowd 67.17, R5 7 recomputed event by event
+PASS (b) 78FnsefA: 25 events
+PASS (b) 78FnsefA identity: group crowd 352.92, R5 83 recomputed event by event
+PASS (b) 78FnsefA main: group crowd 347.92, R5 81 recomputed event by event
+PASS (b) 78FnsefA own_excl: group crowd 347.92, R5 81 recomputed event by event
+PASS (b) 9AxJXjbq: 16 events
+PASS (b) 9AxJXjbq identity: group crowd 179.62, R5 21 recomputed event by event
+PASS (b) 9AxJXjbq main: group crowd 178.31, R5 22 recomputed event by event
+PASS (b) 9AxJXjbq own_excl: group crowd 178.31, R5 22 recomputed event by event
+PASS (b) 8oghpdGh: 15 events
+PASS (b) 8oghpdGh identity: group crowd 113.33, R5 26 recomputed event by event
+PASS (b) 8oghpdGh main: group crowd 112.13, R5 27 recomputed event by event
+PASS (b) 8oghpdGh own_excl: group crowd 112.13, R5 27 recomputed event by event
+PASS (b) 2iFQw1Zr: 46 events
+PASS (b) 2iFQw1Zr identity: group crowd 200.76, R5 132 recomputed event by event
+PASS (b) 2iFQw1Zr main: group crowd 198.17, R5 131 recomputed event by event
+PASS (b) 2iFQw1Zr own_excl: group crowd 198.17, R5 131 recomputed event by event
+PASS (b) 9fMWi3Tn: 253 events
+PASS (b) 9fMWi3Tn identity: group crowd 107.85, R5 704 recomputed event by event
+PASS (b) 9fMWi3Tn main: group crowd 105.50, R5 702 recomputed event by event
+PASS (b) 9fMWi3Tn own_excl: group crowd 105.50, R5 702 recomputed event by event
+PASS (b) 829nsg4c: 37 events
+PASS (b) 829nsg4c identity: group crowd 229.73, R5 81 recomputed event by event
+PASS (b) 829nsg4c main: group crowd 228.54, R5 81 recomputed event by event
+PASS (b) 829nsg4c own_excl: group crowd 228.54, R5 81 recomputed event by event
+PASS (b) 4FVJGTcy: 32 events
+PASS (b) 4FVJGTcy identity: group crowd 331.44, R5 134 recomputed event by event
+PASS (b) 4FVJGTcy main: group crowd 328.56, R5 138 recomputed event by event
+PASS (b) 4FVJGTcy own_excl: group crowd 328.56, R5 138 recomputed event by event
+PASS (b) 77GVbCe2: 41 events
+PASS (b) 77GVbCe2 identity: group crowd 253.05, R5 75 recomputed event by event
+PASS (b) 77GVbCe2 main: group crowd 250.61, R5 77 recomputed event by event
+PASS (b) 77GVbCe2 own_excl: group crowd 250.61, R5 77 recomputed event by event
+PASS (b) 27uNtUcn: 11 events
+PASS (b) 27uNtUcn identity: group crowd 181.91, R5 11 recomputed event by event
+PASS (b) 27uNtUcn main: group crowd 180.73, R5 11 recomputed event by event
+PASS (b) 27uNtUcn own_excl: group crowd 180.73, R5 11 recomputed event by event
+PASS (c) main fit e=10 m=4
+PASS (c) main fit e=10 m=5
+PASS (c) main fit e=10 m=6
+PASS (c) main fit e=15 m=4
+PASS (c) main fit e=15 m=5
+PASS (c) main fit e=15 m=6
+PASS (c) main fit e=20 m=4
+PASS (c) main fit e=20 m=5
+PASS (c) main fit e=20 m=6
+PASS (c) own_excl fit e=15 m=5
+PASS (c) nocap fit e=15 m=5
+PASS (c) addr_crowd fit e=15 m=5
+PASS (c) funder fit e=15 m=5
+PASS (c) bundle fit e=15 m=5
+PASS (c) transfer fit e=15 m=5
+PASS (c) drop_top10 fit e=15 m=5
+PASS (c) cell identity e=10 events adj m=4: -0.1189 (-0.1822, -0.0545)
+PASS (c) cell identity e=10 events adj m=5: -0.1692 (-0.2378, -0.0976)
+PASS (c) cell identity e=10 events adj m=6: -0.2103 (-0.2886, -0.1321)
+PASS (c) cell identity e=10 crowd adj m=4: -0.1321 (-0.2032, -0.0657)
+PASS (c) cell identity e=10 crowd adj m=5: -0.1803 (-0.2659, -0.1065)
+PASS (c) cell identity e=10 crowd adj m=6: -0.2060 (-0.2839, -0.1303)
+PASS (c) cell identity e=15 events adj m=4: -0.1326 (-0.1942, -0.0714)
+PASS (c) cell identity e=15 events adj m=5: -0.1807 (-0.2505, -0.1128)
+PASS (c) cell identity e=15 events adj m=6: -0.2179 (-0.2922, -0.1522)
+PASS (c) cell identity e=15 crowd adj m=4: -0.1367 (-0.1918, -0.0843)
+PASS (c) cell identity e=15 crowd adj m=5: -0.1818 (-0.2406, -0.1256)
+PASS (c) cell identity e=15 crowd adj m=6: -0.2089 (-0.2742, -0.1490)
+PASS (c) cell identity e=20 events adj m=4: -0.1298 (-0.1890, -0.0754)
+PASS (c) cell identity e=20 events adj m=5: -0.1763 (-0.2451, -0.1151)
+PASS (c) cell identity e=20 events adj m=6: -0.1996 (-0.2768, -0.1328)
+PASS (c) cell identity e=20 crowd adj m=4: -0.1153 (-0.1911, -0.0467)
+PASS (c) cell identity e=20 crowd adj m=5: -0.1590 (-0.2356, -0.0840)
+PASS (c) cell identity e=20 crowd adj m=6: -0.1805 (-0.2597, -0.1014)
+PASS (c) cell main e=10 events adj m=4: -0.1214 (-0.1821, -0.0592)
+PASS (c) difference main e=10 events m=4: -0.0025 (-0.0108, +0.0048)
+PASS (c) cell main e=10 events adj m=5: -0.1641 (-0.2304, -0.0961)
+PASS (c) difference main e=10 events m=5: +0.0051 (-0.0037, +0.0148)
+PASS (c) cell main e=10 events adj m=6: -0.2003 (-0.2754, -0.1243)
+PASS (c) difference main e=10 events m=6: +0.0100 (+0.0002, +0.0202)
+PASS (c) cell main e=10 crowd adj m=4: -0.1358 (-0.2045, -0.0718)
+PASS (c) difference main e=10 crowd m=4: -0.0037 (-0.0105, +0.0025)
+PASS (c) cell main e=10 crowd adj m=5: -0.1759 (-0.2585, -0.1064)
+PASS (c) difference main e=10 crowd m=5: +0.0044 (-0.0047, +0.0134)
+PASS (c) cell main e=10 crowd adj m=6: -0.1983 (-0.2741, -0.1231)
+PASS (c) difference main e=10 crowd m=6: +0.0077 (-0.0022, +0.0178)
+PASS (c) cell main e=15 events adj m=4: -0.1343 (-0.1935, -0.0774)
+PASS (c) difference main e=15 events m=4: -0.0017 (-0.0093, +0.0055)
+PASS (c) cell main e=15 events adj m=5: -0.1804 (-0.2473, -0.1158)
+PASS (c) difference main e=15 events m=5: +0.0002 (-0.0103, +0.0102)
+PASS (c) cell main e=15 events adj m=6: -0.2129 (-0.2836, -0.1486)
+PASS (c) difference main e=15 events m=6: +0.0050 (-0.0068, +0.0163)
+PASS (c) cell main e=15 events slot m=5: -0.1891 (-0.2644, -0.1218)
+PASS (c) cell main e=15 events raw m=5: -0.0021 (-0.1162, +0.1212)
+PASS (c) cell main e=15 crowd adj m=4: -0.1397 (-0.1916, -0.0899)
+PASS (c) difference main e=15 crowd m=4: -0.0029 (-0.0099, +0.0034)
+PASS (c) cell main e=15 crowd adj m=5: -0.1758 (-0.2310, -0.1233)
+PASS (c) difference main e=15 crowd m=5: +0.0061 (-0.0012, +0.0140)
+PASS (c) cell main e=15 crowd adj m=6: -0.1975 (-0.2591, -0.1399)
+PASS (c) difference main e=15 crowd m=6: +0.0115 (+0.0028, +0.0211)
+PASS (c) cell main e=20 events adj m=4: -0.1304 (-0.1853, -0.0795)
+PASS (c) difference main e=20 events m=4: -0.0006 (-0.0105, +0.0099)
+PASS (c) cell main e=20 events adj m=5: -0.1689 (-0.2310, -0.1132)
+PASS (c) difference main e=20 events m=5: +0.0074 (-0.0043, +0.0209)
+PASS (c) cell main e=20 events adj m=6: -0.1908 (-0.2610, -0.1292)
+PASS (c) difference main e=20 events m=6: +0.0088 (-0.0043, +0.0244)
+PASS (c) cell main e=20 crowd adj m=4: -0.1157 (-0.1891, -0.0499)
+PASS (c) difference main e=20 crowd m=4: -0.0004 (-0.0080, +0.0061)
+PASS (c) cell main e=20 crowd adj m=5: -0.1532 (-0.2270, -0.0825)
+PASS (c) difference main e=20 crowd m=5: +0.0058 (-0.0014, +0.0143)
+PASS (c) cell main e=20 crowd adj m=6: -0.1688 (-0.2479, -0.0896)
+PASS (c) difference main e=20 crowd m=6: +0.0118 (+0.0031, +0.0224)
+PASS (c) cell own_excl e=15 events adj m=5: -0.1817 (-0.2483, -0.1168)
+PASS (c) difference own_excl e=15 events m=5: -0.0011 (-0.0113, +0.0087)
+PASS (c) cell own_excl e=15 crowd adj m=5: -0.1764 (-0.2312, -0.1238)
+PASS (c) difference own_excl e=15 crowd m=5: +0.0055 (-0.0019, +0.0133)
+PASS (c) cell nocap e=15 events adj m=5: -0.2059 (-0.2743, -0.1417)
+PASS (c) difference nocap e=15 events m=5: -0.0252 (-0.0563, +0.0044)
+PASS (c) cell nocap e=15 crowd adj m=5: -0.1963 (-0.2512, -0.1429)
+PASS (c) difference nocap e=15 crowd m=5: -0.0145 (-0.0397, +0.0096)
+PASS (c) cell addr_crowd e=15 events adj m=5: -0.1772 (-0.2446, -0.1119)
+PASS (c) difference addr_crowd e=15 events m=5: +0.0034 (-0.0040, +0.0112)
+PASS (c) cell addr_crowd e=15 crowd adj m=5: -0.1763 (-0.2317, -0.1237)
+PASS (c) difference addr_crowd e=15 crowd m=5: +0.0055 (-0.0023, +0.0140)
+PASS (c) cell funder e=15 events adj m=5: -0.1719 (-0.2345, -0.1142)
+PASS (c) difference funder e=15 events m=5: +0.0088 (-0.0077, +0.0282)
+PASS (c) cell funder e=15 crowd adj m=5: -0.1721 (-0.2270, -0.1195)
+PASS (c) difference funder e=15 crowd m=5: +0.0098 (-0.0023, +0.0250)
+PASS (c) cell bundle e=15 events adj m=5: -0.1777 (-0.2478, -0.1104)
+PASS (c) difference bundle e=15 events m=5: +0.0029 (-0.0003, +0.0065)
+PASS (c) cell bundle e=15 crowd adj m=5: -0.1801 (-0.2382, -0.1244)
+PASS (c) difference bundle e=15 crowd m=5: +0.0017 (-0.0009, +0.0043)
+PASS (c) cell transfer e=15 events adj m=5: -0.1785 (-0.2475, -0.1113)
+PASS (c) difference transfer e=15 events m=5: +0.0022 (-0.0020, +0.0066)
+PASS (c) cell transfer e=15 crowd adj m=5: -0.1794 (-0.2372, -0.1235)
+PASS (c) difference transfer e=15 crowd m=5: +0.0024 (-0.0023, +0.0074)
+PASS (c) cell drop_top10 e=15 events adj m=5: -0.2397 (-0.3406, -0.1461)
+PASS (c) difference drop_top10 e=15 events m=5: -0.0590 (-0.1082, -0.0230)
+PASS (c) cell drop_top10 e=15 crowd adj m=5: -0.2336 (-0.3170, -0.1584)
+PASS (c) difference drop_top10 e=15 crowd m=5: -0.0518 (-0.0871, -0.0236)
+PASS (c) size control logsize: -0.0041 (-0.0078, -0.0009)
+PASS (c) size control multi: +0.0001 (-0.0090, +0.0093)
+PASS (c) classification recomputed: unchanged within the margin; size flag True
+PASS (c) 84 logged cells recomputed
+
+ALL CHECKS PASSED

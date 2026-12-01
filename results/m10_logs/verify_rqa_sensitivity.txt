@@ -1,0 +1,9 @@
+PASS every pair of every variant respects its activity floor in both windows (0 pairs below)
+PASS no wallet of any variant is on the window's deny-list (0 wallets)
+PASS no wallet of a 'template filter on' variant is flagged by the template filter (0 wallets)
+PASS logged sensitivity_cell tests found: 192
+PASS 192 logged sensitivity cells recomputed with sklearn (0 count and 0 value mismatches)
+PASS the primary variant reproduces 24 logged cells of the validation hold-out (E-028 step 2b); 0 differ
+PASS 3 logged verdicts equal the rule applied to the logged cells (0 differ)
+
+ALL CHECKS PASSED

@@ -1,0 +1,10 @@
+PASS the frozen grid choice equals results/model_val_read.md and the saved E-028 step 2b choice file (10 cells)
+PASS the scored pair set equals the preparation's (E-033) pair set (306,449 pairs)
+PASS every scored pair has a B2 score (no NaN)
+PASS metrics, best baselines, recalls and differences recomputed with sklearn for 36 full/restricted rows (0 mismatches)
+PASS bootstrap intervals and one-sided p-values re-implemented and recomputed for 33 rows (all family cells in the full and restricted evaluations plus a sample of the others; 0 mismatches)
+PASS token-cluster bootstrap check recomputed for the family cells (0 mismatches)
+PASS the larger-of-two p, the Holm adjustment over 9 cells, the classes and the H2-by-signal verdict recomputed (0 mismatches)
+PASS the logged rows equal the result rows (36 rows; 0 mismatches)
+
+ALL CHECKS PASSED

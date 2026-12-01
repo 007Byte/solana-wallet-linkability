@@ -1,0 +1,9 @@
+PASS s, c, E and V recomputed from the PnL rows for 1,200 sampled pairs (0 mismatches)
+PASS all 2,336 sampled wallets are eligible (at least 5 swap trades in the window, not deny-listed): 0 not
+PASS 600 sampled positives are linked by their signal in the raw sources (0 not)
+PASS 600 sampled negatives are in no swap, transfer, bundle or funder relationship within the sampled wallets (0 are)
+PASS 600 sampled negatives share a token with first buys in the same 30-second bucket (0 do not)
+PASS 8 logged primary rows (10:1) recomputed from the saved pair table with an independent AUC, average precision and recall (0 mismatches)
+PASS the coverage diagnostic of 4 signals recomputed from the saved pair table (0 mismatches)
+
+ALL CHECKS PASSED

@@ -1,0 +1,10 @@
+PASS no pair is scored twice in any cell (0 duplicates)
+PASS every scored pair has both wallets in its test fold (0 folds violate)
+PASS the wallets of different test folds are disjoint in all 10 cells (0 shared wallets)
+PASS positive pairs never link wallets of different folds (0 do)
+PASS the feature sets of all 10 cells equal the independently written leakage matrix and hold out the label edges (0 violations)
+PASS logged model_cell tests found: 24
+PASS 24 logged cells recomputed with sklearn from the raw features and saved scores (0 count and 0 value mismatches)
+PASS the grid log matches the saved grid for 10 cells and the best configuration is rank 1 (0 value and 0 rank mismatches)
+
+ALL CHECKS PASSED

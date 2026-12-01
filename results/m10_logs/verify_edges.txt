@@ -1,0 +1,13 @@
+[PASS] funder: pair set recomputed from first_sig_signer.jsonl equals the edge table: 1/1 (5,663,461 vs 5,663,461 pairs; accounts with >1 signer: 0) (7s)
+[PASS] swap: every pair from 2,000 sampled raw rows is an edge: 2,696/2,696  (11s)
+   scanning pre for swap reverse check (11s)
+   scanning post for swap reverse check (16s)
+[PASS] swap: sampled edges are each justified by a raw row: 500/500  (46s)
+[PASS] transfer: every pair from 1,000 sampled raw rows is an edge: 3,947/3,947  (47s)
+   scanning pre for transfer reverse check (47s)
+[PASS] transfer: sampled edges are each justified by a raw row: 500/500  (59s)
+   bundle checks (59s)
+[PASS] bundle: every pair inside 1,905 sampled bundles is an edge: 7,660/7,660 (49 bundles skipped as >20 wallets) (74s)
+[SKIP] bundle reverse check (--skip-bundle-reverse)
+
+ALL PASS (bundle reverse skipped)

@@ -55,6 +55,7 @@ Record fields: **Q** question and hypothesis served; **Why** the reason for runn
 | E-045 | 17 Nov | Cost of linking: compute time and memory per scored pair for the behavior model (X-45) | E | H2, M11 | dev | done 17 Nov: 39 s for 110,000 pairs on a laptop, 0 API calls |
 | E-046 | 17 Nov | H1 primary statistic split by leaderboard list and snapshot date of the seeds (X-47) | E | H1, M11 | dev | done 17 Nov: deficit for every list; no snapshot-date effect detected |
 | E-047 | 24 Nov | H4 language-model comparison, single logged run | E | H4 | val (transfer) | done |
+| E-048 | 1 Dec | M10 clean-checkout regeneration on a second machine | A | all | all windows | partial: 27 of 31 |
 
 ## Records
 
@@ -365,3 +366,37 @@ Copy this block, assign the next ID, set status `proposed` before running, and c
 - **Verified:** independent script and what it does not cover.  **Files:** results file(s).  **Commit/tag:** where it was run.
 - **Related:** decisions (D-nn), deviations (X-nn), tasks (W-nn), ledger entry.  **Reviewed by:** name and date, or pending.
 ```
+
+### E-048 M10 clean-checkout regeneration on a second machine (partial)
+
+- **Q:** Does a clean checkout of the code, with only the declared dependencies, reproduce every
+  logged number on a machine other than the one that produced it (W2-53)?
+- **Why:** M10 requires it, and the second reading found that rebuilt Parquet files hash
+  differently from the originals even when their rows are identical, so the comparison has to be
+  by recomputed numbers and content digests rather than file hashes.
+- **Method:** `m10_regenerate.py` on a fresh clone with its own virtual environment built from
+  `requirements.txt` alone, data supplied from the working copy. It discovers every
+  `scripts/verify_*.py` rather than using a fixed list, runs each, and classifies the outcome.
+  macOS, Python 3.13.12, numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, scikit-learn 1.9.1,
+  duckdb 1.5.6, pyarrow 26.0.1.
+- **Result:** 27 of 31 verifiers pass and every number they check matches. Four cannot run:
+  `verify_rqc_simulation`, `verify_rqc_delay_diagnosis`, `verify_rqc_artefact_check` and
+  `verify_linking_cost`, whose logged intermediates (`verify_rqc_results.json`,
+  `verify_rqc_delay_diagnosis.json`, `verify_rqc_artefact_check.json`, `verify_cost_run.json`)
+  exist only on the first author's machine. The `_smoke` copies held here are from 3 Nov and
+  predate the `meta` key the current verifier reads, so they cannot substitute. A first run also
+  failed 10 verifiers purely for a missing `.env` and a missing `private/`; both were setup, not
+  disagreement.
+- **Meaning:** No result disagrees between machines. Three findings came out of it: E-046's
+  verifier had never completed anywhere but the author's machine (X-58, fixed, now 9 of 9);
+  RQ-c and the cost measurement have no independent check on a second machine until the
+  intermediates are transferred; and `requirements.txt` gives ranges, so a fresh install resolved
+  to different versions from those named in the paper's provenance section, which should be
+  pinned before the freeze.
+- **Verified:** the report is the verification; per-verifier output is kept in `results/m10_logs/`
+  and content digests of the derived tables in `results/m10_regeneration_digests.json`.
+- **Files:** `results/m10_regeneration.md`, `results/m10_regeneration_digests.json`,
+  `results/m10_logs/`.
+- **Commit/tag:** run at `028b4da`; the E-046 fix is `4cb4d54`.
+- **Related:** W2-53, M10; X-55 (file hashes are not reproducible, so digests are used),
+  X-58 (the verifier defect this run found), X-42 (the E-042 replay that never completed).

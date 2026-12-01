@@ -1,0 +1,10 @@
+PASS 15,337 saved pool anchors: tokens, events, median entry rank match a recount; floors met; crowd > 0
+PASS 71 saved seed anchors: tokens, events, median entry rank match a recount; floors met; crowd > 0
+PASS the pool holds no seed or deny-listed wallet; seed anchors are seed wallets meeting the floors (0 seed anchors dropped for crowd = 0)
+PASS the seed-anchor table carries no recurrence column
+PASS crowd and R(m) recomputed event by event for 12 sampled pool anchors; crowd for 12 sampled seed anchors (2,092 events): 0 mismatches
+PASS 33 logged table-1 rows, fits and balance rows recomputed (0 mismatches)
+PASS SE, minimum detectable effect and mean of the null draws recomputed for all 30 cells (0 mismatches)
+PASS the 300 null draws of the primary cell (e = 15, m = 5) regenerated from the algorithm and seed match the saved draws
+
+ALL CHECKS PASSED

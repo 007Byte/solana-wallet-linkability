@@ -1,0 +1,9 @@
+PASS the saved histogram reproduces R5 and the crowd of 3,000 pool anchors at candidate level
+PASS every per-draw reading of 32 levels x 300 draws rebuilt at candidate level equals the saved one (largest difference 1.2e-13)
+PASS the no-intervention reading reproduces the logged null contrast (mean +0.0018, SD 0.0420)
+PASS 32 logged f05_cell rows found (32)
+PASS every logged cell equals the recomputed mean, SD and detection shares (0 mismatches)
+PASS the logged outcome rules equal the rules applied to the recomputed numbers (A {0.4: 20, 0.8: None}, B hidden True, C reproduces at [0.25, 0.5])
+PASS the report contains no identifier-like string
+
+ALL CHECKS PASSED

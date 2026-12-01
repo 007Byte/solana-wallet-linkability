@@ -1,0 +1,2 @@
+sample wallets 30; table rows 2,796; raw rows 2,796; only in table 0; only in raw 0
+PASS: token sets and first-buy times agree exactly with the raw trades

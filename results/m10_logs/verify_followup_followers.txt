@@ -1,0 +1,126 @@
+PASS (a) placebo sets identical to the frozen sweep (1,658 rows)
+PASS (c) before: R(m) and crowd follow from the saved histogram for all 12,300 anchors
+PASS (c) after: R(m) and crowd follow from the saved histogram for all 12,300 anchors
+PASS (c) after_1h: R(m) and crowd follow from the saved histogram for all 12,300 anchors
+PASS (c) before: crowd equals the frozen earlier-buyer crowd
+PASS (b) KOL_152: 87 events
+PASS (b) KOL_152 before: crowd 185.90, R5 200 recomputed event by event
+PASS (b) KOL_152 after: crowd 173.85, R5 149 recomputed event by event
+PASS (b) KOL_152 after_1h: crowd 162.85, R5 144 recomputed event by event
+PASS (b) KOL_079: 136 events
+PASS (b) KOL_079 before: crowd 109.73, R5 321 recomputed event by event
+PASS (b) KOL_079 after: crowd 172.07, R5 479 recomputed event by event
+PASS (b) KOL_079 after_1h: crowd 162.46, R5 465 recomputed event by event
+PASS (b) KOL_054: 44 events
+PASS (b) KOL_054 before: crowd 42.32, R5 16 recomputed event by event
+PASS (b) KOL_054 after: crowd 260.14, R5 149 recomputed event by event
+PASS (b) KOL_054 after_1h: crowd 258.09, R5 148 recomputed event by event
+PASS (b) KOL_022: 43 events
+PASS (b) KOL_022 before: crowd 235.58, R5 87 recomputed event by event
+PASS (b) KOL_022 after: crowd 371.40, R5 82 recomputed event by event
+PASS (b) KOL_022 after_1h: crowd 233.09, R5 45 recomputed event by event
+PASS (b) KOL_158: 98 events
+PASS (b) KOL_158 before: crowd 91.90, R5 121 recomputed event by event
+PASS (b) KOL_158 after: crowd 127.63, R5 125 recomputed event by event
+PASS (b) KOL_158 after_1h: crowd 122.40, R5 122 recomputed event by event
+PASS (b) KOL_084: 23 events
+PASS (b) KOL_084 before: crowd 283.22, R5 31 recomputed event by event
+PASS (b) KOL_084 after: crowd 221.65, R5 4 recomputed event by event
+PASS (b) KOL_084 after_1h: crowd 173.78, R5 3 recomputed event by event
+PASS (b) KOL_166: 358 events
+PASS (b) KOL_166 before: crowd 195.39, R5 1931 recomputed event by event
+PASS (b) KOL_166 after: crowd 214.82, R5 1965 recomputed event by event
+PASS (b) KOL_166 after_1h: crowd 198.69, R5 1832 recomputed event by event
+PASS (b) KOL_067: 77 events
+PASS (b) KOL_067 before: crowd 177.12, R5 176 recomputed event by event
+PASS (b) KOL_067 after: crowd 244.05, R5 212 recomputed event by event
+PASS (b) KOL_067 after_1h: crowd 225.56, R5 201 recomputed event by event
+PASS (b) KOL_087: 98 events
+PASS (b) KOL_087 before: crowd 173.94, R5 230 recomputed event by event
+PASS (b) KOL_087 after: crowd 261.92, R5 208 recomputed event by event
+PASS (b) KOL_087 after_1h: crowd 226.80, R5 167 recomputed event by event
+PASS (b) KOL_053: 59 events
+PASS (b) KOL_053 before: crowd 293.49, R5 159 recomputed event by event
+PASS (b) KOL_053 after: crowd 177.46, R5 44 recomputed event by event
+PASS (b) KOL_053 after_1h: crowd 172.05, R5 41 recomputed event by event
+PASS (b) BY7FByZo: 12 events
+PASS (b) BY7FByZo before: crowd 68.67, R5 7 recomputed event by event
+PASS (b) BY7FByZo after: crowd 268.58, R5 8 recomputed event by event
+PASS (b) BY7FByZo after_1h: crowd 173.58, R5 7 recomputed event by event
+PASS (b) 78FnsefA: 25 events
+PASS (b) 78FnsefA before: crowd 352.92, R5 83 recomputed event by event
+PASS (b) 78FnsefA after: crowd 240.48, R5 5 recomputed event by event
+PASS (b) 78FnsefA after_1h: crowd 118.88, R5 0 recomputed event by event
+PASS (b) 9AxJXjbq: 16 events
+PASS (b) 9AxJXjbq before: crowd 179.62, R5 21 recomputed event by event
+PASS (b) 9AxJXjbq after: crowd 175.69, R5 3 recomputed event by event
+PASS (b) 9AxJXjbq after_1h: crowd 139.44, R5 3 recomputed event by event
+PASS (b) 8oghpdGh: 15 events
+PASS (b) 8oghpdGh before: crowd 113.33, R5 26 recomputed event by event
+PASS (b) 8oghpdGh after: crowd 324.60, R5 34 recomputed event by event
+PASS (b) 8oghpdGh after_1h: crowd 255.13, R5 22 recomputed event by event
+PASS (b) 2iFQw1Zr: 46 events
+PASS (b) 2iFQw1Zr before: crowd 200.76, R5 132 recomputed event by event
+PASS (b) 2iFQw1Zr after: crowd 159.74, R5 78 recomputed event by event
+PASS (b) 2iFQw1Zr after_1h: crowd 132.46, R5 65 recomputed event by event
+PASS (b) 9fMWi3Tn: 253 events
+PASS (b) 9fMWi3Tn before: crowd 107.85, R5 704 recomputed event by event
+PASS (b) 9fMWi3Tn after: crowd 86.45, R5 573 recomputed event by event
+PASS (b) 9fMWi3Tn after_1h: crowd 84.15, R5 564 recomputed event by event
+PASS (b) 829nsg4c: 37 events
+PASS (b) 829nsg4c before: crowd 229.73, R5 81 recomputed event by event
+PASS (b) 829nsg4c after: crowd 197.76, R5 22 recomputed event by event
+PASS (b) 829nsg4c after_1h: crowd 185.46, R5 20 recomputed event by event
+PASS (b) 4FVJGTcy: 32 events
+PASS (b) 4FVJGTcy before: crowd 331.44, R5 134 recomputed event by event
+PASS (b) 4FVJGTcy after: crowd 327.97, R5 41 recomputed event by event
+PASS (b) 4FVJGTcy after_1h: crowd 292.50, R5 29 recomputed event by event
+PASS (b) 77GVbCe2: 41 events
+PASS (b) 77GVbCe2 before: crowd 253.05, R5 75 recomputed event by event
+PASS (b) 77GVbCe2 after: crowd 425.29, R5 134 recomputed event by event
+PASS (b) 77GVbCe2 after_1h: crowd 158.90, R5 23 recomputed event by event
+PASS (b) 27uNtUcn: 11 events
+PASS (b) 27uNtUcn before: crowd 181.91, R5 11 recomputed event by event
+PASS (b) 27uNtUcn after: crowd 470.00, R5 0 recomputed event by event
+PASS (b) 27uNtUcn after_1h: crowd 125.18, R5 0 recomputed event by event
+     (b) later first buys outside the dev window seen and excluded for the sampled events: 158
+PASS (d) after fit e=10 m=4
+PASS (d) after fit e=10 m=5
+PASS (d) after fit e=10 m=6
+PASS (d) cell after e=10 events adj m=4: +0.0242 (-0.0870, +0.1261)
+PASS (d) cell after e=10 events adj m=5: +0.0317 (-0.1058, +0.1620)
+PASS (d) cell after e=10 events adj m=6: +0.0671 (-0.0755, +0.2125)
+PASS (d) cell after e=10 crowd adj m=4: +0.0245 (-0.0674, +0.1228)
+PASS (d) cell after e=10 crowd adj m=5: +0.0361 (-0.0749, +0.1485)
+PASS (d) cell after e=10 crowd adj m=6: +0.0625 (-0.0688, +0.1919)
+PASS (d) after fit e=15 m=4
+PASS (d) after fit e=15 m=5
+PASS (d) after fit e=15 m=6
+PASS (d) cell after e=15 events adj m=4: +0.0349 (-0.0871, +0.1540)
+PASS (d) cell after e=15 events adj m=5: +0.0324 (-0.1014, +0.1707)
+PASS (d) cell after e=15 events adj m=6: +0.0442 (-0.0894, +0.1885)
+PASS (d) cell after e=15 events slot m=5: +0.0764 (-0.0496, +0.2076)
+PASS (d) cell after e=15 events raw m=5: +0.1514 (-0.0304, +0.3322)
+PASS (d) cell after e=15 crowd adj m=4: +0.0034 (-0.0967, +0.1052)
+PASS (d) cell after e=15 crowd adj m=5: -0.0014 (-0.1153, +0.1174)
+PASS (d) cell after e=15 crowd adj m=6: +0.0271 (-0.1133, +0.1648)
+PASS (d) follower-crowd balance after: +0.0164 (-0.0872, +0.1223)
+PASS (d) after fit e=20 m=4
+PASS (d) after fit e=20 m=5
+PASS (d) after fit e=20 m=6
+PASS (d) cell after e=20 events adj m=4: +0.0556 (-0.0568, +0.1645)
+PASS (d) cell after e=20 events adj m=5: +0.0650 (-0.0781, +0.2050)
+PASS (d) cell after e=20 events adj m=6: +0.0918 (-0.0538, +0.2452)
+PASS (d) cell after e=20 crowd adj m=4: +0.0265 (-0.0712, +0.1220)
+PASS (d) cell after e=20 crowd adj m=5: +0.0386 (-0.0782, +0.1574)
+PASS (d) cell after e=20 crowd adj m=6: +0.0472 (-0.0825, +0.1737)
+PASS (d) after_1h fit e=15 m=5
+PASS (d) cell after_1h e=15 events adj m=5: +0.1308 (-0.0012, +0.2657)
+PASS (d) cell after_1h e=15 crowd adj m=5: +0.0876 (-0.0333, +0.2074)
+PASS (d) follower-crowd balance after_1h: +0.1106 (+0.0191, +0.2006)
+PASS (d) F - A: +0.2131 (+0.0947, +0.3357)
+PASS (d) classification recomputed: no difference detected (interval inside +-log 1.25)
+PASS (d) reproduction gate logged as passed
+PASS (d) 22 logged cells recomputed
+
+ALL CHECKS PASSED

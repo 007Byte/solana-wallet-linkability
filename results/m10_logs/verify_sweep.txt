@@ -1,0 +1,12 @@
+PASS tokens, events and median entry rank of all 12,300 saved anchors match a recount from the PnL table
+PASS every saved anchor has crowd > 0
+PASS no saved anchor falls below the token or event floors or is a deny-listed non-seed (12,300 saved, 12,307 meet the floors)
+PASS recurrence histogram matches for all 24 sampled anchors (2,565 events recomputed)
+PASS crowd (mean earlier buyers per event) matches for the sampled anchors
+PASS all 7 anchors dropped for crowd = 0 really have no earlier buyer on any event
+PASS saved crowd, R(m), per-slot and raw columns recomputed from the histogram for all 12,300 anchors (0 mismatches)
+PASS all 2494 placebo assignments sit in their KOL's cell under the plain rank rule, no placebo is reused within an (e, arm), at most 4 per KOL (0 cell mismatches, 0 reuses, 0 count errors)
+PASS 117 logged fits, cells and balance rows recomputed with an independent bootstrap (recorded seeds), 0 mismatches
+     (dev log has no classification row; recomputed for information: {'primary_class': 'deficit', 'equivalence_allowed': True, 'beyond_25pct': False, 'tier': 'none', 'robust_18_cells': True, 'class_counts_18_cells': {'deficit': 18}})
+
+ALL CHECKS PASSED

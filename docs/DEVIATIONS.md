@@ -67,4 +67,4 @@ Types: **P** protocol change (a stated or frozen plan was changed), **E** error 
 
 ## How to add an entry
 
-Next number X-58. Fill every column. If the change affects a frozen design, also add a dated amendment to `docs/PREREGISTRATION.md` and a decision line to `docs/PHASES.md`, and never edit the text under a git tag.
+Next number X-59. Fill every column. If the change affects a frozen design, also add a dated amendment to `docs/PREREGISTRATION.md` and a decision line to `docs/PHASES.md`, and never edit the text under a git tag.
