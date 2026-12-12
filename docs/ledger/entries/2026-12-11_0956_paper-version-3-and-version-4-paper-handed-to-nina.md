@@ -31,3 +31,8 @@
 ## Open questions
 - Walker's own CRediT roles; acknowledgment or supervision for the course instructor.
 - The H4 recall-at-90%-precision figures (33.6% and 43.4%) do not match the difference in `results/h4_llm_run.json` (-0.0898); not cited in the paper.
+
+## Addendum (later on 11 Dec): repository made public
+- Walker decided to make the private repository public with its history (D69, X-59), after the exposure (seed files in `258d24f`, personal commit e-mails, saved terms-of-use pages) was set out and a clean snapshot without history was prepared and declined. Done with `gh repo edit --visibility public`; GitHub reports PUBLIC.
+- `CLAUDE.md` rule and `docs/STATUS.md` updated; `HANDOFF_FOR_NINAD.md` lists the two paper changes that follow (release sentence, 59 deviations).
+- The local snapshot folder `Documents/solana-wallet-linkability-public-snapshot` and its review sheet are unused and outside the repository.

@@ -41,6 +41,10 @@ paper as a highlighted **[CHECK (Ninad): ...]** marker (yellow, bold in the .doc
 
 ## Open items (not marked in the text)
 
+- **The repository is public since 11 Dec (D69, X-59), history included.** Two text changes follow: the
+  release sentence in Section 10 ("any public release has to be a new repository made from a snapshot
+  without history") is no longer true, and the deviation log now has 59 entries (front matter, Section 3
+  and Appendix D say 58; X-59 is a limitation, so 14 limitations).
 - **Your review file `N4_review_draft_v2.md` never arrived either.** Version 3 applied the six items
   quoted in your message (Section 6.8 narrowed and the untimed download, the past tense for sign-off
   and X-55, both E-001 machines, the sampled 3.75%, the release plan). The other items of the
