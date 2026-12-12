@@ -91,7 +91,7 @@ must not be shared at all; the lists and registry are enough.
 
 ## Terms-of-use review (task W2-10, done 17 Nov 2026, D68)
 
-Read from saved copies in the untracked folder `Terms_of_use/` (Kolscan terms last updated 17 Jan 2025; Internet Archive terms of 31 Dec 2014; GMGN terms last updated 2 Oct 2026). This is a reading of the terms by the authors, not legal advice.
+Read from saved copies in the folder `Terms_of_use/` (Kolscan terms last updated 17 Jan 2025; Internet Archive terms of 31 Dec 2014; GMGN terms last updated 2 Oct 2026). This is a reading of the terms by the authors, not legal advice.
 
 | Source | What the terms say | Our use | Reading |
 |---|---|---|---|

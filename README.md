@@ -1,136 +1,114 @@
 # Do Separate Wallets Mean Separate Identities? Evidence from Solana
 
-CS 6983 Data-Driven Security and Privacy, Fall 2026 (Prof. Mohit Singhal).
-Walker Yturbides and Ninad Rao.
+Walker Yturbides and Ninad Rao, Northeastern University.
+Course project for CS 6983 (Data-Driven Security and Privacy), Fall 2026.
 
-A privacy measurement: how well does public on-chain behaviour alone identify Solana wallets under common control, and what does that cost an adversary? The adversary is an ordinary person with a laptop and a free API key.
+On a public blockchain, people often assume that two wallets mean two separate actors. This project
+**measures** how far that holds on Solana. It asks whether public trading behavior alone can tell which
+wallets are under common control, and whether a widely repeated claim about "insider" wallets
+trading ahead of influencers survives a fair test.
 
-This is a measurement, not an exposé. We link wallets to wallets, never to real-world identities.
+> **This is a measurement, not a lookup tool.** We link wallets only to other wallets, never to people
+> or real-world identities. Results are statistical relationships between groups of wallets, never a
+> verdict about anyone. The current files hold no influencer wallet addresses and no wallet-level
+> linking output; one earlier commit in the history does (see *Repository history* below).
 
-## Research questions
+## Questions and findings
 
-| ID | Question | Produces |
+| Question | Finding | Class |
 |---|---|---|
-| RQ-b (primary, hypothesis H1) | Do the same wallets, or groups of wallets, enter tokens before a documented KOL more often than chance predicts, and how far ahead? Three stages: recurrence, group consistency, lead time | Excess early-entry rate, group persistence, lead-time distribution |
-| RQ-a (method validation) | How well does behaviour alone recover links shown by independent on-chain evidence (shared funder, bundle, transfer), and which signals carry the evidence? | Precision and recall per evidence tier |
-| RQ-c (evasion) | Which wallet practices measurably break these links, and which only appear to? | Effect size per practice |
+| **H1 (RQ-b, primary).** Do the same wallets keep buying tokens just before documented influencer (KOL) wallets, more often than for ordinary wallets of the same size? | **No; the opposite.** At equal size, influencer wallets have *fewer* recurring early buyers: about 18% fewer on validation (log-ratio -0.193, 95% interval -0.265 to -0.125) and 21% fewer on the locked test (-0.230, -0.421 to -0.056). An excess above 25% is ruled out on validation. The test detects a planted group of about twenty recurring wallets; it cannot see groups that rotate to fresh addresses. | confirmatory, pre-registered |
+| **H2 (RQ-a).** Does behavior alone separate linked wallet pairs from look-alike strangers better than simple activity-and-size similarity? | **Yes for transfer-linked pairs only** (AUPRC gain +0.604, Holm-adjusted p = 0.021). Not supported for funder-linked (+0.278, adjusted p = 0.322) or bundle-linked pairs (+0.168, adjusted p = 0.275). | confirmatory, single locked-test run |
+| **H3 (RQ-c).** Do simple evasion practices lower recovery of linked pairs? | **Mostly no.** Three of four practices have no supported effect; size jitter has a supported but tiny one, and delayed entry raises recovery through a construction artifact of the simulation. | exploratory simulation |
+| **H4.** Does a fine-tuned language model beat the gradient-boosting model? | **No; a tie.** Fine-tuned Qwen2.5-7B: AUPRC 0.8040 against 0.8260 for the boosting model (difference -0.0113, interval -0.0480 to +0.0472). | exploratory, single logged run |
 
-## Approach
+Every number above has an entry in [`docs/EXPERIMENT_REGISTER.md`](docs/EXPERIMENT_REGISTER.md)
+(H1: E-021, E-023; H2: E-034; H3: E-042, E-043; H4: E-047) with its interval, meaning, limits and
+the script that verifies it.
 
-1. **Baselines first, models second.** A graph heuristic and a feature classifier are measured before any language model. WalletLM has to beat them where hard evidence is absent, and if it does not, we report that.
-2. **Leakage-controlled evaluation.** Labels and test evidence come from the same family of signals (shared funders, co-signed transactions, shared bundles), so we hold out one signal source at a time and strip its edges from the model input.
-3. **Co-movement is evidence, not a conclusion.** We report tiered evidence and a measured false-positive rate, never a verdict about a person.
+**Scope, which travels with every result.** One platform (Pump.fun memecoins that migrated), one
+period (December 2024 to March 2025, ending in a market collapse), and a small, bot-heavy slice of
+wallets: about 12% of wallets have a public bundle, swap or transfer link. Positive labels are public on-chain signals (a
+shared non-exchange funder, a shared token transfer, a shared Jito bundle), which are a proxy for
+common control, never proof. Influencer wallets come from a public leaderboard captured after the
+fact, so they are survivors.
 
-**Scope.** In one semester this project proves the phenomenon and the building blocks of a later live system on historical data, and, as stretch work, four small feasibility checks of the collector. The blocks are derived from the live architecture in `docs/LIVE_ARCHITECTURE.md`; continuous live collection is the next step and is not part of this project (`docs/PLAN_v3.md` section 0).
+## How the evaluation was kept honest
 
-Primary result: the outcome of H1 (strong, partial or none, against a base-rate null with matched controls and placebo anchors), with RQ-a precision and recall per evidence tier under the held-out-signal protocol; a negative H1 is a finding about wallet separation. The language-model comparison and the collector checks are stretch work.
-
-**Proposal.** The 3-page proposal for the professor and the detailed 9-page version are in `docs/proposal/` (complete; not to be edited).
-
-**How the research is documented:** `docs/RECORD_KEEPING_STANDARD.md`, `docs/RESEARCH_PLAN.md`, `docs/ROADMAP.md`, `docs/EXPERIMENT_REGISTER.md`.
-
-**Where we are.** Read `docs/STATUS.md` first (one page: the headline results with their evidence and caveats, where we are, what is next, open decisions); `docs/README.md` maps every document and `docs/milestones/` holds one file per milestone; `results/README.md` indexes every result file. In short: the primary question (RQ-b, hypothesis H1) gave **no support**; at equal size, KOL anchors have *fewer* recurring early wallets than matched placebos, on the pre-registered validation window and the locked test. For RQ-a (hypothesis H2), a model on behavioural pair features beat a strong label-free baseline (similarity of activity and trade size) on the single locked-test run for **transfer-linked pairs only**, not for funder- or bundle-linked pairs. Labels are public-signal links, a proxy for common control, never owners. RQ-c (evasion simulation) is next.
-
-**More:** where our data comes from now and later: `docs/DATA_SOURCES.md`; lessons from prior work: `docs/PRIOR_WORK.md`; dataset counts: `results/dataset_summary.md`.
-
-## Repository layout
-
-```
-src/wallet_linking/
-  config.py        machine-specific paths (.env)
-  ingest/          MELT JSONL -> Parquet                          (P1, done)
-  parse/pnl.py     per-wallet, per-token PnL and entry order      (P2, done)
-  signals/edges.py funder, bundle, swap and transfer wallet-pair edges, built point-in-time (P2, done)
-  seeds/           KOL seed import from saved leaderboard pages and stable KOL_nnn ids (addresses are NOT in git)
-  ledger.py        team ledger helper: recent entries, who is working on what, new entry
-  parse/           deny-list, co-occurrence graph                 (P2, planned)
-  baselines/       B0, B1 (graph heuristic), B2 (gradient boosting), pseudo-pair matcher (done); null model (planned)
-  eval/splits.py   dev / validation / locked-test windows on event time (done)
-  eval/lookahead_audit.py  injects future data and checks nothing changes (done)
-  eval/            pair sets, pair features, held-out configurations, metrics, exploration log (done)
-  llm/             WalletLM, QLoRA, inference                     (P5, planned)
-tests/             pytest suite
-scripts/
-  validate_data.py           completeness, integrity and alignment checks on the converted data
-  reproduce_melt_features.py runs MELT's own feature code on our data and compares to its published features
-  verify_pnl.py              independent recompute of the PnL table from raw files
-  whale_case_studies.py      who entered before the biggest winners, with a permutation null
-  signal_gate.py             size, agreement and known-negative checks for the four linking signals
-  verify_edges.py            independent check of the saved wallet-pair edge tables
-  kol_overlap.py             cross-references public KOL leaderboard lists with our data (counts and pseudonymous ids only)
-  threshold_sweep.py         RQ-b stage 1 (H1); --window val / test are the single guarded confirmatory runs (done, do not rerun)
-  rqa_*.py, model_*_read.py  RQ-a: baselines, features, B1 and B2 reads, robustness; rqa_locked_test_run.py is the single guarded locked-test run (E-034, done 20 Oct)
-  verify_*.py                an independent recomputation for every table and result (each shown to fail on corrupted input)
-notebooks/         exploration
-configs/           experiment configs
-results/           small result files and logs (index: results/README.md)
-CLAUDE.md, AGENTS.md  read first, people and coding agents: start and end of session routine, hard rules, reuse map
-docs/TEAM_BRIEF.docx / .pdf  two-page brief for the team: scope, milestones, resources, risks, next steps (start here)
-docs/PLAN_v3.md    approved scope, architecture, schedule and gates (full detail)
-docs/EVAL_SPEC.md and docs/PREREGISTRATION.md  evaluation design and decision rules (drafts, need agreement by both of us)
-docs/ONLINE_RESOURCES.md  the websites the project uses, each with a one-line purpose
-docs/plan-documents/  the original plan documents (Word): detailed plan v2 and project overview v1; shared master copies
-docs/GETTING_STARTED.md  set up a second machine and check it matches
-docs/WORKING_AGREEMENT.md  who owns what, hand-off interfaces, git workflow
-docs/TASKS.md      task board: owners, due dates, done-when
-docs/LEDGER.md and docs/ledger/entries/  who is working on what now, the state snapshot, and a handoff entry for each piece of work
-docs/PHASES.md     phase map, gates, decisions log, ground rules
-docs/DATA_NOTES.md data rules and traps found in MELT (read before writing a parser)
-```
-
-## Data and signal checks (verified 7 Oct 2026; the current status is in `docs/STATUS.md`)
-
-Verified: the MELT data is converted to Parquet (30.8M pre-migration and 187.7M post-migration trades, 7.0M wallets) and
-passes 19 integrity and alignment checks with 0 failures (2 warnings, both explained in `docs/DATA_NOTES.md`). MELT's own feature code reproduces its published features
-for 282 of 311 sampled tokens from both the raw and the converted data (the remaining 29 differ only in top-N PnL
-features, apparently a sort tie-breaking difference). Per-wallet PnL conserves SOL exactly and matches an independent
-recompute.
-
-Signal gate (`results/signal_gate.md`): four wallet-linking signals (shared funder, same bundle, multi-wallet swap, token
-transfer) have 0.7M to 5.7M pairs each and agree far beyond chance; same-funder pairs are linked by the other signals
-about 1,500x more often than same-exchange pairs (known unrelated) and about 4x more often than wallets that merely
-bought the same token within 30 seconds. Only about 12% of wallets have any bundle/swap/transfer link, and that population looks
-bot-heavy (not yet characterized), so results describe it and not wallets in general.
-
-Not established: there is no ground truth for "same owner", so we measure how consistently public signals recover each
-other. A first test of the influencer premise (nine top-gain wallets, who entered before them) found no group of
-identical wallets recurring beyond chance, with low power; the linked-wallet version of that test is next.
-
-Exploratory KOL-anchored test (`results/kol_anchored_test.md`, development and validation windows; the locked test was not run): wallets linked to KOL
-anchors do not enter before them more often than matched controls, and KOL anchors look no different from placebo anchors.
-
-KOL seeds (`results/kol_overlap.md`): 175 distinct wallets from four public leaderboard lists (today's page and three archived pages
-from Feb-Mar 2025); 142 are in our data and 80 meet the per-wallet activity rule (gate G-KOL needs 30). 114 of the 115 wallets on the
-20 Feb 2025 board are in our data. The addresses are kept out of git (see `docs/KOL_SEEDS.md`); results show only pseudonymous ids.
-
-## Setup
-
-```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate      macOS: source .venv/bin/activate
-pip install -r requirements.txt
-pip install -e .
-cp .env.example .env        # edit the paths for this machine
-pytest
-```
+- **Pre-registration and tags.** Hypotheses, statistics and decision rules were committed and tagged
+  before each confirmatory run. Every later change is a dated entry in the deviation log
+  ([`docs/DEVIATIONS.md`](docs/DEVIATIONS.md), 58 entries), marked with whether results had been seen.
+- **One guarded run.** Confirmatory scripts refuse to start without an explicit go string, and refuse
+  a second run once a result exists.
+- **Hard negatives.** Unlinked pairs are wallets that bought the same token within the same 30 seconds,
+  not random pairs, which would make any model look good.
+- **Independent verifiers.** Every confirmatory result, and most exploratory ones, has a
+  `scripts/verify_*.py` that recomputes its numbers without the producing code; the confirmatory
+  verifiers were shown to fail on deliberately corrupted input. 27 of 31 verifiers were rerun on a
+  second machine from a clean checkout, and every number they check matched (E-048).
 
 ## Data
 
-Not in git. The dataset is [MELT](https://github.com/git-disl/MELT) (CC BY-NC 4.0, non-commercial use only). Download `pre_migration_tx.zip` and `bundle.zip` from its README (about 4.3 GB compressed, 14 GB unzipped). The optional `post_migration_tx_1hour.zip` is 27.6 GB compressed and 82.5 GB unzipped. Unzip, set `MELT_RAW_DIR` in `.env`, then convert to Parquet:
+We use the public **MELT** dataset of Pump.fun trades (S. Hu, S. F. Tekin, Y. Xu and L. Liu, 2026,
+*MELT: A Behavioral Trace Dataset for High-Risk Memecoin Launch Detection*, arXiv:2602.13480;
+<https://github.com/git-disl/MELT>), licensed **CC BY-NC**. It covers 218.5 million trades, 45,609
+tokens and 7.0 million wallets. **No MELT data is included in this repository**; download it from the
+MELT repository and convert it with the scripts here.
+
+The influencer seed list (wallet addresses from archived copies of a public leaderboard) is **not part
+of the current files**. Analyses that need it (H1) cannot be rerun from this
+repository alone; their outputs refer to influencers only as `KOL_001`, `KOL_002`, and so on.
+
+## Reproducing
+
+Requires Python 3.11 or later.
 
 ```bash
-python -m wallet_linking.ingest.to_parquet --stage pre
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.lock.txt   # exact versions of the runs; requirements.txt gives ranges
+pip install -e .
+cp .env.example .env               # then set MELT_RAW_DIR to your MELT download
+pytest
 ```
 
-Trade records carry per-trade wallet addresses in `trader_map`. Do not unpickle the `.pkl` files from an untrusted source without checking them first.
+Then follow [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md): convert MELT to Parquet, build the
+derived tables, and run any `scripts/verify_*.py` named in a register entry to recompute its result.
+The data checks there list the counts you should get.
 
-## What we will not do
+## Repository layout
 
-- No real-world identity attribution, and no named influencer-to-wallet mappings (handles are pseudonymised at ingestion).
-- No lookup tool that answers "who is behind this token's early buys?".
-- No real-time output; any live analysis runs on a 30-day-plus lag.
-- Agents hold no private keys and have no signing or transaction-building tools.
+| Path | Contents |
+|---|---|
+| `src/wallet_linking/` | The library: Parquet ingest, per-wallet profit-and-loss, linking signals, evaluation windows, pair features, baselines and models, the language-model pipeline |
+| `scripts/` | One script per analysis, and a `verify_*.py` for each result |
+| `results/`, `followup_results/` | Result files (counts, rates and intervals only); indexed in `results/README.md` |
+| `tests/` | Unit tests, guards on the locked data, and documentation consistency checks |
+| `docs/` | Experiment register, deviation log, decision log, protocols, specifications, milestone records and the working ledger; `docs/README.md` maps them |
+| `docs/paper_draft/` | Working drafts of the paper (not final; the submitted version will be added after 15 December 2026) |
 
-## Timeline
+## Repository history
 
-Presentation: Tue 1 Dec 2026. Final report: Tue 15 Dec 2026. See `docs/PHASES.md`.
+The repository was private during the project and was made public on 11 December 2026 with its full
+history (decision D69, deviation X-59). Commit `258d24f` (2 November 2026) shared the influencer seed
+list and the locked-test pair tables between the two authors while the repository was private (D65,
+X-41); they were removed from the current files on 17 November (D68) but remain in that commit.
+
+The working records (ledger, milestone files, `CLAUDE.md` and `AGENTS.md`, the instructions used with
+AI coding assistants) are kept as they were written during the project; paths and references to
+unreleased files reflect that.
+
+## Use of AI tools
+
+Claude Code (Anthropic) was used for code, analysis and drafting. The authors made every decision,
+and every reported number comes from a script and its independent verifier.
+
+## License
+
+Code: [MIT](LICENSE). Documentation and result files: [CC BY 4.0](LICENSE-DOCS.md). The MELT data
+is not included and remains under its own CC BY-NC license.
+
+## Citation
+
+> W. Yturbides and N. Rao. 2026. *Do Separate Wallets Mean Separate Identities? Evidence from Solana.*
+> CS 6983 course project, Northeastern University.
