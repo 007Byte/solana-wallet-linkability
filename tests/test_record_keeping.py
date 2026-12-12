@@ -46,5 +46,5 @@ def test_deviations_are_numbered_consecutively_and_complete():
 
 
 def test_required_record_documents_exist():
-    for name in ("RECORD_KEEPING_STANDARD.md", "RESEARCH_PLAN.md", "METHODS_AND_STATISTICS.md", "ROADMAP.md", "EXPERIMENT_REGISTER.md", "DEVIATIONS.md", "PAPER_OUTLINE.md", "HOURS_LOG.md", "CONTRIBUTIONS.md"):
+    for name in ("RECORD_KEEPING_STANDARD.md", "RESEARCH_PLAN.md", "METHODS_AND_STATISTICS.md", "ROADMAP.md", "EXPERIMENT_REGISTER.md", "DEVIATIONS.md", "PAPER_OUTLINE.md", "CONTRIBUTIONS.md"):
         assert (DOCS / name).exists(), name

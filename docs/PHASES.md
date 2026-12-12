@@ -3,7 +3,7 @@
 Mirrors detailed plan v2 and the approved v3 update (`docs/PLAN_v3.md`). Phases 1-4 are committed before 1 Dec 2026, P5 (WalletLM) is stretch work since 9 Oct (D22);
 6-8 are roadmap. Gate results are updated when a milestone closes.
 
-Phase and weekly status are no longer kept here (D60): milestone status is in `docs/ROADMAP.md`, tasks in `docs/TASKS.md`, hours in `docs/HOURS_LOG.md`. The old phase table and weekly log are in `docs/archive/PHASES_2026-10-20.md`.
+Phase and weekly status are no longer kept here (D60): milestone status is in `docs/ROADMAP.md`, tasks in `docs/TASKS.md`; the hours log was never filled and was removed on 11 Dec 2026 (W2-31). The old phase table and weekly log are in `docs/archive/PHASES_2026-10-20.md`.
 
 ## Gates
 
