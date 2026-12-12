@@ -34,7 +34,7 @@ Milestones M0 to M4 and M7 are done; MX (optional work) is partly done, with the
 2. (see the list above for the RQ-a close-out items)
 3. The hours log (W2-31).
 4. M10 freeze: clean-checkout regeneration on a second machine (20 Nov); **the two defects below block it and should be fixed first**; technical document and team brief to regenerate when pandoc, LibreOffice and Graphviz are available (W2-38, W2-43).
-5. Board items still open: W2-13 earlier leaderboard snapshots (by-list results are E-046), whether to tell the instructor about the X-41 override, the evidence-table classes (W2-50; Ninad's file not yet received).
+5. Board items still open: W2-13 earlier leaderboard snapshots (by-list results are E-046), the evidence-table classes (W2-50; Ninad's file not yet received).
 
 ## 5. Open decisions and caveats
 - **Open (Walker):** how to describe the H1 deficit (unexplained; `docs/H1_WORDING.md`); how to word the funder and bundle non-support in the report; whether to examine the cause of the H1 deficit (optional, labelled exploratory); what to do with the follow-up branch `explore/h1-followups` (untouched; its results F-01 to F-03 are provisional and the second Claude session lost its memory, D56); the three code questions raised in `docs/X21_SECOND_READING.md` (the P09 standard-deviation pool for configuration C, B2's early stopping not being wallet-disjoint, the single-token qualifying exclusion); whether X-40 needs a `PREREGISTRATION.md` amendment.
