@@ -1,0 +1,538 @@
+%% Do Separate Wallets Mean Separate Identities? Evidence from Solana
+%% CS 6983, Fall 2026. ACM acmart template, sigconf layout.
+%% Overleaf: compiler pdfLaTeX; BibTeX runs automatically.
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{makecell}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}   % the source uses the minus sign U+2212
+\newcommand{\RQ}[1]{\textbf{RQ#1}}
+\settopmatter{printfolios=true}
+\newif\ifallverifiers
+\allverifiersfalse   % change to \allverifierstrue only if all four blocked verifiers pass (E-048)
+\setlength{\emergencystretch}{1.5em}  % avoids lines running into the margin
+
+\begin{document}
+
+\title{Do Separate Wallets Mean Separate Identities? Evidence from Solana}
+
+\author{Walker Yturbides}
+\affiliation{%
+  \institution{Northeastern University}
+  \city{Boston}
+  \state{MA}
+  \country{USA}}
+\email{yturbides.w@northeastern.edu}
+
+\author{Ninad Rao}
+\affiliation{%
+  \institution{Northeastern University}
+  \city{Boston}
+  \state{MA}
+  \country{USA}}
+\email{rao.nin@northeastern.edu}
+
+\renewcommand{\shortauthors}{Yturbides and Rao}
+
+\begin{abstract}
+Separate wallets on a public ledger are often assumed to mean separate actors, yet tools that cluster wallets publish no accuracy. We measure how far public on-chain behavior recovers Solana wallets under common control, using the public MELT dataset of Pump.fun memecoin trades (December 2024 to March 2025) and hypotheses fixed before single guarded runs. H1, our pre-registered primary hypothesis, predicted that the same wallets buy before documented influencer (KOL) wallets more often than before size-matched placebo wallets. It was not supported: at equal size, KOL anchors had \emph{fewer} recurring early wallets, on validation (log-ratio −0.193, 95\% interval −0.265 to −0.125) and on an underpowered locked test (−0.230, −0.421 to −0.056). For H2, a gradient-boosting model on behavioral pair features separated transfer-linked wallet pairs from hard co-trader negatives better than the best label-free baseline of activity and trade-size similarity (AUPRC difference +0.604, Holm-adjusted $p=0.021$; recall of 66.5\% at a 1\% false-positive rate), but not funder- or bundle-linked pairs, and a failure analysis shows that the score measures same-script similarity rather than ownership. For H3, four simulated evasion practices produced no supported drop in the recovery of transfer-linked pairs beyond a tiny size-jitter effect (+0.006 AUPRC). A fine-tuned 7B language model tied the boosting model but did not beat it (AUPRC 0.804 against 0.826). We disclose the exposure of every window, 59 logged deviations and four construction artifacts in our own evaluation that inflate linking scores. The results describe one platform, one period and a bot-heavy 12\% of wallets, with proxy labels; they are measurements, not a tool for identifying people.
+\end{abstract}
+
+\ccsdesc[500]{Security and privacy~Pseudonymity, anonymity and untraceability}
+\ccsdesc[300]{Information systems~Data mining}
+\keywords{blockchain privacy, wallet linking, Solana, pre-registration, hard negatives, evaluation artifacts}
+
+\maketitle
+
+%% =====================================================================
+\section{Introduction}
+
+A Solana address is a pseudonym: anyone can create as many as they like. Privacy reasoning about such ledgers often assumes that separate addresses mean separate actors, and many abuses rely on the same assumption, because airdrop farming, coordinated launches and insider trading work best when one party controls several wallets that look unrelated. Measurement studies of memecoin manipulation read unusually high address counts as ``the use of multiple wallets to obscure true ownership''~\cite{mongardini2026}, and commercial analytics tools cluster wallets into insider groups and influencer-linked rings. To our knowledge none of them publishes an accuracy for that clustering, and the open literature has not measured it for Solana.
+
+Two things are unknown. The first is how well public behavior alone recovers wallets that independent on-chain signals link, once exchanges, hubs and template bots are controlled for and the negatives are \emph{hard}: co-active wallets rather than random ones. The second is whether a widely repeated signal, ``the same wallets buy before a known influencer'', exceeds what comparable ordinary wallets show.
+
+\paragraph{Research questions}
+We take the position of an ordinary observer with a laptop, public chain data and public leaderboards, and use the public MELT dataset of Pump.fun memecoin trades~\cite{hu2026melt}. We ask four questions, each tied to a hypothesis written down before its test and each designed so that a null or negative result can be read (Table~\ref{tab:overview}):
+\begin{itemize}
+\item \RQ{1} (H1, pre-registered primary). Do documented influencer (key opinion leader, KOL) wallets have more \emph{recurring early wallets}, which entered the same tokens before them, than size-matched placebo wallets?
+\item \RQ{2} (H2). Does a behavior model separate wallet pairs linked by an independent public signal (shared funder, token transfer or Jito bundle) from hard co-trader negatives better than the best label-free baseline?
+\item \RQ{3} (H3). Do four simple evasion practices lower the frozen model's recovery of linked pairs?
+\item \RQ{4} (H4, exploratory). Does a language model fine-tuned on the same pairs and shown the same features do better than the boosting model?
+\end{itemize}
+
+\begin{table*}[t]
+\caption{The four research questions, their tests and outcomes. E-nnn and X-nn refer to the experiment register and the deviation log (Appendices C and D).}
+\label{tab:overview}
+\small
+\begin{tabular}{@{}p{0.27\textwidth}p{0.31\textwidth}p{0.38\textwidth}@{}}
+\toprule
+Hypothesis & Test and evidence class & Outcome \\
+\midrule
+H1 (\RQ{1}): more recurring early wallets before KOL anchors than before size-matched placebos & Placebo-fitted, size-adjusted log-ratio; one guarded run each on validation and locked test (confirmatory) & Not supported; the opposite. Validation −0.193 [−0.265, −0.125], locked test −0.230 [−0.421, −0.056] (E-021, E-023) \\
+H2 (\RQ{2}): a behavior model beats the best label-free baseline & AUPRC difference; nine-cell Holm family; one locked-test run (confirmatory) & Supported for transfer (+0.604, adjusted $p=0.021$); not for funder ($p=0.322$) or bundle ($p=0.275$) (E-034) \\
+H3 (\RQ{3}): simple evasion practices lower recovery & Paired AUPRC drop, Holm over four practices; simulation on an exposed window (exploratory) & Size jitter only, and tiny (+0.006); delayed entry reversed, a construction artifact; rotation and fresh wallet inconclusive (E-042, E-043) \\
+H4 (\RQ{4}): a fine-tuned language model beats B2 & AUPRC difference, one-sided 95\% bound; one logged run under a tagged protocol (exploratory) & Not supported; a tie. AUPRC 0.804 against 0.826; interval of the difference [−0.048, +0.047] (E-047) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Contributions}
+\begin{enumerate}
+\item A held-out-signal measurement of behavior-based wallet linking on Solana against hard co-trader negatives and label-free baselines, confirmed in one guarded run for transfer-linked pairs only, with operating points a defender can act on (Section~\ref{sec:r2}).
+\item A pre-registered, calibrated, placebo-matched test of the ``early before KOLs'' signal, negative in two confirmatory windows, with a check of what the statistic can detect (Section~\ref{sec:r1}).
+\item An evasion simulation and a single-run language-model comparison, each with its main confound diagnosed: a construction artifact for one practice, retraining noise for the language model (Sections~\ref{sec:r3}, \ref{sec:r4}).
+\item A disclosed evaluation record: 48 registered experiments, 59 logged deviations, the exposure of every window, an independent verifier for every confirmatory result, and four construction artifacts that inflate linking scores and that future studies should treat as default hazards (Section~\ref{sec:lessons}).
+\end{enumerate}
+All results describe one platform, one period that ends in a market collapse and a bot-heavy linkable subset of about 12\% of wallets, with proxy labels. We study wallet-to-wallet relationships only, never real-world identities.
+
+%% =====================================================================
+\section{Related Work}
+
+\paragraph{Address clustering}
+Public ledgers are pseudonymous, not anonymous. Bitcoin studies group addresses by evidence of shared spending authority, chiefly the multi-input rule~\cite{reid2011,meiklejohn2013,harrigan2016}. Möser and Narayanan evaluate change-address heuristics against ground truth, favor low false-positive rates and show how false merges collapse clusters~\cite{moser2022}, the orientation we adopt for operating points. Account-based chains lack the multi-input structure; heuristics exist for Ethereum~\cite{victor2020} and Cardano~\cite{chegenizadeh2025}, and Deuber et al.\ argue that their assumptions need explicit weighing~\cite{deuber2023}. We found no study of same-entity clustering on Solana; MELT's bundle traces belong to this tradition but come with no precision~\cite{hu2026melt}.
+
+\paragraph{Behavior-based matching}
+Beres et al.\ link Ethereum addresses by time-of-day and fee profiles, with ENS names as ground truth~\cite{beres2020}, and Hu et al.\ match accounts with language models fine-tuned on pseudo-labeled pairs from one account's activity in different periods~\cite{hu2026matching}, which motivates \RQ{4}. We differ in the evaluation target (pairs linked by independent signals, against hard co-trader negatives and label-free baselines) and in procedure (frozen windows, single guarded runs).
+
+\paragraph{Memecoin manipulation}
+Mongardini and Mei study 34,988 meme coins on four chains and find manipulation indicators in 82.89\% of high-performing tokens; several indicators, such as bundle-buy concealment and fresh-address distribution, presume one entity behind many wallets, which they infer but do not test~\cite{mongardini2026}. Other work documents manipulation strategies on Pump.fun, including creator-address obfuscation~\cite{szwajcok2026}, and studies sniper, wash-trading and bundle bots~\cite{ding2025,luo2026}. A preprint on early-buyer ``wallet rings'' has withdrawn its numbers~\cite{kamat2026}, and pump-and-dump work used Telegram, not wallet behavior~\cite{xu2019}. We found no study comparing early-entry recurrence around tracked traders with size-matched placebos.
+
+\paragraph{Sybil detection and evaluation pitfalls}
+Airdrop-hunter detectors cluster accounts by similar activity and transfers~\cite{liu2022,zhou2024} for a fixed eligibility event. Link-prediction benchmarks with random negatives overstate performance~\cite{li2023}, leakage is training on information unavailable at prediction time~\cite{kaufman2012}, and pre-registration separates confirmatory from exploratory work~\cite{nosek2018}. Our search (12 November 2026) used the web and arXiv only, so statements of absence are weak evidence.
+
+%% =====================================================================
+\section{Methodology}
+
+\subsection{Threat model and data}
+\label{sec:data}
+The observer has a laptop, public chain data and public leaderboards, with no insider data, real-time access or private keys. We ask how much of common control public behavior recovers, never who owns a wallet. We use MELT, a public dataset of Pump.fun trades released under CC BY-NC~\cite{hu2026melt}: 30,833,764 launch-phase trades on the bonding curve (9 December 2024 to 28 February 2025) and 187,697,213 trades from the first hour after each token's migration, covering 45,609 tokens and 7,023,839 wallets (E-001, E-011). Only migrated tokens are present, so the data are survivorship-filtered. MELT adds a first-signer file (the funder signal), an exchange-account list and Jito bundle files. Our Parquet conversion matches the raw files; the validation script reports 19 checks passed, 2 explained warnings, no failures and 14 informational lines; SOL is conserved per token over the 45,589 tokens with SOL-moving rows; and MELT's own feature code reproduces 282 of 311 sampled tokens on the first author's machine and 311 of 311 on the second author's, the mismatches being sort-order-dependent features we do not use (E-001).
+
+\subsection{Labels, negatives and population}
+\label{sec:labels}
+\paragraph{Positive labels}
+There is no ground truth for common control. Positives are wallet pairs linked by a public on-chain signal: a shared non-exchange first funder (clusters of 2 to 100 wallets), a shared token-transfer row (2 to 20 wallets) or a shared Jito bundle (at most 20 wallets) (E-027). Such a link is a proxy for common control, not proof. The signals agree far above chance: same-funder pairs are linked by another signal 15.6\% of the time, against 0.010\% for same-exchange pairs, known to be unrelated, and 0.001\% for random pairs (E-002). Over the whole data, 865,900 wallets (12.3\%) have a bundle, swap or transfer link, so the linkable population is small and bot-heavy. Pairs sharing one multi-wallet swap row are kept out of every headline, because they share its timestamps and every behavior group separates them by construction (X-27).
+
+\paragraph{Hard negatives}
+A negative is a pair of wallets that first bought the same token in the same 30-second bucket (offsets 0 and 15\,s) and share no edge of any signal, drawn at 10:1 and stratified by the activity decile of the less active wallet (E-024). Random negatives would be far too easy: in a sample of co-trader pairs the cross-signal rate is 3.75\%, about four times below the same-funder rate (E-002; a sampled figure). Because negatives are co-active by construction, early co-occurrence alone cannot separate them.
+
+\paragraph{Population and seeds}
+A wallet is eligible in a window if it made at least five swap trades there (1, 3 and 10 are sensitivities). A deny-list removes MELT's exchange accounts and hubs (accounts paired with more than 100 wallets, a limit not tuned); on validation it holds 518 accounts and removes 30\% of swap, 20\% of transfer and 5\% of bundle pairs, so it shapes which positives remain (E-008). A template-bot filter is a declared sensitivity; its first version flagged 95.1\% of wallets and was abandoned (E-009). KOL seeds come from one current leaderboard page and three archived snapshots of 20 February, 8 March and 19 March 2025~\cite{wayback}: 175 seed wallets, 142 of them in MELT (E-004), pseudonymized as KOL\_nnn. All lists post-date the development and validation windows, so the seeds were chosen with hindsight (X-18). A seed is an \emph{anchor} in a window if it first bought at least 20 tokens there (Table~\ref{tab:counts}).
+
+\begin{table}[t]
+\caption{Counts by window (E-004, E-008, E-011, E-033).}
+\label{tab:counts}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Measure & Dev. & Val. & Test \\
+\midrule
+Tokens first traded & 18,625 & 22,630 & 4,354 \\
+Deny-list accounts & 580 & 518 & 296 \\
+Anchors at the H1 primary cell & 70 & 83 & 49 \\
+Funder positives used (cap 10,000) & 10,000 & 10,000 & 10,000 \\
+Transfer positives used & 10,000 & 10,000 & 5,468 \\
+Bundle positives used & 10,000 & 10,000 & 9,994 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Windows, freezes and verification}
+\label{sec:windows}
+Development (1 December 2024 to 14 January 2025), validation (15 January to 13 February 2025) and a locked test (14 February to 1 March 2025) are set on event time and fixed in code, and every feature uses only events before the window end. A lookahead audit passes on real data, and a deliberately peeking builder fails it, so the audit is shown to detect leakage (E-019). The locked test opens with a market collapse, so it is also a regime-shift stress test.
+
+\paragraph{Freeze means tag}
+Hypotheses, parameters, statistics and decision rules were tagged in git before each confirmatory run; a later change is a dated deviation, never an edit under a tag (Appendix~\ref{app:repro}). Run scripts refuse to start without a go string, require a clean tree whose commit equals the tag (H2 to H4), and refuse a second logged run.
+
+\paragraph{Exposure}
+Figure~\ref{fig:design} states what each window was used for. The validation window was inspected by exploratory tests before the H1 freeze, so the H1 validation run is pre-registered but not blind (X-01); it was later used to choose among three B2 configurations, so H2 validation numbers were tuned on (X-28). The locked test is the only window never inspected for H1, and it was used once for H2. Development was explored extensively (1,921 logged exploratory tests; X-20).
+
+\paragraph{Verification}
+Every confirmatory result has an independent script that recomputes its quantities without the producing code and was shown to fail on corrupted input; verifiers check features, scores and statistics, not model fitting. A deviation log of 59 entries records every departure from plan and whether results had been seen (Appendix~\ref{app:dev}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig1_design.pdf}
+\caption{How each window was used, per hypothesis. Blue: the single guarded confirmatory runs. The validation window was inspected before the H1 freeze (X-01) and tuned on for H2 (X-28), so only the locked test is clean for both.}
+\label{fig:design}
+\end{figure*}
+
+\subsection{H1 design: recurring early wallets around KOLs}
+\label{sec:h1design}
+An \emph{event} of anchor $a$ on token $t$ means that $a$ first bought $t$, was not its first buyer and spent at least 1~SOL. A \emph{recurrer at level $m$} is a non-creator, non-deny-listed, non-seed wallet that bought strictly before $a$ on at least $m$ of $a$'s events; $R_a(m)$ counts recurrers, and the crowd $c_a$ is the mean number of earlier buyers per event. Each anchor receives up to four placebos from the eligible non-seed pool, matched on token-count decile, event-count decile and median-entry-rank quintile (the \emph{events} arm, primary); a robustness arm adds a crowd quintile. The parameters $e=15$ events and $m=5$ were chosen by a rule on placebo-only diagnostics (E-014), with a declared grid of $e\in\{10,15,20\}\times m\in\{4,5,6\}$ in two arms (18 cells). The development KOL contrast had been seen when the rule was written, so the choice is blind procedurally but not epistemically (X-09).
+
+\paragraph{Size-adjusted statistic}
+On placebo data, recurrer counts grow as events to the power 1.34 to 1.42 and crowd to the power 0.73 to 0.79 (E-015), so a raw comparison is size-confounded; the first primary statistic was replaced before any confirmatory run (X-10). In each window we fit, on the placebo pool only,
+\begin{equation}
+\log(R+0.5)=\alpha_m+\beta_{1m}\log(\mathit{events})+\beta_{2m}\log(\mathit{crowd}),
+\end{equation}
+and take each anchor's residual minus the mean residual of its placebos. The statistic $D$ is the mean of these differences: $D<0$ means fewer recurrers than expected at equal size. No seed enters the fit, so a real excess cannot be absorbed. Intervals are percentile bootstraps over anchors (2,000 resamples).
+
+\paragraph{Calibration, power and classes}
+Before any confirmatory run, 300 draws of pseudo-seed anchors from the placebo pool gave the null behavior of $D$ with no KOL information (E-014, E-020, E-022). The null mean lies within ±0.006 of zero on development and validation and within ±0.011 on the test window, and the false-positive rate is 3\% to 10\% across cells against 5\% nominal (100 draws per cell; Figure~\ref{fig:null}). This calibration is what makes a negative result readable: the statistic is not biased toward a deficit. The minimum detectable effect (MDE $=2.8\,\mathrm{SE}$, as a ratio) is 1.125 on development, 1.154 on validation and 1.325 on the locked test. The equivalence margin is $\log 1.25$, a convention (X-13); equivalence needs an MDE at or below the margin and an interval inside it. Each cell is classed \emph{excess}, \emph{deficit}, \emph{equivalent} or \emph{inconclusive}. Stages on the specificity and lead time of the recurring group were to run only if this stage passed (X-22).
+
+\subsection{H2 design: held-out-signal link recovery}
+\label{sec:h2design}
+\paragraph{Baselines}
+The label-free baselines A0 (similarity of activity), S0 (similarity of median trade size) and AS0 (both) fit nothing (E-026). B0 scores early-buyer co-occurrence against a permutation null (E-024), and B1 is a graph heuristic on edges of other signals (E-028).
+
+\paragraph{Model and features}
+B2 is a histogram gradient-boosting classifier~\cite{pedregosa2011} with a 16-configuration grid and up to 300 iterations with early stopping. Its early-stopping split is a random 10\% of training rows rather than the wallet-disjoint fold of the frozen specification (X-54). The split only sets the number of boosting rounds, and its effect was not measured; because it shares wallets with the training rows it tends to stop later, which should lower held-out scores rather than raise them. If so, B2 is understated, the H2 gain is conservative, and the H4 comparison is tilted toward the language model. Development uses three wallet-disjoint folds, because the specified connected-component folds cannot exist when hard negatives join 45\% to 89\% of wallets into one component; straddling pairs are dropped, so development runs at about 3:1 (X-25). Validation picks one of the three best configurations per cell (X-28). The thirty behavior features (P01 to P30) cover activity, trade size, holding style, shared-token overlap, co-entry timing, lead-lag, block slots, early entry and hour of day; six edge features (G01 to G06) describe edges of other signals (Table~\ref{tab:features} in Appendix~\ref{app:more}). All were fixed in writing before implementation, are symmetric and use no identifiers, and one rule removes each pair's qualifying shared token (the earliest shared token with entries within 30\,s) from the shared-token features (X-23).
+
+\paragraph{Configurations and statistic}
+Configuration A leaves the label signal out, B leaves a tier out, and C is behavior only. Negatives are unlinked under every signal, so edge features are inflated in A and B (X-26), and \emph{only configuration C counts for the verdict}. Each cell also has a restricted evaluation (positives that co-trade within 30\,s, against all negatives), which makes the co-trade condition symmetric. The primary statistic is the AUPRC of B2 minus that of the best of A0, S0 and AS0 on the same pairs at 10:1; AUPRC depends on the class ratio, so we compare differences, not levels across windows. Intervals come from a paired bootstrap that resamples connected components of positive pairs and resamples negatives (2,000 repetitions). A cell's one-sided $p$-value is the larger of its full- and restricted-evaluation $p$-values, with Holm correction at 0.05 over nine cells (A, B and C for funder, transfer and bundle). We also report recall at 1\% and 5\% false-positive rate (FPR): a false link implicates an unrelated wallet while a missed link costs little, which is why clustering work favors low FPR~\cite{moser2022}.
+
+\subsection{H3 design: evasion simulation}
+One wallet of each positive pair, picked by a seeded coin flip, applies a practice at a declared strength (E-042): \emph{size jitter} (log-normal noise on trade size, $\sigma=0.5$), \emph{delayed entry} (a uniform delay of up to 300\,s on each first buy), \emph{address rotation} (a new address every 10 tokens, scored by the mean over the evader's addresses) or \emph{fresh wallet} (only trades after the window's midpoint). Partners and negatives stay untouched, features are recomputed by the control's code path, and the locked-test B2 models are never refitted. The effect is the control AUPRC minus the perturbed AUPRC on the same pairs (paired component bootstrap, 1,000 resamples); a practice is supported if its Holm-adjusted one-sided $p<0.05$ over the four practices in the transfer cell of configuration C. Funder and bundle cells, three-point dose grids and a run that also perturbs every negative pair are descriptive. The simulation ran once on the exposed validation window, so it is exploratory.
+
+\subsection{H4 design: a fine-tuned language model}
+The H4 protocol was accepted and tagged before its single logged run; it replaces pre-registration text whose ``ambiguous pairs'' condition no longer fit the label design (X-56). The model is Qwen2.5-7B~\cite{qwen2024} (Apache 2.0, released before the data window), fine-tuned with LoRA~\cite{hu2022lora} in fp16 on the 31,433 development transfer pairs, with early stopping on a wallet-disjoint fold. The course V100 GPUs do not support the 4-bit quantization the proposal named, and the model fits without it (X-40). Each pair is shown as the same 30 behavior features B2 sees, as rounded numbers in a fixed template with no address, name or free text, and scored by the log-probability of ``Yes'' minus that of ``No'' (Appendix~\ref{app:repro}). Comparators on all 110,000 validation transfer pairs are the frozen B2 and the base model zero-shot and with a structured prompt. H4 is supported only if the one-sided 95\% lower bound of the AUPRC difference (fine-tuned minus B2; paired component bootstrap, 1,000 resamples) is above zero. Validation is exposed, so H4 is exploratory by design.
+
+%% =====================================================================
+\section{Results}
+
+\subsection{RQ1: no early-buyer signal around influencers}
+\label{sec:r1}
+H1 is not supported, and the data point the other way: at equal size, KOL anchors have fewer recurring early wallets than matched placebos in all three windows (Figure~\ref{fig:h1}). On development the estimate is −0.181 (95\% interval −0.251 to −0.113), about 17\% fewer recurrers (exploratory; E-016). The single validation run gives −0.193 (−0.265 to −0.125), about 18\% fewer (E-021), and the single locked-test run, in the only window never inspected for H1, gives −0.230 (−0.421 to −0.056), about 21\% fewer (E-023). The outcome tier is ``none'' in both confirmatory windows. We report the windows side by side and do not pool them (X-03).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\columnwidth]{figures/fig2_h1_primary.pdf}
+\caption{H1 primary cell ($e=15$, $m=5$) by window: size-adjusted log-ratio of recurrers, anchors minus matched placebos, with 95\% interval. Below zero means fewer recurring early wallets (E-016, E-021, E-023).}
+\label{fig:h1}
+\end{figure}
+
+\paragraph{Why the size adjustment matters}
+The three ways of comparing anchors with placebos disagree (Table~\ref{tab:three}). Matched only on token count, anchors have about 50\% more events than their placebos and show an apparent \emph{excess} of raw recurrers on development and validation. Matching on events removes that imbalance and the raw count becomes flat, but the anchors then have a larger early crowd. The fitted residual adjusts for both and gives a deficit in every window. A reader of raw counts would see an excess, no difference or a deficit depending on the matching, which is why the statistic was settled on placebo data first.
+
+\begin{table*}[t]
+\caption{The same data, three comparisons ($e=15$, $m=5$; log-ratio of anchors minus matched placebos, 95\% interval; E-016, E-021, E-023).}
+\label{tab:three}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Window & Token count only, raw count & Events-matched, raw count & Events-matched, size-adjusted (primary) \\
+\midrule
+Development & +0.371 (+0.168, +0.566) & −0.010 (−0.125, +0.112) & −0.181 (−0.251, −0.113) \\
+Validation & +0.318 (+0.143, +0.497) & −0.029 (−0.148, +0.082) & −0.193 (−0.265, −0.125) \\
+Locked test & −0.048 (−0.317, +0.217) & −0.145 (−0.352, +0.054) & −0.230 (−0.421, −0.056) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{What is ruled out}
+On validation the MDE (1.154) is below the margin, so an excess above 25\% is ruled out; two-sided equivalence is not met, because the interval's lower end (−0.265) lies beyond the margin (−0.223) (E-021). On the locked test the MDE (1.325) exceeds the margin, so no equivalence statement is allowed (E-023). All 18 grid cells show a deficit on development and validation, and 14 of 18 on the locked test, where the four cells whose intervals include zero are all at $m=4$ (Figure~\ref{fig:grid}). A quadratic placebo fit gives −0.184 against −0.181, so the functional form does not drive the result (E-017).
+
+\paragraph{Looking for the cause (exploratory, development)}
+Several explanations fail. KOL anchors enter at the same entry percentile as placebos, and adding timing terms leaves a deficit of −0.133 (E-017). The recurring wallets look like a general early-buyer pool, not a KOL-specific group: the overlap between KOLs' recurring groups (Jaccard 0.13 to 0.14) is below the KOL-to-placebo overlap (0.19 to 0.22) (E-018). Counting signal-linked groups instead of addresses changes nothing (−0.180; E-037), repeat wallets entering \emph{after} the anchor are at placebo level (+0.032; E-038), and crowd-turnover covariates deepen the deficit (−0.214; E-039). Hindsight selection does not explain it: the deficit appears for the seeds of every leaderboard list (−0.202 to −0.157), and seeds on the board dated inside the data period show if anything a larger deficit than the 17 seeds found only on later lists (−0.202 against −0.115; E-046).
+
+\paragraph{What the statistic can see}
+In a planted-effect check on placebo anchors, twenty planted recurrers present on 40\% of events are detected in 94\% of draws, 12 in 66\% and 5 in 21\% (E-041; detection is not monotone in the planted share, which we cannot explain), so H1 speaks to large groups, not small ones. A group that rotates addresses is invisible to a count of addresses: moving 10\% or 25\% of the early slots to fresh addresses moves the contrast to −0.151 or −0.421, so the measured deficit is compatible with modest rotation. That is a limit of the statistic, not evidence that rotation occurs.
+
+\subsection{RQ2: behavior links one kind of pair, narrowly}
+\label{sec:r2}
+\paragraph{The bar}
+Early-buyer co-occurrence is weak: B0's development AUC is 0.610, 0.622 and 0.562 for funder, transfer and bundle, a coverage effect, since among the pairs it covers it is at or below chance (E-024, E-025). Label-free similarity is a much stronger bar: AS0 reaches development AUC 0.909, 0.812 and 0.781 (E-026). Linked wallets are alike in activity and order size, as if one script ran them, so a model that merely matches AS0 shows nothing. AS0 is the best baseline in every full evaluation in every window, and the graph heuristic B1 is far below it (E-028). In configuration C, B2 beats AS0 for every signal on development (out of fold: +0.165, +0.204 and +0.207 AUPRC at about 3:1) and on the tuned-on validation window (+0.334, +0.406 and +0.306 at 10:1), with every interval above zero (E-028).
+
+\paragraph{Confirmatory locked test}
+B2 was trained on development, configured on validation and run once on the locked test (Table~\ref{tab:family}). \textbf{H2 is supported for transfer only: in configuration C, a model fixed beforehand separated transfer-linked pairs from hard co-trader negatives better than the best label-free baseline (AUPRC difference +0.604, Holm-adjusted $p=0.021$).} It is not supported for funder ($p=0.322$) or bundle ($p=0.275$): both fail because the restricted evaluation's interval includes zero and the rule takes the larger $p$-value. Four of nine cells pass, but the A and B passes are not behavioral gains (X-26). Every point estimate is positive, and a token-cluster bootstrap agrees for funder and transfer (E-034).
+
+\begin{table*}[t]
+\caption{The confirmatory family on the locked test: AUPRC of B2 minus the best label-free baseline at 10:1, [95\% interval] (E-034). Only configuration C counts; A and B carry edge features inflated by the negative sampler (X-26). B pools the tier-1 signals for funder and transfer.}
+\label{tab:family}
+\small
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+Cell & Full evaluation & Restricted evaluation & $p$ (larger of two) & Holm-adjusted $p$ & Class \\
+\midrule
+\textbf{C: funder} & +0.278 [+0.155, +0.432] & +0.140 [−0.052, +0.311] & 0.0805 & 0.3218 & not supported \\
+\textbf{C: transfer} & \textbf{+0.604 [+0.228, +0.627]} & \textbf{+0.569 [+0.024, +0.625]} & 0.0035 & \textbf{0.0210} & \textbf{supported} \\
+\textbf{C: bundle} & +0.168 [+0.005, +0.537] & +0.164 [−0.016, +0.554] & 0.0550 & 0.2749 & not supported \\
+\midrule
+A: funder / transfer / bundle & +0.253 / +0.617 / +0.314 & +0.117 / +0.604 / +0.310 & 0.1224 / 0.0005 / 0.0005 & 0.3223 / 0.0045 / 0.0045 & no / yes / yes \\
+B: funder / transfer / bundle & +0.256 / +0.473 / +0.143 & +0.130 / +0.357 / +0.139 & 0.1779 / 0.0005 / 0.1074 & 0.3223 / 0.0045 / 0.3223 & no / yes / no \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Levels and operating points}
+Differences hide levels (Table~\ref{tab:levels}). At a 1\% FPR, B2 ranks 66.5\% of transfer-linked pairs above the threshold, against 40.1\% of funder-linked and 35.8\% of bundle-linked pairs. For bundle, B2's AUC (0.894) is slightly below the best baseline's (0.898). Part of the transfer difference is the baseline falling, from AUPRC 0.420 on validation to 0.256 on the test, and the transfer interval is wide and skewed, resting on 5,468 positives of which 2,916 co-trade (E-033, E-034).
+
+\begin{table}[t]
+\caption{Locked test, configuration C, full evaluation at 10:1 (E-034). Recall ranks proxy-labeled pairs; it is not a recovery rate of owners.}
+\label{tab:levels}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrccc@{}}
+\toprule
+Signal & Pos. & \makecell{AUPRC\\B2 / AS0} & \makecell{AUC B2 /\\best base.} & \makecell{B2 recall at\\1\% / 5\% FPR} \\
+\midrule
+funder & 10,000 & 0.738 / 0.460 & 0.954 / 0.869 & 0.401 / 0.805 \\
+transfer & 5,468 & 0.860 / 0.256 & 0.974 / 0.691 & 0.665 / 0.909 \\
+bundle & 9,994 & 0.608 / 0.440 & 0.894 / 0.898 & 0.358 / 0.573 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Robustness}
+On validation the configuration C gain stays between +0.274 and +0.549, every interval above zero, across activity floors with the template filter off and on (E-030), and the score does not depend on the time offset used to draw negatives (E-031). On the locked test the same variants keep transfer between +0.541 and +0.655, while funder and bundle stay positive but have intervals that include zero in some variants (Appendix~\ref{app:more}; E-036). With negatives matched to the positives on trade-size gap, S0 falls to chance and the gain remains (+0.331, +0.332, +0.274), although transfer AUC drops from 0.959 to 0.917 (E-040).
+
+\paragraph{What the score measures}
+A group ablation (Figure~\ref{fig:ablation}) spreads the funder and transfer gain over redundant groups: leaving out any one costs at most about 0.03 AUC, and trade size, shared-token overlap and activity each reach AUC 0.89 to 0.93 alone; for bundle, trade size carries the gain (E-029). A failure analysis on validation shows what a high score means (E-032). The 100 highest-scoring negatives per signal are near-twins of linked pairs, with median absolute log activity ratios of 0.087, 0.096 and 0.000 against 1.674, 1.372 and 1.744 for all negatives, and near-identical hour-of-day profiles in 64\%, 27\% and 89\% of them against under 1\% of all negatives. The 100 lowest-scoring positives are asymmetric in activity or have few or no shared tokens left. The locked test repeats the pattern (E-036). A high score means that two wallets behave like one script, so \emph{B2 measures same-script similarity, not common control}.
+
+\subsection{RQ3: simple evasion shows no supported effect}
+\label{sec:r3}
+For transfer-linked pairs only size jitter has a supported drop, +0.006 AUPRC (Holm-adjusted $p=0.004$), under one percentage point, rising to +0.016 at $\sigma=1.0$ (Table~\ref{tab:h3}). Rotation and fresh wallet have wide intervals, so the result makes no claim either way; fresh wallet left 1,345 of 10,000 transfer pairs unscorable (E-042).
+
+\begin{table*}[t]
+\caption{H3 at the primary strength of each practice: drop in AUPRC (control minus perturbed) on the same pairs, configuration C, validation [95\% interval]. A positive drop means recovery falls. Only the transfer column carries the pre-specified Holm test (E-042).}
+\label{tab:h3}
+\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Practice (primary strength) & Transfer: drop & Holm-adj.\ $p$ & Verdict & Funder: drop (descriptive) & Bundle: drop (descriptive) \\
+\midrule
+Control AUPRC & 0.826 & & & 0.865 & 0.842 \\
+Size jitter ($\sigma=0.5$) & +0.006 [+0.003, +0.013] & 0.0040 & supported, tiny & +0.008 [+0.004, +0.019] & +0.016 [+0.012, +0.020] \\
+Delayed entry (up to 300\,s) & −0.017 [−0.061, −0.006] & 1.0000 & reversed (artifact) & −0.019 [−0.027, −0.014] & −0.031 [−0.036, −0.026] \\
+Address rotation (every 10 tokens) & −0.017 [−0.066, +0.011] & 1.0000 & not supported & +0.021 [−0.006, +0.060] & +0.028 [+0.021, +0.037] \\
+Fresh wallet (cut at half the window) & +0.004 [−0.069, +0.118] & 1.0000 & not supported & +0.049 [+0.013, +0.084] & +0.121 [+0.079, +0.170] \\
+Pairs unscorable under fresh wallet & 1,345 of 10,000 & & & 4,434 of 10,000 & 3,947 of 10,000 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{The delayed-entry reversal is a construction artifact}
+Delayed entry \emph{raised} recovery (drop −0.017), and we diagnosed this before quoting it (E-043). The rise does not come from lead-lag behavior, the hypothesis declared in advance, and it sits entirely in the 22.6\% of pairs whose shared-token count grew (−0.0197 for them, +0.0001 for the 73.2\% whose count did not change). The likely mechanism is our qualifying-token rule: a random delay pushes the qualifying token's entry gap beyond 30\,s, the token returns to the shared set, and the frozen model reads the larger overlap as a link (X-43). Under rotation and fresh wallet the shared-token set can only shrink (E-044).
+
+\paragraph{Funder, bundle and perturbed negatives (descriptive)}
+Funder- and bundle-linked pairs react more: fresh wallet lowers bundle recovery by +0.121 and funder recovery by +0.049, and it makes 44\% of funder and 39\% of bundle pairs unscorable, an invisibility the AUPRC drop does not count. When one wallet of every negative pair is perturbed too, the drops grow to +0.112, +0.110 and +0.210 for delay, rotation and fresh wallet while jitter is unchanged, so the model reacts to unusual profiles in general rather than to a disguised link. A drop measures how much the frozen model leans on the behavior a practice changes, not how hard evasion is for an adaptive adversary.
+
+\subsection{RQ4: a fine-tuned language model ties B2}
+\label{sec:r4}
+The fine-tuned model does not beat B2 (Table~\ref{tab:h4}; E-047). Its AUPRC is 0.804 against 0.826, a point difference of −0.022; the bootstrap 95\% interval of the difference is −0.048 to +0.047, and its one-sided lower bound (−0.044) is below zero, so H4 is not supported.\footnote{The run logs the bootstrap mean difference, −0.011, which differs from the point difference because AUPRC is not linear in the resampled pairs. The verdict rests on the lower bound.} All eight secondary operating-point differences point the same way, with intervals that include zero. We read the result as a tie, not a loss: the never-logged rehearsal, with the same configuration and seed, reached 0.815, so two runs differ by half the point gap and one run cannot separate the gap from retraining noise. Fine-tuning, not prompting, brings the model to parity: zero-shot and structured-prompt AUPRC are 0.179 and 0.141, near the chance level of 0.091. Two caveats lean the same way: fp16 scoring leaves the fine-tuned model 841 distinct scores against B2's 109,719, and ties lower AUPRC; and X-54 tilts the comparison toward the language model, which still did not pass. Training took 5.7 GPU-hours and scoring about 7 on a V100, while B2's whole pipeline for a cell this size runs in under a minute on a laptop (E-045).
+
+\begin{table}[t]
+\caption{H4 on all 110,000 validation transfer pairs at 10:1 (E-047). Operating points at 10:1 are upper bounds for a thinner real-world prior.}
+\label{tab:h4}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & AUPRC & AUC & \makecell{Recall at\\precision 0.90} & \makecell{Precision at\\FPR 0.001} \\
+\midrule
+Fine-tuned (LoRA) & 0.804 & 0.964 & 0.336 & 0.950 \\
+Zero-shot & 0.179 & 0.705 & 0.000 & 0.059 \\
+Structured prompt & 0.141 & 0.672 & 0.000 & 0.075 \\
+B2 (frozen) & \textbf{0.826} & \textbf{0.966} & \textbf{0.434} & \textbf{0.959} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% =====================================================================
+\section{Discussion}
+
+\subsection{What behavior does and does not reveal}
+For transfer-linked pairs, a model fixed beforehand separated linked pairs from look-alike co-traders better than activity-and-size similarity, in the one window whose scores had not been read. The ablation spreads that signal over redundant behavior groups, and the failure analysis says what a high score means: two wallets that behave like one script. We therefore read the score as same-script similarity, not as evidence of common control. For funder and bundle the gain is positive everywhere but not supported on the locked test; we report them as not supported, not as near misses. A fine-tuned language model given the same features reached the same level and no higher, which suggests that the features and labels, not the learner, set the ceiling.
+
+The widely repeated claim that the same wallets buy before a known influencer found no support. At equal size, KOL anchors have fewer recurring early wallets than placebos in all three windows, and the recurring wallets look like a general early-buyer pool; timing, functional form, group counting, crowd turnover and the date of the leaderboard list each fail to explain the deficit, and modest address rotation is one reading we cannot exclude. For studies that infer multi-wallet control from address patterns~\cite{mongardini2026}, our results suggest that such inferences need a calibrated placebo, and that public behavior confirms some kinds of link (transfer) much better than others (funder, bundle).
+
+\subsection{Precision, recall and what to report}
+A false link attaches an unrelated wallet to a manipulator, while a missed link costs little, so linking should be judged at low false-positive rates~\cite{moser2022} rather than by recall or one summary number. AUPRC compares models without choosing a threshold, but operating points are what a defender acts on: at 1\% FPR, B2 ranks two thirds of transfer-linked pairs above the threshold on the locked test, and at 90\% precision it recovers 43\% of them on validation. Both are measured at 10:1; across all wallet pairs the prior is far thinner, so deployed precision would be lower. Tools that publish no accuracy for their clusters would need this kind of evaluation.
+
+\subsection{Lessons for linking evaluations}
+\label{sec:lessons}
+The evaluation was easy to inflate. We found four construction artifacts that raise scores or flatter the model without any behavioral signal: development folds that drop about two thirds of the negatives (X-25); edge features that separate unlinked negatives by construction (X-26); swap labels whose positives share one transaction (X-27); and a qualifying-token rule that is applied unevenly (the token is removed for every negative but for only 57.8\% to 76.8\% of positives) and that a timing perturbation can undo (X-23, X-43). Each was found through written specifications, independent verifiers and the restricted evaluation. Future linking studies should treat them as default hazards, draw negatives from co-active wallets, and report the label-free baseline beside every model.
+
+\subsection{Limitations}
+\label{sec:limits}
+\begin{itemize}
+\item \textbf{Proxy labels, one slice.} Positives are signal-linked pairs, not proven same-owner pairs; the linkable population is about 12\% of wallets and bot-heavy; and the data cover migrated Pump.fun tokens in one period ending in a regime shift.
+\item \textbf{Seeds, exposure and power.} The seed lists post-date two windows (X-18). The H1 validation run is not blind (X-01), H2 validation was tuned on (X-28), and the locked test has 49 anchors and an MDE of 1.325, so the H1 headline rests on agreement across three windows (X-03).
+\item \textbf{Approximations.} Exploratory reads use a component instead of a token-cluster bootstrap (X-16, X-31); the equivalence margin is conventional (X-13); B2's early stopping differs from the specification (X-54); verifiers do not check model fitting; H4 rests on one training run; and H3 is a simulation with a frozen, non-adaptive model whose replay was not completed (X-42).
+\item \textbf{Planned and not done.} A sniper stratum (X-46), leaderboard snapshots dated before each window (X-47), a commercial comparator (X-48), one-command regeneration (X-49) and a linked-candidate set (X-53); the headline metric moved from per-tier precision and recall to the AUPRC difference before any gain was read (X-50); and the cost of linking was measured only for scoring pre-selected pairs (X-45).
+\ifallverifiers
+\item \textbf{Regeneration on a second machine.} A clean checkout on the second author's machine ran all 31 verifiers, every checked number matching (E-048); the three H3 verifiers and the cost verifier ran once the first author transferred their saved intermediates. The run found that the by-list H1 verifier had never completed elsewhere; once fixed it confirmed every number (X-58).
+\else
+\item \textbf{Partial regeneration.} A clean checkout on the second author's machine ran 27 of 31 verifiers, every checked number matching (E-048), and found that the by-list H1 verifier had never completed elsewhere; once fixed it confirmed every number (X-58). The three H3 verifiers and the cost verifier need intermediates that exist only on the first author's machine, so those results have not been checked on a second machine.
+\fi
+\end{itemize}
+
+\subsection{Ethics, dual use and availability}
+We measure wallet-to-wallet relationships and never link a wallet to a real-world identity. Influencers appear only as KOL\_nnn; no names or handles appear in the paper, results or prompts. We release no lookup tool. The repository, with code, aggregate results, register and deviation log, was made public on 11 December 2026 with its full history so that the instructor could read the code (X-59). That history contains seed files and wallet-level locked-test tables committed on 2 November 2026 (X-41), so the pseudonyms can be resolved from it; the current version holds no wallet-level data, and the history was not rewritten because the record cites commit hashes as provenance. MELT is used under CC BY-NC~\cite{hu2026melt}; the seed lists were saved by hand from a public page and the Internet Archive~\cite{wayback}, and our analysis of seed wallets does not meet the leaderboard's terms, which ask users to track only wallets they own or may track. The study uses only public data and no interaction with people; the authors consider it not human-subjects research, and the instructor approved the project and its ethics review at the proposal stage. Claude Code (Anthropic) wrote code, tests, verifiers and documents and ran analyses throughout, while the authors made and recorded the decisions; safeguards were independent verifiers, guarded single runs and disclosed agent errors (X-02, X-04, X-05, X-14, X-15, X-29).
+
+\subsection{Future work}
+Replication on other platforms and periods, leaderboard snapshots dated before each window, labels closer to common control, an adaptive evader against a retrained model, and several training seeds for H4. For an attacker the expensive step is likely finding candidate pairs among about $10^{13}$, not scoring them, and that cost is unmeasured.
+
+%% =====================================================================
+\section{Conclusion}
+Separate wallets do not always mean separate identities, but what recovers them is narrower than commonly assumed. In a bot-heavy slice of Solana memecoin trading, a behavior-only model separated transfer-linked pairs from look-alike co-traders better than activity-and-size similarity, confirmed once in a window whose scores had not been read; it did not do so for funder or bundle links, and its score tracks same-script similarity rather than ownership. The assumed early-buyer signal around influencers was not found: anchors had fewer recurring early wallets than size-matched placebos in two confirmatory windows. Simple evasion practices produced no supported drop in the recovery of transfer-linked pairs beyond a tiny size-jitter effect, and a fine-tuned language model tied gradient boosting without beating it. The main contribution beyond the numbers is the evaluation itself: held-out signals, hard negatives, label-free baselines, single guarded runs, and a record of every artifact we found in our own design.
+
+\paragraph{Author contributions}
+Walker Yturbides: conceptualization, methodology, investigation, data curation, formal analysis, writing (original draft, review and editing), project administration. Ninad Rao: software (the language-model training, scoring and verification scripts; the cross-platform checksum fix, X-55; the repair of the by-list H1 verifier, X-58), validation (independent reproduction of the data layer; second reading of the H2 code and re-running of its locked-test verifiers; the clean-checkout regeneration), resources (the GPU environment), investigation (the language-model runs), writing (review and editing).
+
+\begin{acks}
+We thank Mohit Singhal, the CS 6983 instructor at Northeastern University, for feedback on the project and for approving it and its ethics review. GPU time came from the Explorer cluster of Northeastern University Research Computing.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+%% =====================================================================
+\appendix
+
+\begin{table*}[t]
+\caption{Evidence index of the 48 registered experiments (section numbers refer to this paper).}
+\label{tab:evidence}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lp{0.235\textwidth}ll@{\hspace{10pt}}lp{0.235\textwidth}ll@{}}
+\toprule
+ID & What it tested & Class & Where & ID & What it tested & Class & Where \\
+\midrule
+E-001 & Data layer validation (both machines) & audit & \ref{sec:data} & E-025 & B0 coverage diagnostic & exploratory & \ref{sec:r2} \\
+E-002 & Signal gate, linkable population & exploratory & \ref{sec:labels} & E-026 & Label-free baselines A0, S0, AS0 & exploratory & \ref{sec:r2} \\
+E-003 & Premise pilot on high-gain wallets & exploratory & register & E-027 & Pair features and their verification & preparation & \ref{sec:labels}, \ref{sec:h2design} \\
+E-004 & KOL seed overlap with the data & descriptive & \ref{sec:labels} & E-028 & B1 and B2 development and validation & exploratory & \ref{sec:r2} \\
+E-005 & KOL-anchored test, earlier design & superseded & register & E-029 & B2 group ablation & exploratory & \ref{sec:r2} \\
+E-006 & Same-wallet pseudo-pair linkability & exploratory & App.~\ref{app:more} & E-030 & Activity floor and template filter & exploratory & \ref{sec:r2} \\
+E-007 & Pseudo-pair score on cross-wallet pairs & exploratory & App.~\ref{app:more} & E-031 & Negative-sampler offset check & exploratory & \ref{sec:r2} \\
+E-008 & Deny-list of hubs and exchanges & preparation & \ref{sec:labels} & E-032 & Failure analysis (group level) & exploratory & \ref{sec:r2} \\
+E-009 & Template-bot filter v1 and v2 & preparation & \ref{sec:labels} & E-033 & H2 locked-test preparation & preparation & \ref{sec:r2} \\
+E-010 & Feature ablation v1 (superseded) & exploratory & register & E-034 & \textbf{H2, locked test, single run} & confirmatory & \ref{sec:r2} \\
+E-011 & Dataset summary, early-entry profile & descriptive & \ref{sec:data}, App.~\ref{app:more} & E-035 & Run-script rehearsal & audit & App.~\ref{app:repro} \\
+E-012 & Threshold sweep v1 (biased) & superseded & register & E-036 & Locked-test secondary analyses & exploratory & \ref{sec:r2} \\
+E-013 & Stage 2b v1 (superseded) & superseded & register & E-037 & Group-level recurrence & exploratory & \ref{sec:r1} \\
+E-014 & Placebo diagnostics, null calibration & calibration & \ref{sec:h1design} & E-038 & Repeat followers after the anchor & exploratory & \ref{sec:r1} \\
+E-015 & Placebo-only scaling check & calibration & \ref{sec:h1design} & E-039 & Crowd turnover & exploratory & \ref{sec:r1} \\
+E-016 & H1 on the grid, development & exploratory & \ref{sec:r1} & E-040 & Size-matched negatives & exploratory & \ref{sec:r2} \\
+E-017 & H1 gap diagnostics & exploratory & \ref{sec:r1} & E-041 & Planted-effect check of H1 & exploratory & \ref{sec:r1} \\
+E-018 & Specificity of the recurring group & exploratory & \ref{sec:r1} & E-042 & \textbf{H3 evasion simulation, single run} & pre-specified sim. & \ref{sec:r3} \\
+E-019 & Lookahead audit on real data & audit & \ref{sec:windows} & E-043 & Delayed-entry reversal diagnosis & diagnosis & \ref{sec:r3} \\
+E-020 & H1 validation preparation & preparation & \ref{sec:h1design} & E-044 & Rotation and fresh-wallet artifact check & diagnosis & \ref{sec:r3} \\
+E-021 & \textbf{H1, validation, single run} & confirmatory & \ref{sec:r1} & E-045 & Cost of linking & descriptive & App.~\ref{app:repro} \\
+E-022 & H1 locked-test preparation & preparation & \ref{sec:h1design} & E-046 & H1 by leaderboard list & exploratory & \ref{sec:r1} \\
+E-023 & \textbf{H1, locked test, single run} & confirmatory & \ref{sec:r1} & E-047 & \textbf{H4 language model, single run} & exploratory & \ref{sec:r4} \\
+E-024 & Co-occurrence baseline B0 & exploratory & \ref{sec:r2} & E-048 & Clean-checkout regeneration & audit & \ref{sec:limits}, App.~\ref{app:repro} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\section{Reproducibility record}
+\label{app:repro}
+
+\paragraph{Tags}
+Table~\ref{tab:tags} lists what each git tag froze and the run it governs. The first \texttt{h4-llm-protocol} tag pointed at a training script that contradicted the declared configuration; it was recreated on the corrected commit before the run (X-57).
+
+\begin{table}[t]
+\caption{Tagged freezes and the runs they govern.}
+\label{tab:tags}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.36\columnwidth}p{0.44\columnwidth}p{0.15\columnwidth}@{}}
+\toprule
+Tag (commit) & What it froze & Run \\
+\midrule
+\texttt{prereg-frozen} (c2d3fdb) & the H1 design, parameter rule, grid and Amendment A (X-09, X-10) & none \\
+\texttt{validation-protocol} (fe918bf) & the single validation run, classes and tiers & E-021 \\
+\texttt{locked-test-protocol} (0e23556) & the single locked-test run; no equivalence claim if the MDE exceeds the margin & E-023 \\
+\texttt{rqa-locked-test-protocol} (651e990) & H2 statistic, nine-cell Holm family, larger-of-two $p$, model choices & E-034 \\
+\texttt{rqc-simulation-protocol} (b22dd88) & four practices, strengths, family and gates & E-042 \\
+\texttt{h4-llm-protocol} (4553f2a) & comparators, LoRA configuration, AUPRC rule, secondary operating points & E-047 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Rehearsals, replays and verifiers}
+The H2, H3 and H4 runs were each preceded by a rehearsal under a different go string, never logged; the H2 rehearsal reproduced all 1,105,122 saved cell-pair scores to $10^{-6}$ (E-035). Replays of E-034 and E-036 reproduced the logged results exactly; the E-042 replay was stopped by the system for low memory (X-42). Each confirmatory verifier was shown to fail on corrupted input: the H2, H3 and H4 verifiers have self-test or corruption modes, and the H1 verifier was checked by a recorded manual corruption. The locked-test verifier recomputed 36 rows with scikit-learn, re-implemented the bootstrap for 33 rows including every family cell, and checked Holm, classes and verdict (E-034). The pair-feature verifier recomputed P01 to P30 for 480 sampled pairs in plain Python with no mismatch (E-027). The H4 verifier recomputes every metric and operating point by an independent route, re-implements the bootstrap, and checks that no evaluation pair is in the training file and no prompt contains an address-like string; it passes 10 of 10 checks, and its self-test catches each of five deliberate corruptions while leaving the clean case clean (E-047).
+
+\paragraph{Second-author reading and regeneration}
+On 3 November 2026 the second author re-ran the H2 locked-test and test-preparation verifiers on a clean checkout (no mismatch) and read the model, feature, fold and matching code against the specification. He signed off after three questions were answered from the code: P09 uses one pair of standard deviations computed on development for every configuration, signal and window; B2's early-stopping split is random over rows (X-54); and the removed qualifying token is the earliest near-simultaneous shared token, not always the one that created a negative pair, so the restricted evaluation governs (X-21). He also found that checksums taken from CRLF copies failed on an LF checkout; text files are now hashed on normalized line endings, and no result was affected (X-55). The clean-checkout regeneration (E-048) ran every \texttt{verify\_*.py} script under Python 3.13.12, numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, scikit-learn 1.9.1 and duckdb 1.5.6 and compared content digests rather than file hashes, because rebuilt Parquet files can hash differently with identical content; \ifallverifiers all 31 passed, the H3 and cost verifiers after their intermediates were transferred\else 27 of 31 passed\fi.
+
+\paragraph{Software and provenance}
+The logged runs used Python 3.14.0 with numpy 2.5.3, pandas 3.0.6, scipy 1.18.1, scikit-learn 1.9.1 and duckdb 1.5.6, the library versions pinned in the repository's lock file. Every random draw is seeded from a CRC32 of the cell name, and derived tables carry SHA-256 hashes in a provenance file.
+
+\paragraph{H4 configuration and prompt}
+Qwen2.5-7B at a pinned revision; LoRA rank 16, alpha 32, dropout 0.05 on the attention projections; learning rate $10^{-4}$, at most 2 epochs, micro-batch 2 with gradient accumulation 16, warmup 3\%, gradient clipping 1.0, seed 20261103, gradient checkpointing with the key-value cache off. The full module set at micro-batch 8 exceeded the 32\,GB card, so this configuration (22\,GB peak) was declared before the logged run. Training stopped at step 1,400 with the best stopping-fold loss (0.146) at step 1,000, after 5\,h\,39\,min on one V100-SXM2-32GB; scoring took 0.071 to 0.083\,s per pair. Only numeric features and numeric pair ids left the authors' machines. Each prompt has the form below; the structured-prompt comparator prepends a short instruction that names the nine feature groups and says that similarity on many of them suggests one operator.
+\begin{verbatim}
+Two cryptocurrency wallets are described by 30
+numeric behaviour features.
+P01=1.8524
+...            (P02 to P29; missing values: n/a)
+P30=0.5223
+Are these two wallets controlled by the same
+operator? Answer Yes or No.
+Answer:
+\end{verbatim}
+
+\paragraph{Cost of linking (descriptive)}
+On a laptop (AMD Ryzen AI 7 350, 33\,GB of memory), building the development window's tables and pair sets, computing the 30 features for the 110,000 transfer pairs, fitting B2 once and scoring every pair took 39\,s (0.36\,ms per pair) and 9.5\,GB of peak memory, with no API calls (E-045). These pairs were already selected by the pair construction; scoring all pairs among 7.0 million wallets, about $10^8$ times as many, was not measured, nor were the download and conversion of the data.
+
+\section{Additional methods and results}
+\label{app:more}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_h1_grid.pdf}
+\caption{H1 across the declared grid (events and crowd arms, $e\times m$) per window, 95\% intervals. Filled: interval below zero; hollow: includes zero; blue: primary cell (E-016, E-021, E-023).}
+\label{fig:grid}
+\end{figure}
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{figures/figA2_null.pdf}
+\caption{H1 calibration: false-positive rate of the size-adjusted statistic under a placebo-versus-placebo null, per grid cell and window, 100 draws per cell; dashed: 5\% nominal (E-014, E-020, E-022).}
+\label{fig:null}
+\end{figure}
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_ablation.pdf}
+\caption{B2 group ablation, configuration C, development out of fold. Filled: the group alone; hollow: all groups except it; dashed: the full model (E-029).}
+\label{fig:ablation}
+\end{figure}
+
+\begin{table}[t]
+\caption{Pair-feature groups (E-027). EDGE is used in configurations A and B only.}
+\label{tab:features}
+\footnotesize
+\begin{tabular}{@{}llp{0.55\columnwidth}@{}}
+\toprule
+Group & IDs & What it measures \\
+\midrule
+ACT & P01--P04 & activity gap, minimum, maximum; token breadth \\
+SIZE & P05--P09 & median and spread of log SOL spent (P09: AS0) \\
+STYLE & P10--P12 & holding time, share sold, entry percentile \\
+OVERLAP & P13--P16 & shared tokens, Jaccard, overlap, hypergeometric $z$ \\
+TIMING & P17--P21 & co-entries within 1, 5 and 30\,s \\
+LEADLAG & P22--P23 & consistency and size of one wallet leading \\
+SLOT & P24--P25 & trades in the same or adjacent block slots \\
+EARLY & P26--P28 & B0 score, co-early count, null expectation \\
+TOD & P29--P30 & hour-of-day cosine and Jensen--Shannon distance \\
+EDGE & G01--G06 & edges of other signals, neighbors, path length \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Is behavior distinctive at all? (exploratory)}
+Two early checks without signal labels (trained on development, scored on validation; E-006, E-007) split each wallet's tokens into two halves and match the halves among 3,000 candidates. The other half of the same wallet ranks first for 27.9\% of wallets (26.3\% to 29.6\%; chance 0.03\%), rising from 23.0\% to 48.4\% with activity. A model trained on same-wallet halves and applied to signal-linked pairs reaches AUC 0.940, 0.790 and 0.659 for funder, transfer and bundle, against 0.689, 0.535 and 0.389 for activity alone; the intervals are wide, so we read these as direction only.
+
+\paragraph{H1 secondaries and lead times}
+On validation the per-slot rate gives −0.276, the crowd-matched arm −0.177 and the raw count −0.029 (E-021). The timing-adjusted development estimate is −0.133 (−0.204 to −0.067), and the difference between seeds on the in-period board and later-only seeds is −0.087 (−0.219 to +0.043) (E-017, E-046). The lead-time stage was not run (X-22); on development the median lead of recurrers' earlier entries is 81\,s against 148\,s for all earlier candidates, but these profiles are raw and not placebo-matched, so they carry the size effect of Table~\ref{tab:three} (E-011).
+
+\paragraph{H2 robustness detail}
+On validation the bucket offsets used to draw negatives, including offsets of 7 and 22\,s never used in training, change AUC by −0.001 to +0.000 (E-031). On the locked test funder ranges over +0.162 to +0.565 and bundle over +0.112 to +0.348 across the eight variants (E-036). With size-matched negatives S0 has AUC 0.489 to 0.514 (E-040). The 100 lowest-scoring positives have median absolute log activity ratios of 2.435, 1.298 and 2.035 against 0.182 to 0.258 for all positives (E-032).
+
+
+
+
+
+\section{Evidence index}
+\label{app:evidence}
+Table~\ref{tab:evidence} lists every registered experiment, its class and where this paper reports it.
+
+
+\section{Deviation log summary}
+\label{app:dev}
+The deviation log has 59 entries (X-01 to X-59), each dated and marked with whether results had been seen. By type: 24 protocol changes (X-06 to X-08, X-10 to X-12, X-16, X-17, X-23 to X-25, X-31, X-32, X-40 to X-42, X-46, X-48 to X-52, X-54, X-56); 9 errors found and corrected (X-02, X-04, X-05, X-14, X-15, X-30, X-44, X-57, X-58); 14 limitations and independence disclosures (X-01, X-09, X-13, X-18, X-22, X-26 to X-28, X-43, X-45, X-47, X-53, X-55, X-59); 1 reporting rule (X-03); and 11 process lapses (X-19 to X-21, X-29, X-33 to X-39). The entries that shape interpretation are X-01 and X-02 (the validation window had been inspected, and earlier text calling it untouched was wrong), X-04 and X-10 (a biased first statistic and the switch to the size-adjusted one), X-25 to X-28 (the fold change, inflated edge features, swap contamination and tuning on validation), X-43 (the delayed-entry artifact), X-54 (the early-stopping split) and X-59 (the public history). X-45 to X-53 record plan items that were dropped, replaced or never started.
+
+\end{document}

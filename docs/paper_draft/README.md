@@ -1,6 +1,6 @@
 # Paper drafts
 
-**Latest: Version 4 (11 Dec 2026) in `draft_v4/` (`paper_draft_v4.pdf`, `paper_draft_v4.docx`).** Version 3 (1 Dec) is kept unchanged in `draft_v3/`, Version 2 (17 Nov) is kept unchanged in `draft_v2/` and draft v1 (14 Nov) in `draft_v1/`; the files below in this folder are draft v0.
+**Final: ACM version (15 Dec 2026) in `final_acm/`: `paper_final.pdf`, LaTeX source `main.tex` and `references.bib`, and `figures/` built by `python make_figures_acm.py ../figures figures`.** It supersedes Version 4, kept unchanged in `draft_v4/` (`paper_draft_v4.pdf`, `paper_draft_v4.docx`). Version 3 (1 Dec) is kept unchanged in `draft_v3/`, Version 2 (17 Nov) is kept unchanged in `draft_v2/` and draft v1 (14 Nov) in `draft_v1/`; the files below in this folder are draft v0.
 
 ## Paper draft v0 (revision 193, 12 Nov 2026)
 
